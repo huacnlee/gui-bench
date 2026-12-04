@@ -16,7 +16,7 @@ REPO = "https://github.com/huacnlee/gui-bench"
 
 # NSH first, then the order of the run.
 FIRST = ["nsh", "nsh-rs"]
-NAMES = {"nsh": "NSH TSX", "nsh-rs": "NSH Rust"}
+NAMES = {"nsh": "NSH", "nsh-rs": "NSH (Rust)"}
 
 # (id, label, unit, better, group, measurement, section, metric, scale)
 METRICS = [
