@@ -79,7 +79,7 @@
     <div class="seg" id="scale" role="radiogroup" aria-labelledby="scale-label"></div>
     <div class="legend" aria-label="Legend">
       <span><i class="swatch swatch--tsx"></i>nsh</span>
-      <span><i class="swatch swatch--rs"></i>nsh (rust)</span>
+      <span><i class="swatch swatch--rs"></i>nsh-rust</span>
       <span><i class="swatch"></i>Other frameworks</span>
     </div>
   </div>
@@ -101,7 +101,7 @@
   <section>
     <h2>Notes</h2>
     <ul class="notes">
-      <li><strong>nsh</strong> and <strong>nsh (rust)</strong> are the same dashboard on the same NSH release. <strong>nsh</strong> is written in TSX, the way NSH apps are usually written (<a href="https://github.com/huacnlee/gui-bench/tree/main/apps/nsh"><code>apps/nsh</code></a>), and packaged with <code>nsh package</code>. <strong>nsh (rust)</strong> is written in Rust against NSH's Rust API and runs on the Linux backend with no TSX layer (<a href="https://github.com/huacnlee/gui-bench/tree/main/apps/nsh-rs"><code>apps/nsh-rs</code></a>).</li>
+      <li><strong>nsh</strong> and <strong>nsh-rust</strong> are the same dashboard on the same NSH release. <strong>nsh</strong> is written in TSX, the way NSH apps are usually written (<a href="https://github.com/huacnlee/gui-bench/tree/main/apps/nsh"><code>apps/nsh</code></a>), and packaged with <code>nsh package</code>. <strong>nsh-rust</strong> is written in Rust against NSH's Rust API and runs on the Linux backend with no TSX layer (<a href="https://github.com/huacnlee/gui-bench/tree/main/apps/nsh-rs"><code>apps/nsh-rs</code></a>).</li>
       <li>Response time is the median from the input to the finished frame (commit plus GPU), without the wait for the next refresh.</li>
       <li>Compare the numbers within this page, not with the <a href="https://blog.zortax.de/posts/benchmarking-gui-frameworks">original article</a>; the run's README says how noisy its host was.</li>
       <li>“skipped”: no value. The runner's budget rule (any response over 1&nbsp;s, or hover over 250&nbsp;ms) skipped the rest of the cell, or the step did not measure.</li>

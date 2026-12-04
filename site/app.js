@@ -174,7 +174,7 @@
       b.append(
         html("div", "rank__name", m.label),
         pos,
-        html("div", "rank__rs", rs ? `nsh (rust) #${rs.rank}` : "nsh (rust) —"),
+        html("div", "rank__rs", rs ? `nsh-rust #${rs.rank}` : "nsh-rust —"),
         html("div", "rank__val", `${fmt(tsx && tsx.v, m.unit)} · ${m.better} is better${m.note ? " · see note" : ""}`),
       );
       return b;
