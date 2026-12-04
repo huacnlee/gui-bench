@@ -1,5 +1,5 @@
 // Renders the comparison page from `data.json`, which `plots/site.py` writes from the newest run in
-// `data/`: the theme switch, the one-line verdict, the rank ladder, one bar chart per metric,
+// `data/`: the theme switch, the one-line verdict, one bar chart per metric,
 // the full table and the run notes. Size and scale live in the URL.
 (async () => {
   const B = await (await fetch("data.json")).json();
@@ -103,7 +103,6 @@
       const kind = r.fw === "nsh" ? " nsh tsx" : r.fw === "nsh-rs" ? " nsh rs" : "";
       const g = el("g", { class: `fw${kind}` });
       g.append(el("title", {}, `${name(r.fw)}: ${fmt(r.v, metric.unit)}`));
-      g.append(el("rect", { class: "rowbg", x: 0, y, width: W, height: rowH, rx: 6 }));
       g.append(el("text", { x: labelW - 10, y: y + rowH / 2 + 4, "text-anchor": "end" }, name(r.fw)));
       if (r.v == null) {
         g.append(el("text", { class: "skipped", x: labelW + 6, y: y + rowH / 2 + 4 }, "skipped"));
@@ -136,10 +135,6 @@
     seg("scale", [["linear", "Linear"], ["log", "Log"]], state.scale, "scale");
   }
 
-  const ordinal = (n) => {
-    const t = n % 100;
-    return n + (t >= 11 && t <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
-  };
   const sizeShort = () => B.sizes[state.size].short;
 
   // One sentence from the data: where nsh comes first at the selected size.
@@ -153,67 +148,16 @@
       : "";
   }
 
-  // The ladder: one row per metric, every framework placed by its rank from best to worst.
-  function renderLadder() {
-    document.getElementById("ladder-title").textContent = `Where nsh ranks at ${sizeShort()}`;
+  // Says which metrics have no nsh value at the selected size, and why.
+  function renderMissing() {
     const missing = B.metrics.filter((m) => !rankOf(m, "nsh"));
     const note = document.getElementById("missing");
     note.hidden = !missing.length;
     note.textContent = missing.length
-      ? `This run has no nsh value for ${missing.length} of the ${B.metrics.length} metrics. ` +
-        `Its menu step found no popup window, so the runner skipped every step after it for nsh ` +
-        `and nsh-rs. The next run measures them.`
+      ? `No nsh value for ${missing.length} of the ${B.metrics.length} metrics in this run: its menu step ` +
+        `found no popup window, so the runner skipped every later step for nsh and nsh-rs. ` +
+        `The next run measures them.`
       : "";
-
-    let group = "";
-    const rows = [];
-    const axis = html("div", "ladder__axis");
-    const ends = html("span");
-    ends.append(html("span", "", "best"), html("span", "", "worst"));
-    axis.append(html("span"), ends, html("span", "", "nsh rank, value"));
-    rows.push(axis);
-    for (const m of B.metrics) {
-      if (m.group !== group) {
-        group = m.group;
-        rows.push(html("div", "ladder__group", group));
-      }
-      const ranked = sorted(m).filter((r) => r.v != null);
-      const tsx = rankOf(m, "nsh");
-      const rs = rankOf(m, "nsh-rs");
-      const row = html("a", `ladder__row${tsx ? "" : " is-missing"}`);
-      row.href = `#m-${m.id}`;
-
-      const label = html("div", "ladder__label");
-      label.append(html("span", "ladder__name", m.label));
-      label.title = `${m.unit}, ${m.better} is better`;
-
-      const track = html("div", "ladder__track");
-      track.setAttribute("role", "img");
-      track.setAttribute("aria-label", `${m.label}, best to worst: ` +
-        ranked.map((r) => `${name(r.fw)} ${fmt(r.v, m.unit)}`).join(", "));
-      const span = Math.max(ranked.length - 1, 1);
-      ranked.forEach((r, i) => {
-        const rank = rankOf(m, r.fw).rank;
-        const kind = r.fw === "nsh" ? "tsx" : r.fw === "nsh-rs" ? "rs" : "other";
-        const dot = html("span", `dot dot--${kind}`);
-        dot.style.left = `${(i / span) * 100}%`;
-        dot.title = `${ordinal(rank)}: ${name(r.fw)}, ${fmt(r.v, m.unit)}`;
-        track.append(dot);
-      });
-
-      const result = html("div", "ladder__result");
-      if (tsx) {
-        const pos = html("span", `ladder__rank${tsx.rank === 1 ? " is-first" : ""}`, ordinal(tsx.rank));
-        pos.append(html("small", "", ` of ${tsx.of}`));
-        result.append(pos, html("span", "ladder__value", fmt(tsx.v, m.unit)));
-        if (rs) result.append(html("span", "ladder__rs", `nsh-rs ${ordinal(rs.rank)} · ${fmt(rs.v)}`));
-      } else {
-        result.append(html("span", "ladder__none", "No nsh value in this run"));
-      }
-      row.append(label, track, result);
-      rows.push(row);
-    }
-    document.getElementById("ladder").replaceChildren(...rows);
   }
 
   function renderCharts() {
@@ -316,7 +260,7 @@
   function render() {
     renderControls();
     renderVerdict();
-    renderLadder();
+    renderMissing();
     renderCharts();
     renderTable();
   }
