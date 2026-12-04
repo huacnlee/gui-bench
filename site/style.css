@@ -183,7 +183,8 @@ tr.groups th { color: var(--text-3); font-weight: 500; text-align: left; border-
 th.start, td.start, tr.groups th + th { border-left: 1px solid var(--border-strong); }
 tbody tr:hover { background: var(--muted); }
 tr.nsh td { font-weight: 650; color: var(--text); }
-tr.nsh td:first-child::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+tbody td:first-child::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--bar); }
+thead tr:last-child th:first-child { padding-left: 14px; }
 tr.tsx td:first-child::before { background: var(--bar-tsx-edge); }
 tr.rs td:first-child::before { background: var(--bar-rs); }
 td.best { color: var(--best); font-weight: 650; }
