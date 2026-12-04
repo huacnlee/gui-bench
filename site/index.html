@@ -6,6 +6,7 @@
 <title>gui-bench · NSH against the Rust GUI frameworks</title>
 <meta name="description" content="NSH (Native Shell) measured beside zgui, GPUI, iced, egui, floem, vizia, freya, Dioxus and Tauri in gui-bench: response time, smoothness, memory and startup.">
 <link rel="icon" href="favicon.svg">
+<link rel="alternate" type="application/json" href="data.json" title="Every number on this page, as JSON">
 <script>
   // Applies the saved theme before the first paint: system, light or dark.
   (() => {
@@ -59,8 +60,9 @@
     <p class="hero__lead">The same analytics workbench, built in every framework, driven by real input at 144&nbsp;Hz.</p>
     <p class="hero__body">
       <a href="https://nsh.dev">Native Shell</a> measured in
-      <a href="https://github.com/huacnlee/gui-bench">gui-bench</a> beside zgui, GPUI, iced, egui, floem, vizia,
-      freya, Dioxus and Tauri. Every chart orders the frameworks from best to worst.
+      <a href="https://github.com/huacnlee/gui-bench">gui-bench</a> beside <span id="hero-frameworks">the other</span>
+      GUI frameworks and editions. Every chart orders the frameworks from best to worst.
+      Every number is also in <a href="data.json">data.json</a>.
     </p>
     <div class="hero__actions">
       <a class="btn btn--primary" href="https://nsh.dev/docs/">Get started with NSH</a>
@@ -92,6 +94,7 @@
 
   <section id="numbers">
     <h2>All numbers</h2>
+    <p class="section__lead">The same numbers for every size, with the metric sources, are in <a href="data.json">data.json</a>.</p>
     <div class="card tablewrap"><table id="table"></table></div>
   </section>
 
@@ -99,12 +102,10 @@
     <h2>Notes</h2>
     <ul class="notes">
       <li>Response time is the median from the input to the finished frame (commit plus GPU), without the wait for the next refresh.</li>
-      <li>One iteration on a host with the <code>powersave</code> governor: compare the numbers within this page, not with the <a href="https://blog.zortax.de/posts/benchmarking-gui-frameworks">original article</a>, and treat differences under about 2&nbsp;ms as noise.</li>
-      <li><code>click-menu</code>: NSH opens its menus as <code>xdg_popup</code> windows. Its number is popup map to the first popup frame, a different measurement from the in-window click latency of the other frameworks.</li>
-      <li>“skipped”: the runner's budget rule (any response over 1&nbsp;s, or hover over 250&nbsp;ms) skipped the rest of the cell.</li>
-      <li>Sources: <a href="https://github.com/huacnlee/gui-bench/pull/1">#1</a> for NSH TSX and the other frameworks (startup: median of 3 launches), <a href="https://github.com/huacnlee/gui-bench/pull/5">#5</a> for NSH Rust (1 launch), both on NSH main <code>c5a1687c0</code>. Lorelei did not run.</li>
-      <li>Frameworks: gpui-kit 0.11.0, GPUI Fast 0.1.19, iced 0.14, eframe 0.37, freya 0.6.0-alpha.2, vizia 0.4, floem <code>1351ffb</code>, dioxus-native 0.8.0-alpha.4, Tauri 2.13 with WebKitGTK, zgui main.</li>
+      <li>Compare the numbers within this page, not with the <a href="https://blog.zortax.de/posts/benchmarking-gui-frameworks">original article</a>; the run's README says how noisy its host was.</li>
+      <li>“skipped”: no value. The runner's budget rule (any response over 1&nbsp;s, or hover over 250&nbsp;ms) skipped the rest of the cell, or the step did not measure.</li>
     </ul>
+    <ul class="notes" id="run"></ul>
   </section>
 </main>
 
@@ -158,7 +159,6 @@
     </g>
   </defs>
 </svg>
-<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

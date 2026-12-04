@@ -1,0 +1,132 @@
+"""Writes `site/data.json`, the numbers of the comparison page, from the newest run in `data/`.
+
+The page and AI agents read the same file. Each value is the median of the run's `summary.csv`
+for the `app` scenario at the main refresh rate; `null` marks a step with no value (skipped by
+the budget rule, or not measured). Usage: python3 plots/site.py [run dir] [out file]
+"""
+
+import csv
+import datetime
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+REPO = "https://github.com/huacnlee/gui-bench"
+
+# NSH first, then the order of the run.
+FIRST = ["nsh", "nsh-rs"]
+NAMES = {"nsh": "NSH TSX", "nsh-rs": "NSH Rust"}
+
+# (id, label, unit, better, group, measurement, section, metric, scale)
+METRICS = [
+    ("startup", "Startup, first frame", "ms", "lower", "Baseline",
+     "startup", "startup", "first_present_ms", 1),
+    ("idle_cpu", "Idle CPU", "ms/s", "lower", "Baseline",
+     "idle", "resources", "cpu_ms_per_s", 1),
+    ("idle_rss", "Idle memory (RSS)", "MB", "lower", "Baseline",
+     "idle", "resources", "rss_max", 1e-6),
+    ("idle_commits", "Idle commits", "/s", "lower", "Baseline",
+     "idle", "idle_efficiency", "commits_per_s", 1),
+    *[(step.replace("-", "_"), step, "ms", "lower", "Response time (p50)",
+       step, "latency", "total_p50", 1)
+      for step in ["hover-row", "click-sort", "click-menu", "key-search", "key-type",
+                   "page-messages"]],
+    ("scroll_fps", "scroll (touchpad)", "fps", "higher", "Smoothness",
+     "scroll", "frame_pacing", "fps", 1),
+    ("scroll_p99", "scroll interval p99", "ms", "lower", "Smoothness",
+     "scroll", "frame_pacing", "interval_p99", 1),
+    ("wheel_fps", "scroll-wheel", "fps", "higher", "Smoothness",
+     "scroll-wheel", "frame_pacing", "fps", 1),
+    ("resize_fps", "resize", "fps", "higher", "Smoothness",
+     "resize", "frame_pacing", "fps", 1),
+    ("live_fps", "live updates", "fps", "higher", "Smoothness",
+     "live", "frame_pacing", "fps", 1),
+]
+
+
+def newest_run():
+    runs = sorted(p.parent for p in (ROOT / "data").glob("*/summary.csv"))
+    if not runs:
+        sys.exit("no run with a summary.csv in data/")
+    return runs[-1]
+
+
+def round_sig(v):
+    return float(f"{v:.3g}") if v else v
+
+
+def build(run):
+    meta = json.loads((run / "run.json").read_text())
+    hz = meta["hz"]["main"]
+    rows = {}
+    with (run / "summary.csv").open() as f:
+        for r in csv.DictReader(f):
+            if r["scenario"] != "app" or float(r["hz"]) != hz:
+                continue
+            key = (r["framework"], int(r["rows"]), r["measurement"], r["section"], r["metric"])
+            rows[key] = (float(r["median"]), r["valid"] != "False")
+
+    present = {fw for fw, *_ in rows}
+    frameworks = [fw for fw in FIRST if fw in present]
+    frameworks += [fw for fw in meta["frameworks"] if fw in present and fw not in frameworks]
+    sizes = sorted({n for _, n, *_ in rows})
+    elements = meta["elements"]
+
+    out_sizes = {}
+    for n in sizes:
+        values, noisy = {}, {}
+        for mid, *_, meas, sec, name, scale in METRICS:
+            cells = [rows.get((fw, n, meas, sec, name)) for fw in frameworks]
+            values[mid] = [None if c is None else round_sig(c[0] * scale) for c in cells]
+            noisy[mid] = [fw for fw, c in zip(frameworks, cells) if c is not None and not c[1]]
+        count = elements["chrome"] + elements["per_row"] * n
+        out_sizes[str(n)] = {
+            "rows": n,
+            "elements": count,
+            "label": f"{n:,} rows · {count:,} elements",
+            "short": f"{n:,} rows",
+            "values": values,
+            "noisy": {k: v for k, v in noisy.items() if v},
+        }
+
+    started = datetime.datetime.fromtimestamp(meta["started_unix"], datetime.UTC)
+    return {
+        "about": (
+            "gui-bench: the same analytics dashboard built in every framework and driven by "
+            "real Wayland input in a headless compositor. sizes.<rows>.values.<metric id> holds "
+            "one value per entry of frameworks, in that order; null means no value (the step was "
+            "skipped by the budget rule or not measured). noisy lists frameworks whose sample "
+            "the runner flagged as noisy. Each value is the median from summary.csv."
+        ),
+        "run": {
+            "id": run.name,
+            "started": started.isoformat(timespec="seconds"),
+            "scenario": "app",
+            "hz": hz,
+            "output": meta["output"],
+            "effort": meta["effort"],
+            "readme": f"{REPO}/blob/main/data/{run.name}/README.md",
+            "summary_csv": f"{REPO}/blob/main/data/{run.name}/summary.csv",
+            "framework_versions": {
+                fw: meta["framework_versions"][fw]
+                for fw in frameworks if fw in meta["framework_versions"]
+            },
+        },
+        "frameworks": frameworks,
+        "names": {fw: NAMES[fw] for fw in frameworks if fw in NAMES},
+        "nsh": [fw for fw in FIRST if fw in frameworks],
+        "metrics": [
+            {"id": mid, "label": label, "unit": unit, "better": better, "group": group,
+             "source": f"{meas} / {sec} / {name}"}
+            for mid, label, unit, better, group, meas, sec, name, _ in METRICS
+        ],
+        "sizes": out_sizes,
+    }
+
+
+if __name__ == "__main__":
+    run = Path(sys.argv[1]) if len(sys.argv) > 1 else newest_run()
+    out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "site" / "data.json"
+    out.write_text(json.dumps(build(run), indent=1) + "\n")
+    print(out)

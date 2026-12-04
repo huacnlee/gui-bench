@@ -1,11 +1,13 @@
-// Renders the comparison page from `window.BENCH`: the theme switch, the headline numbers, the
-// NSH rank tiles, one bar chart per metric and the full table. Size and scale live in the URL.
-(() => {
-  const B = window.BENCH;
+// Renders the comparison page from `data.json`, which `plots/site.py` writes from the newest run in
+// `data/`: the theme switch, the headline numbers, the NSH rank tiles, one bar chart per metric,
+// the full table and the run notes. Size and scale live in the URL.
+(async () => {
+  const B = await (await fetch("data.json")).json();
   const NS = "http://www.w3.org/2000/svg";
   const params = new URLSearchParams(location.search);
+  const largest = Object.keys(B.sizes).at(-1);
   const state = {
-    size: B.sizes[params.get("size")] ? params.get("size") : "3000",
+    size: B.sizes[params.get("size")] ? params.get("size") : largest,
     scale: params.get("scale") === "log" ? "log" : "linear",
   };
   const name = (fw) => B.names[fw] || fw;
@@ -140,13 +142,15 @@
 
   // Headline numbers of NSH TSX at the largest size.
   function renderStats() {
-    const v = B.sizes["3000"].values;
+    const size = B.sizes[largest];
+    const v = size.values;
     const i = B.frameworks.indexOf("nsh");
+    const k = `${Math.round(size.elements / 1000)}k elements`;
     const stats = [
-      [fmt(v.scroll_fps[i]), "fps", "touchpad scroll, 33k elements"],
-      [fmt(v.page_messages[i]), "ms", "page switch, 33k elements"],
+      [fmt(v.hover_row[i]), "ms", `hover response, ${k}`],
+      [fmt(v.click_sort[i]), "ms", `sort response, ${k}`],
       [fmt(v.idle_cpu[i]), "ms/s", "CPU at rest"],
-      [fmt(v.idle_rss[i]), "MB", "memory, 33k elements"],
+      [fmt(v.idle_rss[i]), "MB", `memory, ${k}`],
     ];
     document.getElementById("stats").replaceChildren(...stats.map(([n, unit, label]) => {
       const d = html("div");
@@ -245,6 +249,28 @@
     document.getElementById("table").replaceChildren(thead, tbody);
   }
 
+  // The run the numbers come from, and the framework versions.
+  function renderRun() {
+    const r = B.run;
+    const versions = B.frameworks.filter((fw) => r.framework_versions[fw]).map((fw) => {
+      const v = r.framework_versions[fw];
+      return `${name(fw)} ${v.version}${v.source === "crates.io" ? "" : ` (${v.source})`}`;
+    });
+    const source = html("li");
+    source.append(
+      `Run `, html("code", "", r.id), ` (${r.started.slice(0, 10)}): the ${r.scenario} scenario at ${r.hz} Hz, ` +
+        `values are medians. Details in its `,
+    );
+    const readme = html("a", "", "README");
+    readme.href = r.readme;
+    const csv = html("a", "", "summary.csv");
+    csv.href = r.summary_csv;
+    source.append(readme, " and ", csv, ".");
+    document.getElementById("run").replaceChildren(source, html("li", "", `Frameworks: ${versions.join(", ")}.`));
+    document.getElementById("hero-frameworks").textContent =
+      B.frameworks.filter((fw) => !isNsh(fw)).length;
+  }
+
   function render() {
     renderControls();
     renderRanks();
@@ -267,5 +293,6 @@
 
   initTheme();
   renderStats();
+  renderRun();
   render();
 })();
