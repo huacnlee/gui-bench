@@ -16,7 +16,7 @@ REPO = "https://github.com/huacnlee/gui-bench"
 
 # NSH first, then the order of the run.
 FIRST = ["nsh", "nsh-rs"]
-NAMES = {"nsh": "NSH", "nsh-rs": "NSH (Rust)"}
+NAMES = {"nsh": "nsh", "nsh-rs": "nsh (rust)"}
 NOTES = {
     "nsh": "The dashboard written in TSX (apps/nsh), packaged with `nsh package`.",
     "nsh-rs": "The same dashboard written in Rust against NSH's Rust API (apps/nsh-rs), with no "

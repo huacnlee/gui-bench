@@ -170,11 +170,11 @@
       b.dataset.tier = !tsx || m.note ? "" : tsx.rank <= 2 ? "top" : tsx.rank > tsx.of - 3 ? "low" : "";
       b.onclick = () => document.getElementById(`m-${m.id}`).scrollIntoView({ behavior: "smooth", block: "center" });
       const pos = html("div", "rank__pos", tsx ? `#${tsx.rank}` : "—");
-      if (tsx) pos.append(html("small", "", `of ${tsx.of} · NSH`));
+      if (tsx) pos.append(html("small", "", `of ${tsx.of} · nsh`));
       b.append(
         html("div", "rank__name", m.label),
         pos,
-        html("div", "rank__rs", rs ? `NSH (Rust) #${rs.rank}` : "NSH (Rust) —"),
+        html("div", "rank__rs", rs ? `nsh (rust) #${rs.rank}` : "nsh (rust) —"),
         html("div", "rank__val", `${fmt(tsx && tsx.v, m.unit)} · ${m.better} is better${m.note ? " · see note" : ""}`),
       );
       return b;
