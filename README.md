@@ -69,6 +69,15 @@ To keep a run short:
 | lorelei | lorelei at `17635c1` (its crates are still named `bough`) | CPU, `wl_shm` buffers |
 | tauri | Tauri 2.13.0 with SolidJS 1.9.20, as the web-stack reference | WebKitGTK 2.52 |
 
+These run only by name (`--frameworks`) and build with `just build-extra`:
+
+| Name | Stack | Renderer |
+|---|---|---|
+| slint | Slint 1.19.1, UI in `.slint`, winit backend | FemtoVG, OpenGL |
+| mygo | MyGo v0.11.1, native `ui` package (Go, no cgo) | OpenGL in a GTK 3 `GtkGLArea` |
+| flutter | Flutter 3.50.1, Material (`material_ui` 1.12.0), GTK embedder | Impeller, OpenGL ES |
+| qt | Qt 6 Quick (QML, Basic style) from the host, 6.5 or later; built against 6.11.2 | Qt RHI, OpenGL, `wayland` QPA |
+
 Editions are other builds of an app:
 
 | Edition | Difference |

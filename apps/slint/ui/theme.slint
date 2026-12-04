@@ -1,0 +1,109 @@
+// The colors and measures of apps/shared/dashboard.rs, and the data the Rust side feeds.
+
+export global Theme {
+    out property <color> page-bg: #f3f4f6;
+    out property <color> card-bg: #ffffff;
+    out property <color> text: #111827;
+    out property <color> muted: #6b7280;
+    out property <color> rule: #e5e7eb;
+    out property <color> shadow: #1118271a;
+    out property <color> shadow-small: #11182740;
+
+    out property <color> sidebar-bg: #111827;
+    out property <color> sidebar-text: #d1d5db;
+    out property <color> sidebar-muted: #9ca3af;
+    out property <color> sidebar-rule: #1f2937;
+    out property <color> nav-active: #1f2937;
+    out property <color> nav-hover: #374151;
+    out property <color> nav-icon: #4b5563;
+    out property <color> nav-icon-active: #818cf8;
+    out property <color> logo: #6366f1;
+    out property <color> badge-bg: #ef4444;
+
+    out property <color> primary: #4f46e5;
+    out property <color> user: #f59e0b;
+
+    out property <color> spark: #c7d2fe;
+    out property <color> up-bg: #dcfce7;
+    out property <color> up-text: #166534;
+    out property <color> down-bg: #fee2e2;
+    out property <color> down-text: #991b1b;
+
+    out property <color> segment-track: #f3f4f6;
+    out property <color> grid: #eef0f3;
+    out property <color> bar: #6366f1;
+    out property <color> bar-previous: #c7d2fe;
+
+    out property <color> table-header-bg: #f9fafb;
+    out property <color> row-rule: #f3f4f6;
+    out property <color> row-hover: #eef2ff;
+    out property <color> track: #e5e7eb;
+    out property <color> menu-hover: #f3f4f6;
+
+    out property <length> card-radius: 12px;
+    out property <length> header-height: 44px;
+    out property <length> row-height: 52px;
+}
+
+/// One metric card.
+export struct Kpi {
+    label: string,
+    value: string,
+    delta: string,
+    up: bool,
+    spark: [float],
+}
+
+/// One chart slot: the bar heights in px of the three series, now and in the previous period.
+export struct Bar {
+    current: [float],
+    previous: [float],
+}
+
+/// One order row, with the texts and colors the row shows.
+export struct OrderRow {
+    number: string,
+    customer: string,
+    initials: string,
+    avatar: color,
+    status: string,
+    pill-bg: color,
+    pill-fg: color,
+    progress: float,
+    amount: string,
+}
+
+/// One message card.
+export struct Message {
+    author: string,
+    initials: string,
+    avatar: color,
+    time: string,
+    body: string,
+}
+
+/// The state of the app that the Rust side reads and fills.
+export global AppState {
+    in property <[Kpi]> kpis;
+    in property <[Bar]> bars;
+    in property <[OrderRow]> orders;
+    in property <[Message]> messages;
+
+    in-out property <int> active: 0;
+    in-out property <string> query;
+    in-out property <bool> show-paid: true;
+    in-out property <bool> show-pending: true;
+    in-out property <bool> show-shipped: true;
+    in-out property <bool> show-refunded: true;
+    in-out property <bool> sorted;
+    in-out property <bool> compare;
+    in-out property <int> segment;
+    in-out property <bool> live;
+
+    /// The filters, the search or the sorting changed: the Rust side arranges the orders again.
+    callback arrange();
+    /// One tick of the live timer.
+    callback tick();
+    /// The live switch turned on or off.
+    callback live-toggled();
+}

@@ -1,0 +1,145 @@
+import { Button, LineEdit, Switch } from "std-widgets.slint";
+import { Theme, AppState } from "theme.slint";
+
+component MenuItem inherits Rectangle {
+    in property <string> label;
+
+    height: 36px;
+    border-radius: 6px;
+    background: touch.has-hover ? Theme.menu-hover : transparent;
+
+    Text {
+        x: 12px;
+        text: root.label;
+        font-size: 14px;
+        color: Theme.text;
+        vertical-alignment: center;
+        height: parent.height;
+    }
+
+    touch := TouchArea { }
+}
+
+/// The top bar: the page title, the search, the live switch with its spinner, the export button
+/// with its menu, and the avatar. The controls keep their distance from the right edge.
+export component Topbar inherits Rectangle {
+    in property <string> title;
+    in property <[string]> menu-items;
+
+    background: #ffffff;
+
+    Text {
+        x: 24px;
+        height: 64px;
+        text: root.title;
+        font-size: 20px;
+        font-weight: 600;
+        color: Theme.text;
+        vertical-alignment: center;
+    }
+
+    LineEdit {
+        x: root.width - 604px;
+        y: 14px;
+        width: 280px;
+        height: 36px;
+        font-size: 14px;
+        placeholder-text: "Search customers";
+        text <=> AppState.query;
+        edited => {
+            AppState.arrange();
+        }
+    }
+
+    Switch {
+        x: root.width - 304px;
+        y: 21px;
+        width: 40px;
+        height: 22px;
+        accessible-label: "Live updates";
+        checked <=> AppState.live;
+        toggled => {
+            AppState.live-toggled();
+        }
+    }
+
+    // While live is on: a timer ticks the metric values and the spinner turns.
+    Timer {
+        interval: 100ms;
+        running: AppState.live;
+        triggered => {
+            AppState.tick();
+        }
+    }
+
+    if AppState.live: Rectangle {
+        x: root.width - 240px;
+        y: 20px;
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        background: Theme.primary;
+        transform-rotation: mod(animation-tick(), 1000ms) / 1000ms * 360deg;
+    }
+
+    export-button := Button {
+        x: root.width - 180px;
+        y: 14px;
+        width: 96px;
+        height: 36px;
+        text: "Export";
+        primary: true;
+        clicked => {
+            menu.show();
+        }
+    }
+
+    // A click outside the menu closes it and goes no further, so the next click on the button
+    // closes the menu; a click on an item closes it too.
+    menu := PopupWindow {
+        x: export-button.x;
+        y: 54px;
+        width: 160px;
+        height: 116px;
+
+        Rectangle {
+            background: Theme.card-bg;
+            border-radius: 8px;
+            border-width: 1px;
+            border-color: Theme.rule;
+            drop-shadow-offset-y: 4px;
+            drop-shadow-blur: 12px;
+            drop-shadow-color: Theme.shadow;
+
+            VerticalLayout {
+                padding: 4px;
+
+                for label in root.menu-items: MenuItem {
+                    label: label;
+                }
+            }
+        }
+    }
+
+    Rectangle {
+        x: root.width - 60px;
+        y: 14px;
+        width: 36px;
+        height: 36px;
+        border-radius: 18px;
+        background: Theme.user;
+
+        Text {
+            text: "AL";
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+    }
+
+    Rectangle {
+        y: root.height - 1px;
+        height: 1px;
+        background: Theme.rule;
+    }
+}

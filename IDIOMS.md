@@ -78,6 +78,21 @@ Flagged parts carry their name in `run.json`.
 | tauri | switch, menu | – | Written as on the web: a `button role=switch`, and a conditionally rendered absolute box for the menu. |
 | tauri | window | – | No decorations, so the page starts at the top of the window. |
 | tauri | renderer | `renderer` | The app sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` unless the environment sets it. With the DMA-BUF renderer, WebKitGTK on Wayland with the NVIDIA driver presents 60 frames per second on a 144 Hz output; turning it off there is common practice for Tauri apps. This host is that worst case for Tauri: other platforms need no such switch. |
+| flutter | switch size | – | Material 3 `Switch` has a 52x32 track. The app scales it into the 40x22 slot, so it shows about 36x22. |
+| flutter | segmented control | – | `CupertinoSlidingSegmentedControl`, the built-in control of this look; Material's `SegmentedButton` is an outlined button group. Its thumb slides and its radii are Cupertino's. |
+| flutter | shadows | – | Buttons and the menu use Material elevation shadows; the cards use the spec's `BoxShadow`. |
+| flutter | pages | – | Overview and Messages are a `SingleChildScrollView` over a `Column`, so every row is laid out and painted; `ListView(children:)` paints only the visible ones. The list scenario is a plain `ListView.builder`. |
+| flutter | window | – | No decorations (`gtk_window_set_decorated(FALSE)`), so the content starts at the top of the window, as in the Tauri app. |
+| mygo | switch, checkbox | – | The framework draws them: the off track is the theme's border color, a little darker than `SWITCH_OFF`, and the checkbox is 16 px, not 18. |
+| mygo | spinner | – | `ui.Spinner` draws spokes. The square turns through `Box.Rotate` on a looping animation, as MyGo's drawing guide shows. |
+| qt | shadow | `shadow` | Qt Quick has no box shadow before 6.9 (`RectangularShadow`), and `MultiEffect` renders into a texture that the orders card outgrows. A C++ image provider paints a blurred rounded rect once; a `BorderImage` stretches it under every card. |
+| qt | controls | – | Qt Quick Controls in the Basic style, which Qt's customization guide requires for styled controls. Sidebar and menu items set `hoverEnabled: true`. |
+| qt | header corners | – | Per-corner radii arrive in Qt 6.7. The orders header covers its lower corners with a square rectangle. |
+| qt | orders | – | A `QSortFilterProxyModel` sorts and filters; a `Column` with a `Repeater` shows every row. The list scenario is a `ListView` with `ScrollBar.vertical`, as Qt documents. |
+| slint | controls | – | `LineEdit`, `Switch`, `CheckBox` and `Button` keep the fluent style: radius 4, accent `#005FB8` in place of `#4f46e5`, a 40x20 switch. The palette of the std widgets cannot be set. |
+| slint | menu | – | A `PopupWindow` of items. A click outside closes it and is not passed on, so a second click on Export only closes the menu. |
+| slint | line height | – | Text has only a factor of the natural line height: message lines take the font's height, not 20 px. |
+| slint | list data | – | The list scenario is a `ListView` over an app `Model` that computes each row on demand, as Slint documents for large data; the app uses a `VecModel`. |
 | zgui | – | – | None. |
 
 ## Known defects that the apps do not work around
