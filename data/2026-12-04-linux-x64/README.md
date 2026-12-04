@@ -12,3 +12,8 @@
   menu, key-search, key-type, scroll, resize and live data.
 - `run.json` indexes the run; `summary.csv` is `plots/export.py` output. Raw per-cell JSON and
   figures are not committed (about 300 MB); regenerate figures with `plots/all.py`.
+- Rune (#10) was added after the full run: its 11 cells (app and list, 60/144 Hz) were measured
+  on the same host the same evening with `--frameworks rune`, under the same `powersave` governor
+  and `--allow-noisy-host`. The Rune app now opens borderless like the other apps: the bench
+  compositor offers no xdg-decoration, so winit drew a grey bar above the content and every
+  Rune cell failed the layout check.
