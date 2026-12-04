@@ -11,9 +11,9 @@ path = "src/main.rs"
 
 # The NSH commit the TSX app (apps/nsh) was measured on.
 [dependencies]
-nsh-core = { git = "https://github.com/longbridge/nsh", rev = "c5a1687c0" }
-nsh-base = { git = "https://github.com/longbridge/nsh", rev = "c5a1687c0" }
-nsh-platform-linux = { git = "https://github.com/longbridge/nsh", rev = "c5a1687c0" }
+nsh-core = { git = "https://github.com/longbridge/nsh", tag = "v0.8.1" }
+nsh-base = { git = "https://github.com/longbridge/nsh", tag = "v0.8.1" }
+nsh-platform-linux = { git = "https://github.com/longbridge/nsh", tag = "v0.8.1" }
 
 [profile.release]
 opt-level = 3

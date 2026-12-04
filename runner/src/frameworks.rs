@@ -281,7 +281,9 @@ pub const ALL: &[Framework] = &[
         default: true,
         full: true,
         flags: NO_FLAGS,
-        popup_menus: true,
+        // NSH v0.8.1 paints its menus in the window; xdg_popup menus came with
+        // longbridge/nsh#3985, after 0.8.1. Set this back to true on a later NSH.
+        popup_menus: false,
     },
     Framework {
         name: "nsh-rs",
@@ -292,7 +294,9 @@ pub const ALL: &[Framework] = &[
         default: true,
         full: true,
         flags: NO_FLAGS,
-        popup_menus: true,
+        // NSH v0.8.1 paints its menus in the window; xdg_popup menus came with
+        // longbridge/nsh#3985, after 0.8.1. Set this back to true on a later NSH.
+        popup_menus: false,
     },
     Framework {
         name: "slint",
