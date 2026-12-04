@@ -1,7 +1,12 @@
-# gui-bench
+# GUI Bench
 
-Benchmarks of Rust GUI frameworks under [fakeland](https://github.com/zortax/fakeland), a headless
-Wayland compositor that sends real input and times every frame.
+Benchmarks of [NSH](https://nsh.dev) beside the Rust GUI frameworks, Slint, Qt, Flutter, MyGo and
+Tauri, under [fakeland](https://github.com/zortax/fakeland), a headless Wayland compositor that
+sends real input and times every frame. It is a fork of
+[zortax/gui-bench](https://github.com/zortax/gui-bench) with NSH and more frameworks added.
+
+The newest run is on the page at <https://huacnlee.github.io/gui-bench/>, and every number of it
+in [data.json](https://huacnlee.github.io/gui-bench/data.json).
 
 Small apps are fast everywhere. This suite measures what happens as an app
 grows: how long a hover, a key, a sort or a page switch takes, and whether
@@ -59,7 +64,7 @@ To keep a run short:
 | Name | Stack | Renderer |
 |---|---|---|
 | zgui | zgui, branch `main` | wgpu |
-| gpui-kit | gpui-kit 0.11.0 (GPUI, gpui-component) | wgpu |
+| gpui-kit | GPUI with gpui-kit 0.11.0 components (gpui-component) | wgpu |
 | freya | freya 0.6.0-alpha.2 | Skia, Vulkan |
 | vizia | vizia 0.4.0 | Skia, OpenGL |
 | floem | floem at `1351ffb` | vger, wgpu |
@@ -103,6 +108,10 @@ The tuned editions run by default; the last two run by name or with
 `just full`. Lorelei is not yet a complete framework and runs only by name
 (`--frameworks lorelei`). `run.json` records the exact version and git revision of every
 framework.
+
+The page shows `gpui-kit`, `gpui-kit-tuned` and `gpui-kit-fast` as gpui, gpui-tuned and
+gpui-fast: they measure GPUI, and gpui-kit is the component library the dashboard is built with.
+The run data keeps the ids.
 
 Apps use built-in widgets and the patterns their docs teach, with framework
 defaults for rendering and scrolling. Where a framework lacks a part, the app
@@ -157,10 +166,37 @@ parts, framework versions. Each cell directory
 
 The [explorer](explorer/README.md) is a web app over the same data.
 
-[`site/`](site) is a static page that compares NSH with every framework in the
-numbers of the `app` scenario, published at
-<https://huacnlee.github.io/gui-bench/> by `.github/workflows/pages.yml` on
-every push to `main` that changes it.
+### Published runs
+
+A run to publish goes into `data/<run>/`: its `README.md` (host, how noisy it was, what it
+covers), `run.json` and `summary.csv`. An optional `host.json` describes the test machine in free
+text, which the page states in one sentence:
+
+```json
+{"cpu": "24-core Intel Core Ultra 7 270K Plus", "gpu": "Intel integrated graphics",
+ "memory": "32 GB RAM", "os": "Omarchy 4.6 (Arch Linux)", "kernel": "Linux 7.3.6",
+ "governor": "powersave"}
+```
+
+### The page
+
+[`site/`](site) compares NSH with every framework in the numbers of the `app` scenario of the
+newest run in `data/`. `.github/workflows/pages.yml` publishes it at
+<https://huacnlee.github.io/gui-bench/> on every push to `main` that changes `data/`, `site/`
+or the scripts below:
+
+- `plots/site.py` writes `site/data.json`: every number of the page, the metric definitions,
+  the run and its test machine, and the display names (`labels`). Agents read it, and
+  `site/llms.txt` explains it.
+- `plots/og.py` draws the share image from `data.json` (NSH's ranks and the leaders of six
+  metrics at the largest size); the workflow renders it to `site/og.png` with `rsvg-convert`.
+
+To preview it:
+
+```sh
+python3 plots/site.py && python3 plots/og.py && rsvg-convert site/og.svg -o site/og.png
+python3 -m http.server -d site 8000
+```
 
 ## Method
 
