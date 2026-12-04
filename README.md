@@ -73,6 +73,7 @@ These run only by name (`--frameworks`) and build with `just build-extra`:
 
 | Name | Stack | Renderer |
 |---|---|---|
+| rune | Rune at `6dbd757` (`dev` branch, pre-release), `rune-kit` | wgpu |
 | slint | Slint 1.19.1, UI in `.slint`, winit backend | FemtoVG, OpenGL |
 | mygo | MyGo v0.11.1, native `ui` package (Go, no cgo) | OpenGL in a GTK 3 `GtkGLArea` |
 | flutter | Flutter 3.50.1, Material (`material_ui` 1.12.0), GTK embedder | Impeller, OpenGL ES |

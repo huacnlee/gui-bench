@@ -299,6 +299,17 @@ pub const ALL: &[Framework] = &[
         popup_menus: false,
     },
     Framework {
+        name: "rune",
+        app: "rune",
+        package: "rune",
+        build: "",
+        marks: false,
+        default: false,
+        full: false,
+        flags: NO_FLAGS,
+        popup_menus: false,
+    },
+    Framework {
         name: "slint",
         app: "slint",
         package: "slint",

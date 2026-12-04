@@ -1,0 +1,4 @@
+# The toolchain that Rune pins at the rev in Cargo.toml.
+[toolchain]
+channel = "1.99.1"
+profile = "minimal"
