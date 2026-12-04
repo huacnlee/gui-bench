@@ -152,6 +152,14 @@ h2 { font: 600 20px/1.25 var(--display); margin: 28px 0 2px; }
 .section__lead { margin: 0 0 10px; color: var(--text-3); font-size: 13.5px; }
 h2 + .grid, h2 + .card { margin-top: 16px; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 12px 14px; }
+.hero__actions { margin: 14px 0 0; }
+.btn {
+  display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: var(--r);
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+  font-size: 13.5px; font-weight: 600;
+}
+.btn:hover { text-decoration: none; background: var(--muted); }
+.section__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .missing { margin: 6px 0 0; color: var(--text-3); font-size: 13.5px; max-width: 900px; }
 
 .grid { --gap: 12px; display: flex; flex-wrap: wrap; gap: var(--gap); }

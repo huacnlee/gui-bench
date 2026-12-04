@@ -64,6 +64,7 @@
     </p>
     <p class="verdict" id="verdict"></p>
     <p class="missing" id="missing" hidden></p>
+    <p class="hero__actions"><a class="btn" href="data.json">Get the data as JSON</a></p>
   </section>
 
   <div class="controls">
@@ -82,7 +83,10 @@
   <div id="groups"></div>
 
   <section id="numbers">
-    <h2>All numbers</h2>
+    <div class="section__head">
+      <h2>All numbers</h2>
+      <a class="btn" href="data.json">Get the data as JSON</a>
+    </div>
     <p class="section__lead">Medians at the selected size; the best in each column is green and the worst red, ↓ lower is better, ↑ higher is better. Every size is in <a href="data.json">data.json</a>.</p>
     <div class="tablewrap"><table id="table"></table></div>
   </section>
