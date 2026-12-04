@@ -92,3 +92,15 @@ check:
     cd runner && cargo fmt --check
     cd runner && cargo clippy -- -D warnings
     cd apps/egui && cargo test --release -q
+
+# Publish a run, such as `just results-upload t13032-main`, as an asset of the data release
+# `results` on GitHub, where the explorer deploy takes it from.
+results-upload run tag="results":
+    tar -czf /tmp/{{run}}.tar.gz -C results --exclude plots --exclude summary.csv {{run}}
+    gh release view {{tag}} >/dev/null 2>&1 || gh release create {{tag}} --title "Explorer data" --notes "Runs that the explorer deploy publishes." --prerelease
+    gh release upload {{tag}} /tmp/{{run}}.tar.gz --clobber
+
+# Deploy the explorer to Cloudflare Containers at gui-bench.nsh.dev. The image builds on GitHub
+# Actions with the runs of the data release (`deploy/cloudflare/README.md`).
+deploy-cf tag="results":
+    gh workflow run explorer-deploy.yml -f data={{tag}}
