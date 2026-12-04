@@ -67,7 +67,16 @@ fn app_responses(run: &mut CellRun) {
     click(run, "click-compare", dashboard::click_compare());
     click(run, "click-filter", dashboard::click_filter());
     click(run, "click-sort", dashboard::click_sort());
-    click(run, "click-menu", dashboard::click_menu());
+    if run.fw.popup_menus {
+        run.step("click-menu", |r| {
+            let at = dashboard::click_menu().at;
+            let params = steps::popup(r, at, Some("Escape"));
+            let report = steps::measure(r, "click-menu", "popup-open", &params)?;
+            steps::popup_missed(r, &report)
+        });
+    } else {
+        click(run, "click-menu", dashboard::click_menu());
+    }
     run.step("menu-shot", |r| {
         let at = dashboard::click_menu().at;
         steps::click_once(r, at, true)?;

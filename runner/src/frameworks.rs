@@ -34,6 +34,9 @@ pub struct Framework {
     /// The parts of the scenarios that the app builds by hand or around a defect, because the
     /// framework has no working part of its own: `(part, note)`. Results mark them.
     pub flags: &'static [(&'static str, &'static str)],
+    /// The app opens its menus in their own `xdg_popup` surface rather than painting them in
+    /// the window, so the menu probe watches for the popup instead of the window's pixels.
+    pub popup_menus: bool,
 }
 
 const NO_FLAGS: &[(&str, &str)] = &[];
@@ -119,6 +122,7 @@ pub const ALL: &[Framework] = &[
         default: true,
         full: true,
         flags: NO_FLAGS,
+        popup_menus: false,
     },
     // Local comparison: the zgui app on the `../zgui-compositor` worktree.
     Framework {
@@ -130,6 +134,7 @@ pub const ALL: &[Framework] = &[
         default: false,
         full: false,
         flags: NO_FLAGS,
+        popup_menus: false,
     },
     Framework {
         name: "gpui-kit",
@@ -140,6 +145,7 @@ pub const ALL: &[Framework] = &[
         default: true,
         full: true,
         flags: GPUI,
+        popup_menus: false,
     },
     Framework {
         name: "gpui-kit-tuned",
@@ -150,6 +156,7 @@ pub const ALL: &[Framework] = &[
         default: true,
         full: true,
         flags: GPUI,
+        popup_menus: false,
     },
     Framework {
         name: "gpui-kit-fast",
@@ -160,6 +167,7 @@ pub const ALL: &[Framework] = &[
         default: false,
         full: true,
         flags: GPUI,
+        popup_menus: false,
     },
     Framework {
         name: "freya",
@@ -170,6 +178,7 @@ pub const ALL: &[Framework] = &[
         default: true,
         full: true,
         flags: FREYA,
+        popup_menus: false,
     },
     Framework {
         name: "vizia",
@@ -180,6 +189,7 @@ pub const ALL: &[Framework] = &[
         default: true,
         full: true,
         flags: VIZIA,
+        popup_menus: false,
     },
     Framework {
         name: "floem",
@@ -190,6 +200,7 @@ pub const ALL: &[Framework] = &[
         default: true,
         full: true,
         flags: FLOEM,
+        popup_menus: false,
     },
     Framework {
         name: "iced",
@@ -200,6 +211,7 @@ pub const ALL: &[Framework] = &[
         default: true,
         full: true,
         flags: ICED,
+        popup_menus: false,
     },
     Framework {
         name: "iced-tuned",
@@ -210,6 +222,7 @@ pub const ALL: &[Framework] = &[
         default: true,
         full: true,
         flags: ICED,
+        popup_menus: false,
     },
     Framework {
         name: "egui",
@@ -220,6 +233,7 @@ pub const ALL: &[Framework] = &[
         default: true,
         full: true,
         flags: EGUI,
+        popup_menus: false,
     },
     Framework {
         name: "dioxus",
@@ -230,6 +244,7 @@ pub const ALL: &[Framework] = &[
         default: true,
         full: true,
         flags: DIOXUS,
+        popup_menus: false,
     },
     Framework {
         name: "dioxus-skia",
@@ -240,6 +255,7 @@ pub const ALL: &[Framework] = &[
         default: false,
         full: true,
         flags: DIOXUS,
+        popup_menus: false,
     },
     Framework {
         name: "lorelei",
@@ -250,6 +266,18 @@ pub const ALL: &[Framework] = &[
         default: false,
         full: false,
         flags: LORELEI,
+        popup_menus: false,
+    },
+    Framework {
+        name: "nsh",
+        app: "nsh",
+        package: "nsh-core",
+        build: "",
+        marks: false,
+        default: false,
+        full: false,
+        flags: NO_FLAGS,
+        popup_menus: true,
     },
     Framework {
         name: "tauri",
@@ -260,6 +288,7 @@ pub const ALL: &[Framework] = &[
         default: true,
         full: true,
         flags: TAURI,
+        popup_menus: false,
     },
 ];
 

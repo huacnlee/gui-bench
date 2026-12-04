@@ -121,6 +121,21 @@ pub fn measure_pacing(
     Ok(())
 }
 
+/// Marks the cell over budget when an iteration of a popup probe opened no popup.
+pub fn popup_missed(run: &CellRun, report: &Value) -> anyhow::Result<()> {
+    let opened = report["sections"]
+        .as_array()
+        .and_then(|s| s.iter().find(|s| s["name"] == "popup_open"))
+        .and_then(|s| s["metrics"].as_array())
+        .and_then(|m| m.iter().find(|m| m["name"] == "opened"))
+        .and_then(|m| m["min"].as_f64().or(m["median"].as_f64()));
+    if opened.is_none_or(|n| n < 1.0) {
+        run.over.set(true);
+        anyhow::bail!("a click on the menu opened no popup");
+    }
+    Ok(())
+}
+
 /// Returns the median over the iterations of a metric of a report section.
 pub fn metric(report: &Value, section: &str, name: &str) -> Option<f64> {
     report["sections"]
@@ -201,6 +216,17 @@ pub fn click(run: &CellRun, toggle: &Toggle) -> PresetParams {
         Some(undo) => params.set("undo_position", point(undo)),
         None => params,
     }
+}
+
+/// A popup probe: the click at `at` opens a menu in its own `xdg_popup` surface, and the dismiss
+/// key closes it. Closing a popup commits nothing to the main window, so a pixel probe on the
+/// main window never sees the menu go away.
+pub fn popup(run: &CellRun, at: (i32, i32), dismiss_key: Option<&str>) -> PresetParams {
+    common(run.effort.iterations * run.effort.op_repeats)
+        .set("position", point(at))
+        .set("button", "left")
+        .set("open_for", "500ms")
+        .set("dismiss_key", dismiss_key)
 }
 
 /// A key probe: `key` changes the pixels of `roi`, and `undo` brings the state back.
