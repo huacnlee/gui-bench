@@ -17,3 +17,8 @@
   under the same `powersave` governor and `--allow-noisy-host`. The Slint windows now open with
   `no-frame: true` like the other apps: the bench compositor offers no xdg-decoration, so the
   app drew a grey title bar above the content and every Slint cell failed the layout check.
+- Rune (#10) was added after the full run: its 11 cells (app and list, 60/144 Hz) were measured
+  on the same host the same evening with `--frameworks rune`, under the same `powersave` governor
+  and `--allow-noisy-host`. The Rune app now opens borderless like the other apps: the bench
+  compositor offers no xdg-decoration, so winit drew a grey bar above the content and every
+  Rune cell failed the layout check.
