@@ -166,7 +166,10 @@
       const section = html("section");
       section.append(html("h2", "", g));
       const grid = html("div", "grid");
-      for (const m of B.metrics.filter((m) => m.group === g)) {
+      const metrics = B.metrics.filter((m) => m.group === g);
+      // Up to four in a row; larger groups go three to a row, and a short last row stretches.
+      grid.style.setProperty("--cols", metrics.length <= 4 ? metrics.length : 3);
+      for (const m of metrics) {
         const card = html("article", "card chart");
         card.id = `m-${m.id}`;
         card.dataset.metric = m.id;
