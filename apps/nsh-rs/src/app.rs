@@ -54,7 +54,7 @@ pub fn App() -> impl IntoElement {
             attributes.frame = Some(WindowFrameStyle::None);
             attributes
         })
-        .content(dashboard)
+        .content(|| if data::list() { order_list().into_element() } else { dashboard().into_element() })
 }
 
 fn dashboard() -> impl IntoElement {
@@ -385,7 +385,15 @@ fn filters(s: State) -> impl IntoElement {
 const HEAD: &str = "text-[12px] font-semibold text-[#6b7280]";
 
 fn orders_head(s: State) -> impl IntoElement {
-    v("h-[44px] flex-row items-center pl-[24px] pr-[24px] bg-[#f9fafb] border-b border-[#e5e7eb] rounded-t-[12px]")
+    orders_head_in(s, "rounded-t-[12px]")
+}
+
+fn orders_head_flat(s: State) -> impl IntoElement {
+    orders_head_in(s, "")
+}
+
+fn orders_head_in(s: State, radius: &str) -> impl IntoElement {
+    v(&format!("h-[44px] flex-row items-center pl-[24px] pr-[24px] bg-[#f9fafb] border-b border-[#e5e7eb] {radius}"))
         .child(t("ORDER", &format!("{HEAD} w-[116px]")))
         .child(t("CUSTOMER", &format!("{HEAD} w-[300px]")))
         .child(t("STATUS", &format!("{HEAD} w-[160px]")))
@@ -421,6 +429,31 @@ fn orders_card(s: State, orders: Vec<Order>) -> impl IntoElement {
         |o: &Order| o.number,
         |o, _| order_row(o.get_untracked()),
     ))
+}
+
+/// The `list` scenario, as `apps/nsh/src/OrderList.tsx`: the orders header over the full width,
+/// then NSH's virtual list of `rows` orders. A row's order is made from its index when the row
+/// comes into view, as `list_order` and `order` of the spec do; a recycled cell rebuilds its row.
+fn order_list() -> impl IntoElement {
+    let s = State {
+        active: signal(0),
+        query: signal(String::new()),
+        shown: signal([true; 4]),
+        sorted: signal(false),
+        compare: signal(false),
+        segment: signal(0),
+        live: signal(false),
+        tick: signal(0),
+    };
+    let count = data::rows();
+    let indices = computed(move || data::list_order(count, s.sorted.get()));
+    v("flex-1 bg-white").child(orders_head_flat(s)).child(
+        virtual_list(count, move |at| {
+            dynamic(move || order_row(data::order(indices.with(|i| i[at.index()]) as usize)))
+        })
+        .keys(move || indices.get())
+        .app_class(cls("flex-1")),
+    )
 }
 
 fn order_row(order: Order) -> impl IntoElement {

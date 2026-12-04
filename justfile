@@ -14,6 +14,7 @@ limit := "systemd-run --user --scope -q -p MemorySwapMax=0 -p MemoryMax="
 build:
     for app in {{apps}}; do just build-app $app; done
     just build-editions
+    just build-nsh
     cd runner && {{limit}}{{build_mem}} cargo build --release
 
 # Build one framework app, such as `just build-app iced`. An app with a web page in `ui/` (the
@@ -21,6 +22,15 @@ build:
 build-app name:
     cd apps/{{name}} && if [ -f ui/package.json ]; then (cd ui && npm ci && npm run build); fi
     cd apps/{{name}} && {{limit}}{{build_mem}} cargo build --release
+
+# Build the two NSH apps. The TSX app is packaged with the `nsh` CLI and `run.sh`, which
+# launches the package, is linked where the runner looks for `nsh-bench`. The Rust app is a plain
+# release build.
+build-nsh:
+    command -v nsh >/dev/null || { echo "build-nsh needs the nsh CLI (https://nsh.dev)" >&2; exit 1; }
+    cd apps/nsh && {{limit}}{{build_mem}} nsh package --target linux
+    mkdir -p apps/nsh/target/release && ln -sf ../../run.sh apps/nsh/target/release/nsh-bench
+    cd apps/nsh-rs && {{limit}}{{build_mem}} cargo build --release
 
 # Build the editions that are feature builds of an app: GPUI and iced with their opt-in caching,
 # and Dioxus Native with the Skia renderer.
