@@ -6,6 +6,16 @@
 <title>gui-bench · NSH against the GUI frameworks</title>
 <meta name="description" content="NSH (Native Shell) measured beside the Rust GUI frameworks, Slint, Qt, MyGo and Tauri in gui-bench: response time, smoothness, memory and startup, with every number in data.json.">
 <link rel="icon" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huacnlee.github.io/gui-bench/">
+<meta property="og:title" content="gui-bench · NSH against the GUI frameworks">
+<meta property="og:description" content="Where NSH ranks beside the Rust GUI frameworks, Slint, Qt, MyGo and Tauri: startup, memory, response time and smoothness, from the newest run.">
+<meta property="og:image" content="https://huacnlee.github.io/gui-bench/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NSH's rank and the leaders in six gui-bench metrics at 3,000 rows">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://huacnlee.github.io/gui-bench/og.png">
 <link rel="alternate" type="application/json" href="data.json" title="Every number on this page, as JSON">
 <script>
   // Applies the saved theme before the first paint: system, light or dark.
@@ -31,7 +41,7 @@
     <div class="nav__end">
       <nav class="nav__links" aria-label="Links">
         <a href="https://nsh.dev">NSH</a>
-        <a href="https://nsh.dev/docs/">Docs</a>
+        <a href="https://github.com/huacnlee/gui-bench"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>Bench Source</a>
       </nav>
       <div class="theme" role="radiogroup" aria-label="Theme">
         <button type="button" role="radio" data-theme="system" aria-label="System theme" title="System">
@@ -44,9 +54,6 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
         </button>
       </div>
-      <a class="icon-link" href="https://github.com/huacnlee/gui-bench" aria-label="huacnlee/gui-bench on GitHub" title="huacnlee/gui-bench">
-        <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-      </a>
     </div>
   </div>
 </header>

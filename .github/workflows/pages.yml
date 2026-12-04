@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     # A new run in data/ updates the page: site.py writes site/data.json from the newest one.
-    paths: ["data/**", "site/**", "plots/site.py", ".github/workflows/pages.yml"]
+    paths: ["data/**", "site/**", "plots/site.py", "plots/og.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -25,6 +25,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 plots/site.py
+      # The share image: NSH's ranks from data.json, drawn as SVG and turned into a PNG.
+      - run: sudo apt-get install -y --no-install-recommends librsvg2-bin fonts-inter
+      - run: python3 plots/og.py && rsvg-convert site/og.svg -o site/og.png
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
