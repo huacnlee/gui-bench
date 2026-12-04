@@ -1,5 +1,5 @@
 // Renders the comparison page from `data.json`, which `plots/site.py` writes from the newest run in
-// `data/`: the theme switch, the headline numbers, the NSH rank tiles, one bar chart per metric,
+// `data/`: the theme switch, the one-line verdict, one bar chart per metric,
 // the full table and the run notes. Size and scale live in the URL.
 (async () => {
   const B = await (await fetch("data.json")).json();
@@ -10,7 +10,7 @@
     size: B.sizes[params.get("size")] ? params.get("size") : largest,
     scale: params.get("scale") === "log" ? "log" : "linear",
   };
-  const name = (fw) => fw;
+  const name = (fw) => (B.labels && B.labels[fw]) || fw;
   const isNsh = (fw) => B.nsh.includes(fw);
 
   const fmt = (v, unit) => {
@@ -78,7 +78,7 @@
 
   function barChart(metric, W) {
     const rows = sorted(metric);
-    const labelW = 96, valueW = 64, rowH = 25, barH = 15;
+    const labelW = 104, valueW = 56, rowH = 19, barH = 12;
     const plotW = W - labelW - valueW;
     const present = rows.filter((r) => r.v != null).map((r) => r.v);
     const max = Math.max(...present);
@@ -103,19 +103,14 @@
       const kind = r.fw === "nsh" ? " nsh tsx" : r.fw === "nsh-rs" ? " nsh rs" : "";
       const g = el("g", { class: `fw${kind}` });
       g.append(el("title", {}, `${name(r.fw)}: ${fmt(r.v, metric.unit)}`));
-      g.append(el("rect", { class: "rowbg", x: 0, y, width: W, height: rowH, rx: 6 }));
-      g.append(el("text", { x: labelW - 10, y: y + rowH / 2 + 4.5, "text-anchor": "end" }, name(r.fw)));
+      g.append(el("text", { x: labelW - 10, y: y + rowH / 2 + 4, "text-anchor": "end" }, name(r.fw)));
       if (r.v == null) {
-        g.append(el("text", { class: "skipped", x: labelW + 6, y: y + rowH / 2 + 4.5 }, "skipped"));
+        g.append(el("text", { class: "skipped", x: labelW + 6, y: y + rowH / 2 + 4 }, "skipped"));
       } else {
         const w = x(r.v);
         const by = y + (rowH - barH) / 2;
-        // Square at the baseline, rounded at the data end.
-        const rad = Math.min(4, w / 2);
-        const d = `M${labelW},${by} h${w - rad} a${rad},${rad} 0 0 1 ${rad},${rad} v${barH - 2 * rad} ` +
-          `a${rad},${rad} 0 0 1 -${rad},${rad} h-${w - rad} Z`;
-        if (w > 0) g.append(el("path", { class: "bar", d }));
-        g.append(el("text", { x: labelW + w + 7, y: y + rowH / 2 + 4.5 }, fmt(r.v)));
+        if (w > 0) g.append(el("rect", { class: "bar", x: labelW, y: by, width: w, height: barH }));
+        g.append(el("text", { x: labelW + w + 7, y: y + rowH / 2 + 4 }, fmt(r.v)));
       }
       svg.append(g);
     });
@@ -140,45 +135,29 @@
     seg("scale", [["linear", "Linear"], ["log", "Log"]], state.scale, "scale");
   }
 
-  // Headline numbers of NSH at the largest size.
-  function renderStats() {
-    const size = B.sizes[largest];
-    const v = size.values;
-    const i = B.frameworks.indexOf("nsh");
-    const k = `${Math.round(size.elements / 1000)}k elements`;
-    const stats = [
-      [fmt(v.hover_row[i]), "ms", `hover response, ${k}`],
-      [fmt(v.click_sort[i]), "ms", `sort response, ${k}`],
-      [fmt(v.idle_cpu[i]), "ms/s", "CPU at rest"],
-      [fmt(v.idle_rss[i]), "MB", `memory, ${k}`],
-    ];
-    document.getElementById("stats").replaceChildren(...stats.map(([n, unit, label]) => {
-      const d = html("div");
-      const dd = html("dd", "", n);
-      dd.append(html("small", "", unit));
-      d.append(dd, html("dt", "", label));
-      return d;
-    }));
+  const sizeShort = () => B.sizes[state.size].short;
+
+  // One sentence from the data: where nsh comes first at the selected size.
+  function renderVerdict() {
+    const ranked = B.metrics.map((m) => rankOf(m, "nsh")).filter(Boolean);
+    const first = ranked.filter((r) => r.rank === 1).length;
+    const top3 = ranked.filter((r) => r.rank <= 3).length;
+    document.getElementById("verdict").textContent = ranked.length
+      ? `At ${sizeShort()}, nsh ranks first in ${first} of the ${ranked.length} metrics it was measured on, ` +
+        `and in the top three in ${top3}.`
+      : "";
   }
 
-  function renderRanks() {
-    document.getElementById("ranks").replaceChildren(...B.metrics.map((m) => {
-      const tsx = rankOf(m, "nsh");
-      const rs = rankOf(m, "nsh-rs");
-      const b = html("button", "rank");
-      b.type = "button";
-      b.dataset.tier = !tsx || m.note ? "" : tsx.rank <= 2 ? "top" : tsx.rank > tsx.of - 3 ? "low" : "";
-      b.onclick = () => document.getElementById(`m-${m.id}`).scrollIntoView({ behavior: "smooth", block: "center" });
-      const pos = html("div", "rank__pos", tsx ? `#${tsx.rank}` : "—");
-      if (tsx) pos.append(html("small", "", `of ${tsx.of} · nsh`));
-      b.append(
-        html("div", "rank__name", m.label),
-        pos,
-        html("div", "rank__rs", rs ? `nsh-rs #${rs.rank}` : "nsh-rs —"),
-        html("div", "rank__val", `${fmt(tsx && tsx.v, m.unit)} · ${m.better} is better${m.note ? " · see note" : ""}`),
-      );
-      return b;
-    }));
+  // Says which metrics have no nsh value at the selected size, and why.
+  function renderMissing() {
+    const missing = B.metrics.filter((m) => !rankOf(m, "nsh"));
+    const note = document.getElementById("missing");
+    note.hidden = !missing.length;
+    note.textContent = missing.length
+      ? `No nsh value for ${missing.length} of the ${B.metrics.length} metrics in this run: its menu step ` +
+        `found no popup window, so the runner skipped every later step for nsh and nsh-rs. ` +
+        `The next run measures them.`
+      : "";
   }
 
   function renderCharts() {
@@ -187,7 +166,10 @@
       const section = html("section");
       section.append(html("h2", "", g));
       const grid = html("div", "grid");
-      for (const m of B.metrics.filter((m) => m.group === g)) {
+      const metrics = B.metrics.filter((m) => m.group === g);
+      // Up to four in a row; larger groups go three to a row, and a short last row stretches.
+      grid.style.setProperty("--cols", metrics.length <= 4 ? metrics.length : 3);
+      for (const m of metrics) {
         const card = html("article", "card chart");
         card.id = `m-${m.id}`;
         card.dataset.metric = m.id;
@@ -208,44 +190,55 @@
   function drawCharts() {
     for (const card of document.querySelectorAll(".chart[data-metric]")) {
       const m = B.metrics.find((m) => m.id === card.dataset.metric);
-      const svg = barChart(m, Math.max(280, card.clientWidth - 42));
+      const svg = barChart(m, Math.max(280, card.clientWidth - 34));
       const old = card.querySelector("svg");
       if (old) old.replaceWith(svg);
       else card.querySelector(".chart__sub").after(svg);
     }
   }
 
+  // One row per framework, one column per metric, grouped like the charts.
   function renderTable() {
     const vals = B.sizes[state.size].values;
-    const thead = html("thead");
+    const groups = [...new Set(B.metrics.map((m) => m.group))];
+    const gr = html("tr", "groups");
+    gr.append(html("th"));
+    for (const g of groups) {
+      const th = html("th", "", g);
+      th.colSpan = B.metrics.filter((m) => m.group === g).length;
+      gr.append(th);
+    }
     const hr = html("tr");
-    hr.append(html("th", "", "metric"));
-    for (const fw of B.frameworks) hr.append(html("th", isNsh(fw) ? "nsh" : "", name(fw)));
-    thead.append(hr);
+    hr.append(html("th", "", "framework"));
+    B.metrics.forEach((m, k) => {
+      const first = k === 0 || B.metrics[k - 1].group !== m.group;
+      const th = html("th", first ? "start" : "", m.short || m.label);
+      th.append(html("span", "unit", `${m.unit} ${m.better === "lower" ? "↓" : "↑"}`));
+      th.title = `${m.label}: ${m.unit}, ${m.better} is better`;
+      hr.append(th);
+    });
+    const thead = html("thead");
+    thead.append(gr, hr);
+
+    const ends = Object.fromEntries(B.metrics.map((m) => {
+      const present = vals[m.id].filter((v) => v != null);
+      const lo = Math.min(...present), hi = Math.max(...present);
+      return [m.id, m.better === "lower" ? [lo, hi] : [hi, lo]];
+    }));
     const tbody = html("tbody");
-    let group = "";
-    for (const m of B.metrics) {
-      if (m.group !== group) {
-        group = m.group;
-        const gr = html("tr", "group");
-        const td = html("td", "", group);
-        td.colSpan = B.frameworks.length + 1;
-        gr.append(td);
-        tbody.append(gr);
-      }
-      const row = vals[m.id];
-      const present = row.filter((v) => v != null);
-      const best = m.better === "lower" ? Math.min(...present) : Math.max(...present);
-      const tr = html("tr");
-      const first = html("td", "", `${m.label} `);
-      first.append(html("span", "unit", m.unit));
-      tr.append(first);
-      row.forEach((v, i) => {
-        const cls = [isNsh(B.frameworks[i]) ? "nsh" : "", v === best ? "best" : ""].join(" ").trim();
+    B.frameworks.forEach((fw, i) => {
+      const tr = html("tr", fw === "nsh" ? "nsh tsx" : fw === "nsh-rs" ? "nsh rs" : "");
+      tr.append(html("td", "", name(fw)));
+      B.metrics.forEach((m, k) => {
+        const v = vals[m.id][i];
+        const first = k === 0 || B.metrics[k - 1].group !== m.group;
+        const [best, worst] = ends[m.id];
+        const mark = v == null || best === worst ? "" : v === best ? "best" : v === worst ? "worst" : "";
+        const cls = [first ? "start" : "", mark].join(" ").trim();
         tr.append(html("td", cls, v == null ? "—" : fmt(v)));
       });
       tbody.append(tr);
-    }
+    });
     document.getElementById("table").replaceChildren(thead, tbody);
   }
 
@@ -266,14 +259,22 @@
     const csv = html("a", "", "summary.csv");
     csv.href = r.summary_csv;
     source.append(readme, " and ", csv, ".");
-    document.getElementById("run").replaceChildren(source, html("li", "", `Frameworks: ${versions.join(", ")}.`));
+    const h = r.host || {};
+    const machine = [h.cpu, h.gpu, h.memory, h.os, h.kernel,
+      h.governor && `${h.governor} CPU governor`].filter(Boolean).join(", ");
+    const setup = html("li", "",
+      `Measured on one machine${machine ? ` (${machine})` : ""}, in a headless Wayland compositor at ` +
+      `${r.output.width}×${r.output.height} and ${r.hz} Hz, ${r.effort.iterations} iterations and ` +
+      `${r.effort.launches} launches per cell.`);
+    document.getElementById("run").replaceChildren(setup, source, html("li", "", `Frameworks: ${versions.join(", ")}.`));
     document.getElementById("hero-frameworks").textContent =
       B.frameworks.filter((fw) => !isNsh(fw)).length;
   }
 
   function render() {
     renderControls();
-    renderRanks();
+    renderVerdict();
+    renderMissing();
     renderCharts();
     renderTable();
   }
@@ -292,7 +293,6 @@
   });
 
   initTheme();
-  renderStats();
   renderRun();
   render();
 })();

@@ -2,7 +2,8 @@
 
 The page and AI agents read the same file. Each value is the median of the run's `summary.csv`
 for the `app` scenario at the main refresh rate; `null` marks a step with no value (skipped by
-the budget rule, or not measured). Usage: python3 plots/site.py [run dir] [out file]
+the budget rule, or not measured). The test machine comes from the run's optional `host.json`
+(free-text os, cpu, gpu, memory, kernel and governor). Usage: python3 plots/site.py [run dir] [out file]
 """
 
 import csv
@@ -21,6 +22,15 @@ NOTES = {
     "nsh-rs": "The same dashboard written in Rust against NSH's Rust API (apps/nsh-rs), with no "
               "TSX layer. Same NSH release as nsh.",
 }
+
+# Page names where the run's id would mislead: the gpui-kit apps measure GPUI, not gpui-kit.
+LABELS = {"gpui-kit": "gpui", "gpui-kit-tuned": "gpui-tuned", "gpui-kit-fast": "gpui-fast"}
+
+# One-line column heads for the numbers table.
+SHORT = {"startup": "Startup", "idle_cpu": "CPU", "idle_rss": "RSS", "idle_commits": "Commits",
+         "hover_row": "hover", "click_sort": "sort", "click_menu": "menu", "key_search": "search",
+         "key_type": "type", "page_messages": "page", "scroll_fps": "scroll",
+         "scroll_p99": "scroll p99", "wheel_fps": "wheel", "resize_fps": "resize", "live_fps": "live"}
 
 # (id, label, unit, better, group, measurement, section, metric, scale)
 METRICS = [
@@ -94,12 +104,15 @@ def build(run):
             "noisy": {k: v for k, v in noisy.items() if v},
         }
 
+    host_file = run / "host.json"
+    host = json.loads(host_file.read_text()) if host_file.exists() else {}
     started = datetime.datetime.fromtimestamp(meta["started_unix"], datetime.UTC)
     return {
         "about": (
             "gui-bench: the same analytics dashboard built in every framework and driven by "
             "real Wayland input in a headless compositor. sizes.<rows>.values.<metric id> holds "
-            "one value per entry of frameworks, in that order; null means no value (the step was "
+            "one value per entry of frameworks, in that order; labels gives the name the page shows "
+            "for an id where it differs; null means no value (the step was "
             "skipped by the budget rule or not measured). noisy lists frameworks whose sample "
             "the runner flagged as noisy. Each value is the median from summary.csv."
         ),
@@ -109,6 +122,7 @@ def build(run):
             "scenario": "app",
             "hz": hz,
             "output": meta["output"],
+            "host": host,
             "effort": meta["effort"],
             "readme": f"{REPO}/blob/main/data/{run.name}/README.md",
             "summary_csv": f"{REPO}/blob/main/data/{run.name}/summary.csv",
@@ -118,11 +132,12 @@ def build(run):
             },
         },
         "frameworks": frameworks,
+        "labels": {fw: LABELS[fw] for fw in frameworks if fw in LABELS},
         "notes": {fw: NOTES[fw] for fw in frameworks if fw in NOTES},
         "nsh": [fw for fw in FIRST if fw in frameworks],
         "metrics": [
-            {"id": mid, "label": label, "unit": unit, "better": better, "group": group,
-             "source": f"{meas} / {sec} / {name}"}
+            {"id": mid, "label": label, "short": SHORT.get(mid, label), "unit": unit,
+             "better": better, "group": group, "source": f"{meas} / {sec} / {name}"}
             for mid, label, unit, better, group, meas, sec, name, _ in METRICS
         ],
         "sizes": out_sizes,
