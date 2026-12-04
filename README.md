@@ -136,6 +136,11 @@ parts, framework versions. Each cell directory
 
 The [explorer](explorer/README.md) is a web app over the same data.
 
+[`site/`](site) is a static page that compares NSH with every framework in the
+numbers of the `app` scenario, published at
+<https://huacnlee.github.io/gui-bench/> by `.github/workflows/pages.yml` on
+every push to `main` that changes it.
+
 ## Method
 
 - Output: 1280x800, scale 1, 144 Hz. Times are compositor timestamps;
