@@ -1,0 +1,161 @@
+import { Theme, AppState, OrderRow } from "theme.slint";
+
+component HeaderTitle inherits Text {
+    font-size: 12px;
+    font-weight: 600;
+    color: Theme.muted;
+    vertical-alignment: center;
+}
+
+/// The header of the orders: the column titles, of which "AMOUNT" sorts the orders.
+export component OrderHeader inherits Rectangle {
+    /// Where the amount column ends, from the left.
+    in property <length> amount-end: 968px;
+    in property <length> radius: 0px;
+
+    height: Theme.header-height;
+    background: Theme.table-header-bg;
+    border-top-left-radius: root.radius;
+    border-top-right-radius: root.radius;
+
+    HeaderTitle {
+        x: 24px;
+        height: parent.height;
+        text: "ORDER";
+    }
+
+    HeaderTitle {
+        x: 140px;
+        height: parent.height;
+        text: "CUSTOMER";
+    }
+
+    HeaderTitle {
+        x: 440px;
+        height: parent.height;
+        text: "STATUS";
+    }
+
+    HeaderTitle {
+        x: 600px;
+        height: parent.height;
+        text: "PROGRESS";
+    }
+
+    sort := TouchArea {
+        x: root.amount-end - 120px;
+        width: 120px;
+        clicked => {
+            AppState.sorted = !AppState.sorted;
+            AppState.arrange();
+        }
+
+        HeaderTitle {
+            width: parent.width;
+            height: parent.height;
+            text: "AMOUNT";
+            horizontal-alignment: right;
+            color: AppState.sorted ? Theme.primary : Theme.muted;
+        }
+    }
+
+    Rectangle {
+        y: parent.height - 1px;
+        height: 1px;
+        background: Theme.rule;
+    }
+}
+
+/// One order row.
+export component OrderRowView inherits Rectangle {
+    in property <OrderRow> order;
+    /// Where the amount ends, from the left.
+    in property <length> amount-end: 968px;
+
+    height: Theme.row-height;
+    background: touch.has-hover ? Theme.row-hover : Theme.card-bg;
+
+    touch := TouchArea { }
+
+    Text {
+        x: 24px;
+        height: parent.height;
+        text: root.order.number;
+        font-size: 14px;
+        color: Theme.muted;
+        vertical-alignment: center;
+    }
+
+    Rectangle {
+        x: 140px;
+        width: 28px;
+        height: 28px;
+        border-radius: 14px;
+        background: root.order.avatar;
+
+        Text {
+            text: root.order.initials;
+            font-size: 11px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+    }
+
+    Text {
+        x: 180px;
+        height: parent.height;
+        text: root.order.customer;
+        font-size: 14px;
+        color: Theme.text;
+        vertical-alignment: center;
+    }
+
+    Rectangle {
+        x: 440px;
+        height: 22px;
+        width: pill-text.preferred-width + 20px;
+        border-radius: 11px;
+        background: root.order.pill-bg;
+
+        pill-text := Text {
+            text: root.order.status;
+            font-size: 12px;
+            font-weight: 600;
+            color: root.order.pill-fg;
+        }
+    }
+
+    Rectangle {
+        x: 600px;
+        width: 120px;
+        height: 6px;
+        border-radius: 3px;
+        background: Theme.track;
+
+        Rectangle {
+            x: 0;
+            width: parent.width * root.order.progress;
+            height: parent.height;
+            border-radius: 3px;
+            background: Theme.primary;
+        }
+    }
+
+    Text {
+        x: root.amount-end - 120px;
+        width: 120px;
+        height: parent.height;
+        text: root.order.amount;
+        font-size: 14px;
+        font-weight: 600;
+        color: Theme.text;
+        horizontal-alignment: right;
+        vertical-alignment: center;
+    }
+
+    Rectangle {
+        y: parent.height - 1px;
+        height: 1px;
+        background: Theme.row-rule;
+    }
+}

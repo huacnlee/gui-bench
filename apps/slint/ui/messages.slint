@@ -1,0 +1,87 @@
+import { ScrollView } from "std-widgets.slint";
+import { Theme, AppState, Message } from "theme.slint";
+import { Card } from "overview.slint";
+
+component MessageCard inherits Card {
+    in property <Message> message;
+
+    HorizontalLayout {
+        padding-top: 16px;
+        padding-bottom: 16px;
+        padding-left: 20px;
+        padding-right: 20px;
+        spacing: 12px;
+
+        VerticalLayout {
+            alignment: start;
+
+            Rectangle {
+                width: 36px;
+                height: 36px;
+                border-radius: 18px;
+                background: root.message.avatar;
+
+                Text {
+                    text: root.message.initials;
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: #ffffff;
+                }
+            }
+        }
+
+        VerticalLayout {
+            HorizontalLayout {
+                height: 20px;
+                spacing: 8px;
+                alignment: start;
+
+                Text {
+                    text: root.message.author;
+                    font-size: 14px;
+                    font-weight: 600;
+                    color: Theme.text;
+                    vertical-alignment: center;
+                }
+
+                Text {
+                    text: root.message.time;
+                    font-size: 13px;
+                    color: Theme.muted;
+                    vertical-alignment: center;
+                }
+            }
+
+            Text {
+                text: root.message.body;
+                font-size: 14px;
+                color: Theme.text;
+                wrap: word-wrap;
+            }
+        }
+    }
+}
+
+/// The feed of message cards.
+export component Messages inherits ScrollView {
+    VerticalLayout {
+        padding: 24px;
+        spacing: 12px;
+
+        for message in AppState.messages: MessageCard {
+            message: message;
+        }
+    }
+}
+
+/// The page of the nav items without content.
+export component EmptyPage inherits Rectangle {
+    Text {
+        y: 72px;
+        width: parent.width;
+        text: "Nothing here yet";
+        font-size: 14px;
+        color: Theme.muted;
+        horizontal-alignment: center;
+    }
+}

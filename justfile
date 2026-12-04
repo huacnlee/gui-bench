@@ -4,6 +4,9 @@ default: build run plots
 # The framework apps under `apps/`.
 apps := "zgui gpui-kit gpui-kit-fast freya vizia floem iced egui dioxus lorelei tauri"
 
+# Apps that run only by name. Flutter and Qt need their own SDKs, MyGo needs Go: `just build-extra`.
+extra_apps := "rune slint mygo flutter qt"
+
 # Memory limits: the runner and the apps it launches, and one app build. Each runs in its own
 # systemd scope without swap, so a runaway process is killed there instead of stalling the host.
 run_mem := "16G"
@@ -20,7 +23,11 @@ build:
 # Tauri app) builds the page first, since the binary embeds it.
 build-app name:
     cd apps/{{name}} && if [ -f ui/package.json ]; then (cd ui && npm ci && npm run build); fi
-    cd apps/{{name}} && {{limit}}{{build_mem}} cargo build --release
+    cd apps/{{name}} && if [ -x build.sh ]; then {{limit}}{{build_mem}} ./build.sh; else {{limit}}{{build_mem}} cargo build --release; fi
+
+# Build the apps that run only by name.
+build-extra:
+    for app in {{extra_apps}}; do just build-app $app; done
 
 # Build the editions that are feature builds of an app: GPUI and iced with their opt-in caching,
 # and Dioxus Native with the Skia renderer.

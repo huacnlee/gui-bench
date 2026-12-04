@@ -1,0 +1,130 @@
+import { Theme, AppState } from "theme.slint";
+
+component NavItem inherits Rectangle {
+    in property <int> index;
+    in property <string> label;
+    in property <int> badge;
+    property <bool> active: AppState.active == root.index;
+
+    border-radius: 8px;
+    background: root.active ? Theme.nav-active : touch.has-hover ? Theme.nav-hover : transparent;
+
+    Rectangle {
+        x: 16px;
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        background: root.active ? Theme.nav-icon-active : Theme.nav-icon;
+    }
+
+    Text {
+        x: 44px;
+        text: root.label;
+        font-size: 14px;
+        color: root.active ? #ffffff : Theme.sidebar-text;
+        vertical-alignment: center;
+        height: parent.height;
+    }
+
+    if root.badge > 0: Rectangle {
+        x: parent.width - 12px - self.width;
+        height: 20px;
+        width: badge-text.preferred-width + 14px;
+        border-radius: 10px;
+        background: Theme.badge-bg;
+
+        badge-text := Text {
+            text: root.badge;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+    }
+
+    touch := TouchArea {
+        clicked => {
+            AppState.active = root.index;
+        }
+    }
+}
+
+export component Sidebar inherits Rectangle {
+    in property <[string]> items;
+    in property <int> badge-item;
+    in property <int> badge-count;
+
+    background: Theme.sidebar-bg;
+
+    // The brand.
+    Rectangle {
+        x: 20px;
+        y: 18px;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: Theme.logo;
+    }
+
+    Text {
+        x: 60px;
+        y: 18px;
+        height: 28px;
+        text: "Acme Analytics";
+        font-size: 16px;
+        font-weight: 700;
+        color: #ffffff;
+        vertical-alignment: center;
+    }
+
+    for label[i] in root.items: NavItem {
+        x: 12px;
+        y: 80px + i * 44px;
+        width: 216px;
+        height: 40px;
+        index: i;
+        label: label;
+        badge: i == root.badge-item ? root.badge-count : 0;
+    }
+
+    // The user.
+    Rectangle {
+        y: root.height - 80px;
+        height: 1px;
+        background: Theme.sidebar-rule;
+    }
+
+    Rectangle {
+        x: 20px;
+        y: root.height - 60px;
+        width: 32px;
+        height: 32px;
+        border-radius: 16px;
+        background: Theme.user;
+
+        Text {
+            text: "AL";
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+    }
+
+    VerticalLayout {
+        x: 64px;
+        y: root.height - 60px;
+        height: 32px;
+        alignment: center;
+
+        Text {
+            text: "Ada Lovelace";
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        Text {
+            text: "Admin";
+            font-size: 12px;
+            color: Theme.sidebar-muted;
+        }
+    }
+}

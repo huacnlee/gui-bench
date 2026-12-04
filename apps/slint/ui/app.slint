@@ -1,0 +1,87 @@
+// gui-bench in Slint: the `app` window and the `list` window of apps/shared/dashboard.rs.
+
+import { ListView, Palette } from "std-widgets.slint";
+import { Theme, AppState, Kpi, Bar, OrderRow, Message } from "theme.slint";
+import { Sidebar } from "sidebar.slint";
+import { Topbar } from "topbar.slint";
+import { Overview } from "overview.slint";
+import { Messages, EmptyPage } from "messages.slint";
+import { OrderHeader, OrderRowView } from "orders.slint";
+
+export { AppState, Kpi, Bar, OrderRow, Message }
+
+/// The `app` scenario.
+export component AppWindow inherits Window {
+    in property <[string]> nav-items;
+    in property <int> messages-item;
+    in property <int> badge-count;
+    in property <[string]> segments;
+    in property <[string]> menu-items;
+
+    title: "gui-bench app";
+    preferred-width: 1280px;
+    preferred-height: 800px;
+    min-width: 400px;
+    min-height: 300px;
+    background: Theme.page-bg;
+    init => {
+        Palette.color-scheme = ColorScheme.light;
+    }
+
+    HorizontalLayout {
+        Sidebar {
+            width: 240px;
+            items: root.nav-items;
+            badge-item: root.messages-item;
+            badge-count: root.badge-count;
+        }
+
+        VerticalLayout {
+            min-width: 0;
+
+            Topbar {
+                height: 64px;
+                title: root.nav-items[AppState.active];
+                menu-items: root.menu-items;
+            }
+
+            Rectangle {
+                min-height: 0;
+
+                if AppState.active == 0: Overview {
+                    segments: root.segments;
+                }
+
+                if AppState.active == root.messages-item: Messages { }
+
+                if AppState.active != 0 && AppState.active != root.messages-item: EmptyPage { }
+            }
+        }
+    }
+}
+
+/// The `list` scenario: the header of the orders over the orders in Slint's virtual list.
+export component ListWindow inherits Window {
+    title: "gui-bench list";
+    preferred-width: 1280px;
+    preferred-height: 800px;
+    min-width: 400px;
+    min-height: 300px;
+    background: Theme.card-bg;
+    init => {
+        Palette.color-scheme = ColorScheme.light;
+    }
+
+    VerticalLayout {
+        OrderHeader {
+            amount-end: self.width - 24px;
+        }
+
+        list := ListView {
+            for order in AppState.orders: OrderRowView {
+                order: order;
+                amount-end: list.visible-width - 24px;
+            }
+        }
+    }
+}
