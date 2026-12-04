@@ -197,37 +197,45 @@
     }
   }
 
+  // One row per framework, one column per metric, grouped like the charts.
   function renderTable() {
     const vals = B.sizes[state.size].values;
-    const thead = html("thead");
+    const groups = [...new Set(B.metrics.map((m) => m.group))];
+    const gr = html("tr", "groups");
+    gr.append(html("th"));
+    for (const g of groups) {
+      const th = html("th", "", g);
+      th.colSpan = B.metrics.filter((m) => m.group === g).length;
+      gr.append(th);
+    }
     const hr = html("tr");
-    hr.append(html("th", "", "metric"));
-    for (const fw of B.frameworks) hr.append(html("th", isNsh(fw) ? "nsh" : "", name(fw)));
-    thead.append(hr);
+    hr.append(html("th", "", "framework"));
+    B.metrics.forEach((m, k) => {
+      const first = k === 0 || B.metrics[k - 1].group !== m.group;
+      const th = html("th", first ? "start" : "", m.label);
+      th.append(html("span", "unit", `${m.unit} ${m.better === "lower" ? "↓" : "↑"}`));
+      th.title = `${m.unit}, ${m.better} is better`;
+      hr.append(th);
+    });
+    const thead = html("thead");
+    thead.append(gr, hr);
+
+    const best = Object.fromEntries(B.metrics.map((m) => {
+      const present = vals[m.id].filter((v) => v != null);
+      return [m.id, m.better === "lower" ? Math.min(...present) : Math.max(...present)];
+    }));
     const tbody = html("tbody");
-    let group = "";
-    for (const m of B.metrics) {
-      if (m.group !== group) {
-        group = m.group;
-        const gr = html("tr", "group");
-        const td = html("td", "", group);
-        td.colSpan = B.frameworks.length + 1;
-        gr.append(td);
-        tbody.append(gr);
-      }
-      const row = vals[m.id];
-      const present = row.filter((v) => v != null);
-      const best = m.better === "lower" ? Math.min(...present) : Math.max(...present);
-      const tr = html("tr");
-      const first = html("td", "", `${m.label} `);
-      first.append(html("span", "unit", m.unit));
-      tr.append(first);
-      row.forEach((v, i) => {
-        const cls = [isNsh(B.frameworks[i]) ? "nsh" : "", v === best ? "best" : ""].join(" ").trim();
+    B.frameworks.forEach((fw, i) => {
+      const tr = html("tr", fw === "nsh" ? "nsh tsx" : fw === "nsh-rs" ? "nsh rs" : "");
+      tr.append(html("td", "", name(fw)));
+      B.metrics.forEach((m, k) => {
+        const v = vals[m.id][i];
+        const first = k === 0 || B.metrics[k - 1].group !== m.group;
+        const cls = [first ? "start" : "", v != null && v === best[m.id] ? "best" : ""].join(" ").trim();
         tr.append(html("td", cls, v == null ? "—" : fmt(v)));
       });
       tbody.append(tr);
-    }
+    });
     document.getElementById("table").replaceChildren(thead, tbody);
   }
 
