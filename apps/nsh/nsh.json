@@ -1,0 +1,14 @@
+{
+  "name": "gui-bench-nsh",
+  "id": "dev.guibench.nsh",
+  "version": "0.1.0",
+  "build": 1,
+  "window": {
+    "title": "gui-bench app",
+    "defaultSize": { "width": 1280, "height": 800 },
+    "frame": "none"
+  },
+  "capabilities": {
+    "process": { "env": ["GUI_BENCH_SCENARIO", "GUI_BENCH_ROWS"] }
+  }
+}

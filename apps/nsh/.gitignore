@@ -1,0 +1,3 @@
+target/
+.nsh/
+node_modules/
