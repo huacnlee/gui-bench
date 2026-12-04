@@ -6,7 +6,9 @@
   v0.8.1 measures 196 ms.
 - Host CPU governor was `powersave`; the run used `--allow-noisy-host`. Read absolute numbers
   as orders of magnitude, not exact values. `valid` in `summary.csv` marks noisy samples.
-- Known gaps: in the NSH app scenario the `click-menu` step reports no popup window, so the
-  following scroll / key-type / resize steps were skipped. No framework produced resize data.
+- The NSH app cells (both apps, 60 and 144 Hz) were re-run after the runner probed NSH v0.8.1
+  menus in the window (`popup_menus: false`): xdg_popup menus came with longbridge/nsh#3985,
+  after 0.8.1, so the popup probe saw no popup and skipped every later step. They now have
+  menu, key-search, key-type, scroll, resize and live data.
 - `run.json` indexes the run; `summary.csv` is `plots/export.py` output. Raw per-cell JSON and
   figures are not committed (about 300 MB); regenerate figures with `plots/all.py`.

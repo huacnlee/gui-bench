@@ -3956,68 +3956,6 @@
         "--scenario",
         "app",
         "--rows",
-        "300"
-      ],
-      "cell": {
-        "elements": 3528,
-        "framework": "nsh-rs",
-        "hz": 60.0,
-        "part": "pacing",
-        "rows": 300,
-        "scenario": "app"
-      },
-      "dir": "app/nsh-rs/60hz/300",
-      "done": [
-        "startup",
-        "layout",
-        "scroll",
-        "scroll-wheel",
-        "scroll-fling",
-        "resize",
-        "live"
-      ],
-      "errors": [],
-      "missed_refreshes": false,
-      "over_budget": false,
-      "skipped": [],
-      "stopped": null
-    },
-    {
-      "args": [
-        "--scenario",
-        "app",
-        "--rows",
-        "1000"
-      ],
-      "cell": {
-        "elements": 11228,
-        "framework": "nsh-rs",
-        "hz": 60.0,
-        "part": "pacing",
-        "rows": 1000,
-        "scenario": "app"
-      },
-      "dir": "app/nsh-rs/60hz/1000",
-      "done": [
-        "startup",
-        "layout",
-        "scroll",
-        "scroll-wheel",
-        "scroll-fling",
-        "resize",
-        "live"
-      ],
-      "errors": [],
-      "missed_refreshes": false,
-      "over_budget": false,
-      "skipped": [],
-      "stopped": null
-    },
-    {
-      "args": [
-        "--scenario",
-        "app",
-        "--rows",
         "30"
       ],
       "cell": {
@@ -6824,608 +6762,6 @@
     {
       "args": [
         "--scenario",
-        "app",
-        "--rows",
-        "300"
-      ],
-      "cell": {
-        "elements": 3528,
-        "framework": "nsh",
-        "hz": 144.0,
-        "part": "full",
-        "rows": 300,
-        "scenario": "app"
-      },
-      "dir": "app/nsh/144hz/300",
-      "done": [
-        "startup",
-        "layout",
-        "idle",
-        "hover-nav",
-        "hover-row",
-        "click-compare",
-        "click-filter",
-        "click-sort"
-      ],
-      "errors": [
-        [
-          "click-menu",
-          "a click on the menu opened no popup"
-        ]
-      ],
-      "missed_refreshes": false,
-      "over_budget": true,
-      "skipped": [
-        [
-          "menu-shot",
-          "a response before took over a second or never came"
-        ],
-        [
-          "key-search",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll-wheel",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll-fling",
-          "a response before took over a second or never came"
-        ],
-        [
-          "resize",
-          "a response before took over a second or never came"
-        ],
-        [
-          "live",
-          "a response before took over a second or never came"
-        ],
-        [
-          "page-messages",
-          "a response before took over a second or never came"
-        ],
-        [
-          "to-messages",
-          "a response before took over a second or never came"
-        ],
-        [
-          "page-overview",
-          "a response before took over a second or never came"
-        ],
-        [
-          "key-type",
-          "a response before took over a second or never came"
-        ],
-        [
-          "resize-messages",
-          "a response before took over a second or never came"
-        ]
-      ],
-      "stopped": null
-    },
-    {
-      "args": [
-        "--scenario",
-        "app",
-        "--rows",
-        "1000"
-      ],
-      "cell": {
-        "elements": 11228,
-        "framework": "nsh",
-        "hz": 144.0,
-        "part": "full",
-        "rows": 1000,
-        "scenario": "app"
-      },
-      "dir": "app/nsh/144hz/1000",
-      "done": [
-        "startup",
-        "layout",
-        "idle",
-        "hover-nav",
-        "hover-row",
-        "click-compare",
-        "click-filter",
-        "click-sort"
-      ],
-      "errors": [
-        [
-          "click-menu",
-          "a click on the menu opened no popup"
-        ]
-      ],
-      "missed_refreshes": false,
-      "over_budget": true,
-      "skipped": [
-        [
-          "menu-shot",
-          "a response before took over a second or never came"
-        ],
-        [
-          "key-search",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll-wheel",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll-fling",
-          "a response before took over a second or never came"
-        ],
-        [
-          "resize",
-          "a response before took over a second or never came"
-        ],
-        [
-          "live",
-          "a response before took over a second or never came"
-        ],
-        [
-          "page-messages",
-          "a response before took over a second or never came"
-        ],
-        [
-          "to-messages",
-          "a response before took over a second or never came"
-        ],
-        [
-          "page-overview",
-          "a response before took over a second or never came"
-        ],
-        [
-          "key-type",
-          "a response before took over a second or never came"
-        ],
-        [
-          "resize-messages",
-          "a response before took over a second or never came"
-        ]
-      ],
-      "stopped": null
-    },
-    {
-      "args": [
-        "--scenario",
-        "app",
-        "--rows",
-        "3000"
-      ],
-      "cell": {
-        "elements": 33228,
-        "framework": "nsh",
-        "hz": 144.0,
-        "part": "full",
-        "rows": 3000,
-        "scenario": "app"
-      },
-      "dir": "app/nsh/144hz/3000",
-      "done": [
-        "startup",
-        "layout",
-        "idle",
-        "hover-nav",
-        "hover-row",
-        "click-compare",
-        "click-filter",
-        "click-sort"
-      ],
-      "errors": [
-        [
-          "click-menu",
-          "a click on the menu opened no popup"
-        ]
-      ],
-      "missed_refreshes": false,
-      "over_budget": true,
-      "skipped": [
-        [
-          "menu-shot",
-          "a response before took over a second or never came"
-        ],
-        [
-          "key-search",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll-wheel",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll-fling",
-          "a response before took over a second or never came"
-        ],
-        [
-          "resize",
-          "a response before took over a second or never came"
-        ],
-        [
-          "live",
-          "a response before took over a second or never came"
-        ],
-        [
-          "page-messages",
-          "a response before took over a second or never came"
-        ],
-        [
-          "to-messages",
-          "a response before took over a second or never came"
-        ],
-        [
-          "page-overview",
-          "a response before took over a second or never came"
-        ],
-        [
-          "key-type",
-          "a response before took over a second or never came"
-        ],
-        [
-          "resize-messages",
-          "a response before took over a second or never came"
-        ]
-      ],
-      "stopped": null
-    },
-    {
-      "args": [
-        "--scenario",
-        "app",
-        "--rows",
-        "30"
-      ],
-      "cell": {
-        "elements": 558,
-        "framework": "nsh-rs",
-        "hz": 144.0,
-        "part": "full",
-        "rows": 30,
-        "scenario": "app"
-      },
-      "dir": "app/nsh-rs/144hz/30",
-      "done": [
-        "startup",
-        "layout",
-        "idle",
-        "hover-nav",
-        "hover-row",
-        "click-compare",
-        "click-filter",
-        "click-sort"
-      ],
-      "errors": [
-        [
-          "click-menu",
-          "a click on the menu opened no popup"
-        ]
-      ],
-      "missed_refreshes": false,
-      "over_budget": true,
-      "skipped": [
-        [
-          "menu-shot",
-          "a response before took over a second or never came"
-        ],
-        [
-          "key-search",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll",
-          "the rows are shorter than the scroll"
-        ],
-        [
-          "scroll-wheel",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll-fling",
-          "the rows are shorter than the scroll"
-        ],
-        [
-          "resize",
-          "a response before took over a second or never came"
-        ],
-        [
-          "live",
-          "a response before took over a second or never came"
-        ],
-        [
-          "page-messages",
-          "a response before took over a second or never came"
-        ],
-        [
-          "to-messages",
-          "a response before took over a second or never came"
-        ],
-        [
-          "page-overview",
-          "a response before took over a second or never came"
-        ],
-        [
-          "key-type",
-          "a response before took over a second or never came"
-        ],
-        [
-          "resize-messages",
-          "a response before took over a second or never came"
-        ]
-      ],
-      "stopped": null
-    },
-    {
-      "args": [
-        "--scenario",
-        "app",
-        "--rows",
-        "300"
-      ],
-      "cell": {
-        "elements": 3528,
-        "framework": "nsh-rs",
-        "hz": 144.0,
-        "part": "full",
-        "rows": 300,
-        "scenario": "app"
-      },
-      "dir": "app/nsh-rs/144hz/300",
-      "done": [
-        "startup",
-        "layout",
-        "idle",
-        "hover-nav",
-        "hover-row",
-        "click-compare",
-        "click-filter",
-        "click-sort"
-      ],
-      "errors": [
-        [
-          "click-menu",
-          "a click on the menu opened no popup"
-        ]
-      ],
-      "missed_refreshes": false,
-      "over_budget": true,
-      "skipped": [
-        [
-          "menu-shot",
-          "a response before took over a second or never came"
-        ],
-        [
-          "key-search",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll-wheel",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll-fling",
-          "a response before took over a second or never came"
-        ],
-        [
-          "resize",
-          "a response before took over a second or never came"
-        ],
-        [
-          "live",
-          "a response before took over a second or never came"
-        ],
-        [
-          "page-messages",
-          "a response before took over a second or never came"
-        ],
-        [
-          "to-messages",
-          "a response before took over a second or never came"
-        ],
-        [
-          "page-overview",
-          "a response before took over a second or never came"
-        ],
-        [
-          "key-type",
-          "a response before took over a second or never came"
-        ],
-        [
-          "resize-messages",
-          "a response before took over a second or never came"
-        ]
-      ],
-      "stopped": null
-    },
-    {
-      "args": [
-        "--scenario",
-        "app",
-        "--rows",
-        "1000"
-      ],
-      "cell": {
-        "elements": 11228,
-        "framework": "nsh-rs",
-        "hz": 144.0,
-        "part": "full",
-        "rows": 1000,
-        "scenario": "app"
-      },
-      "dir": "app/nsh-rs/144hz/1000",
-      "done": [
-        "startup",
-        "layout",
-        "idle",
-        "hover-nav",
-        "hover-row",
-        "click-compare",
-        "click-filter",
-        "click-sort"
-      ],
-      "errors": [
-        [
-          "click-menu",
-          "a click on the menu opened no popup"
-        ]
-      ],
-      "missed_refreshes": false,
-      "over_budget": true,
-      "skipped": [
-        [
-          "menu-shot",
-          "a response before took over a second or never came"
-        ],
-        [
-          "key-search",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll-wheel",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll-fling",
-          "a response before took over a second or never came"
-        ],
-        [
-          "resize",
-          "a response before took over a second or never came"
-        ],
-        [
-          "live",
-          "a response before took over a second or never came"
-        ],
-        [
-          "page-messages",
-          "a response before took over a second or never came"
-        ],
-        [
-          "to-messages",
-          "a response before took over a second or never came"
-        ],
-        [
-          "page-overview",
-          "a response before took over a second or never came"
-        ],
-        [
-          "key-type",
-          "a response before took over a second or never came"
-        ],
-        [
-          "resize-messages",
-          "a response before took over a second or never came"
-        ]
-      ],
-      "stopped": null
-    },
-    {
-      "args": [
-        "--scenario",
-        "app",
-        "--rows",
-        "3000"
-      ],
-      "cell": {
-        "elements": 33228,
-        "framework": "nsh-rs",
-        "hz": 144.0,
-        "part": "full",
-        "rows": 3000,
-        "scenario": "app"
-      },
-      "dir": "app/nsh-rs/144hz/3000",
-      "done": [
-        "startup",
-        "layout",
-        "idle",
-        "hover-nav",
-        "hover-row",
-        "click-compare",
-        "click-filter",
-        "click-sort"
-      ],
-      "errors": [
-        [
-          "click-menu",
-          "a click on the menu opened no popup"
-        ]
-      ],
-      "missed_refreshes": false,
-      "over_budget": true,
-      "skipped": [
-        [
-          "menu-shot",
-          "a response before took over a second or never came"
-        ],
-        [
-          "key-search",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll-wheel",
-          "a response before took over a second or never came"
-        ],
-        [
-          "scroll-fling",
-          "a response before took over a second or never came"
-        ],
-        [
-          "resize",
-          "a response before took over a second or never came"
-        ],
-        [
-          "live",
-          "a response before took over a second or never came"
-        ],
-        [
-          "page-messages",
-          "a response before took over a second or never came"
-        ],
-        [
-          "to-messages",
-          "a response before took over a second or never came"
-        ],
-        [
-          "page-overview",
-          "a response before took over a second or never came"
-        ],
-        [
-          "key-type",
-          "a response before took over a second or never came"
-        ],
-        [
-          "resize-messages",
-          "a response before took over a second or never came"
-        ]
-      ],
-      "stopped": null
-    },
-    {
-      "args": [
-        "--scenario",
         "list",
         "--rows",
         "10000"
@@ -7699,6 +7035,702 @@
         ]
       ],
       "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "300"
+      ],
+      "cell": {
+        "elements": 3528,
+        "framework": "nsh",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 300,
+        "scenario": "app"
+      },
+      "dir": "app/nsh/144hz/300",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "1000"
+      ],
+      "cell": {
+        "elements": 11228,
+        "framework": "nsh",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 1000,
+        "scenario": "app"
+      },
+      "dir": "app/nsh/144hz/1000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "3000"
+      ],
+      "cell": {
+        "elements": 33228,
+        "framework": "nsh",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 3000,
+        "scenario": "app"
+      },
+      "dir": "app/nsh/144hz/3000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "30"
+      ],
+      "cell": {
+        "elements": 558,
+        "framework": "nsh-rs",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 30,
+        "scenario": "app"
+      },
+      "dir": "app/nsh-rs/144hz/30",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll-wheel",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [
+        [
+          "scroll",
+          "the rows are shorter than the scroll"
+        ],
+        [
+          "scroll-fling",
+          "the rows are shorter than the scroll"
+        ]
+      ],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "300"
+      ],
+      "cell": {
+        "elements": 3528,
+        "framework": "nsh-rs",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 300,
+        "scenario": "app"
+      },
+      "dir": "app/nsh-rs/144hz/300",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "1000"
+      ],
+      "cell": {
+        "elements": 11228,
+        "framework": "nsh-rs",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 1000,
+        "scenario": "app"
+      },
+      "dir": "app/nsh-rs/144hz/1000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "3000"
+      ],
+      "cell": {
+        "elements": 33228,
+        "framework": "nsh-rs",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 3000,
+        "scenario": "app"
+      },
+      "dir": "app/nsh-rs/144hz/3000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "30"
+      ],
+      "cell": {
+        "elements": 558,
+        "framework": "nsh",
+        "hz": 60.0,
+        "part": "full",
+        "rows": 30,
+        "scenario": "app"
+      },
+      "dir": "app/nsh/60hz/30",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll-wheel",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [
+        [
+          "scroll",
+          "the rows are shorter than the scroll"
+        ],
+        [
+          "scroll-fling",
+          "the rows are shorter than the scroll"
+        ]
+      ],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "300"
+      ],
+      "cell": {
+        "elements": 3528,
+        "framework": "nsh",
+        "hz": 60.0,
+        "part": "full",
+        "rows": 300,
+        "scenario": "app"
+      },
+      "dir": "app/nsh/60hz/300",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "1000"
+      ],
+      "cell": {
+        "elements": 11228,
+        "framework": "nsh",
+        "hz": 60.0,
+        "part": "full",
+        "rows": 1000,
+        "scenario": "app"
+      },
+      "dir": "app/nsh/60hz/1000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "3000"
+      ],
+      "cell": {
+        "elements": 33228,
+        "framework": "nsh",
+        "hz": 60.0,
+        "part": "full",
+        "rows": 3000,
+        "scenario": "app"
+      },
+      "dir": "app/nsh/60hz/3000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "30"
+      ],
+      "cell": {
+        "elements": 558,
+        "framework": "nsh-rs",
+        "hz": 60.0,
+        "part": "full",
+        "rows": 30,
+        "scenario": "app"
+      },
+      "dir": "app/nsh-rs/60hz/30",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll-wheel",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [
+        [
+          "scroll",
+          "the rows are shorter than the scroll"
+        ],
+        [
+          "scroll-fling",
+          "the rows are shorter than the scroll"
+        ]
+      ],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "300"
+      ],
+      "cell": {
+        "elements": 3528,
+        "framework": "nsh-rs",
+        "hz": 60.0,
+        "part": "full",
+        "rows": 300,
+        "scenario": "app"
+      },
+      "dir": "app/nsh-rs/60hz/300",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "1000"
+      ],
+      "cell": {
+        "elements": 11228,
+        "framework": "nsh-rs",
+        "hz": 60.0,
+        "part": "full",
+        "rows": 1000,
+        "scenario": "app"
+      },
+      "dir": "app/nsh-rs/60hz/1000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "3000"
+      ],
+      "cell": {
+        "elements": 33228,
+        "framework": "nsh-rs",
+        "hz": 60.0,
+        "part": "full",
+        "rows": 3000,
+        "scenario": "app"
+      },
+      "dir": "app/nsh-rs/60hz/3000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
     }
   ],
   "effort": {
@@ -7910,6 +7942,104 @@
         "app"
       ],
       "started_unix": 1796381124
+    },
+    {
+      "accessibility": false,
+      "effort": {
+        "hover_repeats": 10,
+        "iterations": 3,
+        "launches": 3,
+        "op_repeats": 6,
+        "retries": 0
+      },
+      "frameworks": [
+        "nsh-rs"
+      ],
+      "revisions": {
+        "fakeland": null,
+        "gui-bench": "cae5317",
+        "iceblink": null,
+        "zgui": null,
+        "zgui-compositor": null
+      },
+      "scenarios": [
+        "app"
+      ],
+      "started_unix": 1796381768
+    },
+    {
+      "accessibility": false,
+      "effort": {
+        "hover_repeats": 10,
+        "iterations": 3,
+        "launches": 3,
+        "op_repeats": 6,
+        "retries": 0
+      },
+      "frameworks": [
+        "nsh-rs"
+      ],
+      "revisions": {
+        "fakeland": null,
+        "gui-bench": "e33672d",
+        "iceblink": null,
+        "zgui": null,
+        "zgui-compositor": null
+      },
+      "scenarios": [
+        "app"
+      ],
+      "started_unix": 1796381898
+    },
+    {
+      "accessibility": false,
+      "effort": {
+        "hover_repeats": 10,
+        "iterations": 3,
+        "launches": 3,
+        "op_repeats": 6,
+        "retries": 0
+      },
+      "frameworks": [
+        "nsh",
+        "nsh-rs"
+      ],
+      "revisions": {
+        "fakeland": null,
+        "gui-bench": "e33672d",
+        "iceblink": null,
+        "zgui": null,
+        "zgui-compositor": null
+      },
+      "scenarios": [
+        "app"
+      ],
+      "started_unix": 1796382395
+    },
+    {
+      "accessibility": false,
+      "effort": {
+        "hover_repeats": 10,
+        "iterations": 3,
+        "launches": 3,
+        "op_repeats": 6,
+        "retries": 0
+      },
+      "frameworks": [
+        "nsh",
+        "nsh-rs"
+      ],
+      "revisions": {
+        "fakeland": null,
+        "gui-bench": "e33672d",
+        "iceblink": null,
+        "zgui": null,
+        "zgui-compositor": null
+      },
+      "scenarios": [
+        "app"
+      ],
+      "started_unix": 1796382498
     }
   ],
   "hz": {
@@ -7922,7 +8052,7 @@
   },
   "revisions": {
     "fakeland": null,
-    "gui-bench": "50e18c6+dirty",
+    "gui-bench": "e33672d+dirty",
     "iceblink": null,
     "zgui": null,
     "zgui-compositor": null
