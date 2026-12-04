@@ -220,9 +220,10 @@
     const thead = html("thead");
     thead.append(gr, hr);
 
-    const best = Object.fromEntries(B.metrics.map((m) => {
+    const ends = Object.fromEntries(B.metrics.map((m) => {
       const present = vals[m.id].filter((v) => v != null);
-      return [m.id, m.better === "lower" ? Math.min(...present) : Math.max(...present)];
+      const lo = Math.min(...present), hi = Math.max(...present);
+      return [m.id, m.better === "lower" ? [lo, hi] : [hi, lo]];
     }));
     const tbody = html("tbody");
     B.frameworks.forEach((fw, i) => {
@@ -231,7 +232,9 @@
       B.metrics.forEach((m, k) => {
         const v = vals[m.id][i];
         const first = k === 0 || B.metrics[k - 1].group !== m.group;
-        const cls = [first ? "start" : "", v != null && v === best[m.id] ? "best" : ""].join(" ").trim();
+        const [best, worst] = ends[m.id];
+        const mark = v == null || best === worst ? "" : v === best ? "best" : v === worst ? "worst" : "";
+        const cls = [first ? "start" : "", mark].join(" ").trim();
         tr.append(html("td", cls, v == null ? "—" : fmt(v)));
       });
       tbody.append(tr);
