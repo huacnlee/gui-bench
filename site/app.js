@@ -10,7 +10,7 @@
     size: B.sizes[params.get("size")] ? params.get("size") : largest,
     scale: params.get("scale") === "log" ? "log" : "linear",
   };
-  const name = (fw) => B.names[fw] || fw;
+  const name = (fw) => fw;
   const isNsh = (fw) => B.nsh.includes(fw);
 
   const fmt = (v, unit) => {
@@ -174,7 +174,7 @@
       b.append(
         html("div", "rank__name", m.label),
         pos,
-        html("div", "rank__rs", rs ? `nsh-rust #${rs.rank}` : "nsh-rust —"),
+        html("div", "rank__rs", rs ? `nsh-rs #${rs.rank}` : "nsh-rs —"),
         html("div", "rank__val", `${fmt(tsx && tsx.v, m.unit)} · ${m.better} is better${m.note ? " · see note" : ""}`),
       );
       return b;
