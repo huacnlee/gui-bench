@@ -9,5 +9,7 @@ The page renders its numbers with JavaScript. Read the data directly instead:
   `sizes.<rows>.values.<metric id>` holds one value per framework, in that order (`null`: no
   value). `metrics` gives each metric's label, unit, which direction is better and its source in
   the run's summary.csv. `run` names the run, its date, refresh rate and framework versions.
+- `nsh` (shown as NSH) is the dashboard written in TSX; `nsh-rs` (shown as NSH (Rust)) is the
+  same dashboard written in Rust against NSH's Rust API, on the same NSH release.
 - [Benchmark source](https://github.com/huacnlee/gui-bench): the apps, the runner and every run
   in `data/`, each with a README and the full `summary.csv`.

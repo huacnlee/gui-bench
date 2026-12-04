@@ -17,6 +17,11 @@ REPO = "https://github.com/huacnlee/gui-bench"
 # NSH first, then the order of the run.
 FIRST = ["nsh", "nsh-rs"]
 NAMES = {"nsh": "NSH", "nsh-rs": "NSH (Rust)"}
+NOTES = {
+    "nsh": "The dashboard written in TSX (apps/nsh), packaged with `nsh package`.",
+    "nsh-rs": "The same dashboard written in Rust against NSH's Rust API (apps/nsh-rs), with no "
+              "TSX layer. Same NSH release as nsh.",
+}
 
 # (id, label, unit, better, group, measurement, section, metric, scale)
 METRICS = [
@@ -115,6 +120,7 @@ def build(run):
         },
         "frameworks": frameworks,
         "names": {fw: NAMES[fw] for fw in frameworks if fw in NAMES},
+        "notes": {fw: NOTES[fw] for fw in frameworks if fw in NOTES},
         "nsh": [fw for fw in FIRST if fw in frameworks],
         "metrics": [
             {"id": mid, "label": label, "unit": unit, "better": better, "group": group,
