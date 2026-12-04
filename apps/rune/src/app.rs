@@ -63,7 +63,10 @@ pub fn run(count: usize, title: &'static str, app_id: &str, rune_args: Vec<Strin
         scenes: SCENES,
         ..AppSpec::new(title, spec::WINDOW, || State::new(0), view)
     };
-    rune::App::new(spec).init(move || State::new(count)).app_id(app_id).args(rune_args).run();
+    rune::App::new(spec)
+        // Without decorations, as the other apps open: the bench compositor offers no
+        // xdg-decoration, so winit would draw its own grey bar above the content.
+        .window_options(rune::WindowOptions { borderless: true, ..Default::default() }).init(move || State::new(count)).app_id(app_id).args(rune_args).run();
 }
 
 /// States to render headless with `-- --snap out.png --scene NAME` (debug builds).
