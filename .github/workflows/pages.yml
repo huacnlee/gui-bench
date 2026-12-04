@@ -28,6 +28,9 @@ jobs:
       # The share image: NSH's ranks from data.json, drawn as SVG and turned into a PNG.
       - run: sudo apt-get install -y --no-install-recommends librsvg2-bin fonts-inter
       - run: python3 plots/og.py && rsvg-convert site/og.svg -o site/og.png
+      # Pages lets browsers keep files for 10 minutes: name the commit in the asset URLs so a new
+      # index.html never runs with the previous app.js or style.css.
+      - run: sed -i "s/?v=dev/?v=${GITHUB_SHA::8}/g" site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

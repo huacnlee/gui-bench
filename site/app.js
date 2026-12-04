@@ -2,7 +2,7 @@
 // `data/`: the theme switch, the one-line verdict, one bar chart per metric,
 // the full table and the run notes. Size and scale live in the URL.
 (async () => {
-  const B = await (await fetch("data.json")).json();
+  const B = await (await fetch("data.json", { cache: "no-cache" })).json();
   const NS = "http://www.w3.org/2000/svg";
   const params = new URLSearchParams(location.search);
   const largest = Object.keys(B.sizes).at(-1);
