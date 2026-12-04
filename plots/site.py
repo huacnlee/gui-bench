@@ -2,7 +2,8 @@
 
 The page and AI agents read the same file. Each value is the median of the run's `summary.csv`
 for the `app` scenario at the main refresh rate; `null` marks a step with no value (skipped by
-the budget rule, or not measured). Usage: python3 plots/site.py [run dir] [out file]
+the budget rule, or not measured). The test machine comes from the run's optional `host.json`
+(free-text os, cpu, gpu, memory, kernel and governor). Usage: python3 plots/site.py [run dir] [out file]
 """
 
 import csv
@@ -94,6 +95,8 @@ def build(run):
             "noisy": {k: v for k, v in noisy.items() if v},
         }
 
+    host_file = run / "host.json"
+    host = json.loads(host_file.read_text()) if host_file.exists() else {}
     started = datetime.datetime.fromtimestamp(meta["started_unix"], datetime.UTC)
     return {
         "about": (
@@ -109,6 +112,7 @@ def build(run):
             "scenario": "app",
             "hz": hz,
             "output": meta["output"],
+            "host": host,
             "effort": meta["effort"],
             "readme": f"{REPO}/blob/main/data/{run.name}/README.md",
             "summary_csv": f"{REPO}/blob/main/data/{run.name}/summary.csv",

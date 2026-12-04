@@ -8,7 +8,8 @@ The page renders its numbers with JavaScript. Read the data directly instead:
 - [data.json](data.json): every number on the page. `frameworks` lists the columns;
   `sizes.<rows>.values.<metric id>` holds one value per framework, in that order (`null`: no
   value). `metrics` gives each metric's label, unit, which direction is better and its source in
-  the run's summary.csv. `run` names the run, its date, refresh rate and framework versions.
+  the run's summary.csv. `run` names the run, its date, refresh rate, framework versions and the test
+  machine (`run.host`: OS, CPU, GPU, memory, kernel, CPU governor).
 - `nsh` is the dashboard written in TSX; `nsh-rs` is the same dashboard written in Rust
   against NSH's Rust API, on the same NSH release.
 - [Benchmark source](https://github.com/huacnlee/gui-bench): the apps, the runner and every run

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gui-bench · NSH against the Rust GUI frameworks</title>
-<meta name="description" content="NSH (Native Shell) measured beside zgui, GPUI, iced, egui, floem, vizia, freya, Dioxus and Tauri in gui-bench: response time, smoothness, memory and startup.">
+<title>gui-bench · NSH against the GUI frameworks</title>
+<meta name="description" content="NSH (Native Shell) measured beside the Rust GUI frameworks, Slint, Qt, MyGo and Tauri in gui-bench: response time, smoothness, memory and startup, with every number in data.json.">
 <link rel="icon" href="favicon.svg">
 <link rel="alternate" type="application/json" href="data.json" title="Every number on this page, as JSON">
 <script>
@@ -56,20 +56,13 @@
 
 <main>
   <section class="hero">
-    <h1>NSH against the<br>Rust GUI frameworks</h1>
-    <p class="hero__lead">The same analytics workbench, built in every framework, driven by real input at 144&nbsp;Hz.</p>
+    <h1>NSH against the GUI frameworks</h1>
     <p class="hero__body">
-      <a href="https://nsh.dev">Native Shell</a> measured in
-      <a href="https://github.com/huacnlee/gui-bench">gui-bench</a> beside <span id="hero-frameworks">the other</span>
-      GUI frameworks and editions. Every chart orders the frameworks from best to worst.
+      The same dashboard built in <a href="https://nsh.dev">NSH</a> and <span id="hero-frameworks">the other</span>
+      frameworks and editions, driven by real input in <a href="https://github.com/huacnlee/gui-bench">gui-bench</a>.
       Every number is also in <a href="data.json">data.json</a>.
     </p>
-    <div class="hero__actions">
-      <a class="btn btn--primary" href="https://nsh.dev/docs/">Get started with NSH</a>
-      <a class="btn" href="https://github.com/huacnlee/gui-bench">View the benchmark</a>
-      <a class="btn" href="#numbers">All numbers</a>
-    </div>
-    <dl class="hero__stats" id="stats"></dl>
+    <p class="verdict" id="verdict"></p>
   </section>
 
   <div class="controls">
@@ -85,9 +78,10 @@
   </div>
 
   <section>
-    <h2>Where NSH ranks</h2>
-    <p class="section__lead">Rank among the frameworks that ran the step. Select a tile to open its chart.</p>
-    <div class="ranks" id="ranks"></div>
+    <h2 id="ladder-title">Where nsh ranks</h2>
+    <p class="section__lead">Every framework that ran the step, best on the left, worst on the right. Select a row for its chart.</p>
+    <p class="missing" id="missing" hidden></p>
+    <div class="ladder" id="ladder"></div>
   </section>
 
   <div id="groups"></div>
