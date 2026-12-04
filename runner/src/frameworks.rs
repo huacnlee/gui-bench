@@ -280,6 +280,17 @@ pub const ALL: &[Framework] = &[
         popup_menus: true,
     },
     Framework {
+        name: "nsh-rs",
+        app: "nsh-rs",
+        package: "nsh-core",
+        build: "",
+        marks: false,
+        default: false,
+        full: false,
+        flags: NO_FLAGS,
+        popup_menus: true,
+    },
+    Framework {
         name: "tauri",
         app: "tauri",
         package: "tauri",

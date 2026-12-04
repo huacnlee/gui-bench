@@ -1,0 +1,19 @@
+[package]
+name = "nsh-rs-bench"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "gui-bench in NSH's Rust API (the same dashboard as apps/nsh, which is NSH TSX)."
+
+[[bin]]
+name = "nsh-rs-bench"
+path = "src/main.rs"
+
+# The NSH commit the TSX app (apps/nsh) was measured on.
+[dependencies]
+nsh-core = { git = "https://github.com/longbridge/nsh", rev = "c5a1687c0" }
+nsh-base = { git = "https://github.com/longbridge/nsh", rev = "c5a1687c0" }
+nsh-platform-linux = { git = "https://github.com/longbridge/nsh", rev = "c5a1687c0" }
+
+[profile.release]
+opt-level = 3
