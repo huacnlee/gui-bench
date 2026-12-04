@@ -189,7 +189,7 @@
     },
     "slint": {
       "app": "slint",
-      "binary_bytes": 205219208,
+      "binary_bytes": 205235680,
       "flags": [],
       "min_binary_bytes": null
     },
@@ -3960,126 +3960,6 @@
       ],
       "cell": {
         "elements": 558,
-        "framework": "slint",
-        "hz": 144.0,
-        "part": "full",
-        "rows": 30,
-        "scenario": "app"
-      },
-      "dir": "app/slint/144hz/30",
-      "done": [
-        "startup"
-      ],
-      "errors": [
-        [
-          "layout",
-          "the layout differs from the spec: (600, 10) is #303030, not #ffffff; (700, 104) is #f3f4f6, not #ffffff; (500, 250) is #edeef1, not #ffffff; (1100, 574) is #e7e8ea, not #f9fafb; (200, 100) is #111827, not #1f2937"
-        ]
-      ],
-      "missed_refreshes": false,
-      "over_budget": false,
-      "skipped": [],
-      "stopped": null
-    },
-    {
-      "args": [
-        "--scenario",
-        "app",
-        "--rows",
-        "300"
-      ],
-      "cell": {
-        "elements": 3528,
-        "framework": "slint",
-        "hz": 144.0,
-        "part": "full",
-        "rows": 300,
-        "scenario": "app"
-      },
-      "dir": "app/slint/144hz/300",
-      "done": [
-        "startup"
-      ],
-      "errors": [
-        [
-          "layout",
-          "the layout differs from the spec: (600, 10) is #303030, not #ffffff; (700, 104) is #f3f4f6, not #ffffff; (500, 250) is #edeef1, not #ffffff; (1100, 574) is #e7e8ea, not #f9fafb; (200, 100) is #111827, not #1f2937"
-        ]
-      ],
-      "missed_refreshes": false,
-      "over_budget": false,
-      "skipped": [],
-      "stopped": null
-    },
-    {
-      "args": [
-        "--scenario",
-        "app",
-        "--rows",
-        "1000"
-      ],
-      "cell": {
-        "elements": 11228,
-        "framework": "slint",
-        "hz": 144.0,
-        "part": "full",
-        "rows": 1000,
-        "scenario": "app"
-      },
-      "dir": "app/slint/144hz/1000",
-      "done": [
-        "startup"
-      ],
-      "errors": [
-        [
-          "layout",
-          "the layout differs from the spec: (600, 10) is #303030, not #ffffff; (700, 104) is #f3f4f6, not #ffffff; (500, 250) is #edeef1, not #ffffff; (1100, 574) is #e7e8ea, not #f9fafb; (200, 100) is #111827, not #1f2937"
-        ]
-      ],
-      "missed_refreshes": false,
-      "over_budget": false,
-      "skipped": [],
-      "stopped": null
-    },
-    {
-      "args": [
-        "--scenario",
-        "app",
-        "--rows",
-        "3000"
-      ],
-      "cell": {
-        "elements": 33228,
-        "framework": "slint",
-        "hz": 144.0,
-        "part": "full",
-        "rows": 3000,
-        "scenario": "app"
-      },
-      "dir": "app/slint/144hz/3000",
-      "done": [
-        "startup"
-      ],
-      "errors": [
-        [
-          "layout",
-          "the layout differs from the spec: (600, 10) is #303030, not #ffffff; (700, 104) is #f3f4f6, not #ffffff; (500, 250) is #edeef1, not #ffffff; (1100, 574) is #e7e8ea, not #f9fafb; (200, 100) is #111827, not #1f2937"
-        ]
-      ],
-      "missed_refreshes": false,
-      "over_budget": false,
-      "skipped": [],
-      "stopped": null
-    },
-    {
-      "args": [
-        "--scenario",
-        "app",
-        "--rows",
-        "30"
-      ],
-      "cell": {
-        "elements": 558,
         "framework": "mygo",
         "hz": 144.0,
         "part": "full",
@@ -6342,66 +6222,6 @@
       ],
       "cell": {
         "elements": null,
-        "framework": "slint",
-        "hz": 144.0,
-        "part": "full",
-        "rows": 10000,
-        "scenario": "list"
-      },
-      "dir": "list/slint/144hz/10000",
-      "done": [
-        "startup"
-      ],
-      "errors": [
-        [
-          "layout",
-          "the layout differs from the spec: (1100, 22) is #303030, not #f9fafb; (560, 95) is #ffffff, not #f3f4f6"
-        ]
-      ],
-      "missed_refreshes": false,
-      "over_budget": false,
-      "skipped": [],
-      "stopped": null
-    },
-    {
-      "args": [
-        "--scenario",
-        "list",
-        "--rows",
-        "1000000"
-      ],
-      "cell": {
-        "elements": null,
-        "framework": "slint",
-        "hz": 144.0,
-        "part": "full",
-        "rows": 1000000,
-        "scenario": "list"
-      },
-      "dir": "list/slint/144hz/1000000",
-      "done": [
-        "startup"
-      ],
-      "errors": [
-        [
-          "layout",
-          "the layout differs from the spec: (1100, 22) is #303030, not #f9fafb; (560, 95) is #ffffff, not #f3f4f6"
-        ]
-      ],
-      "missed_refreshes": false,
-      "over_budget": false,
-      "skipped": [],
-      "stopped": null
-    },
-    {
-      "args": [
-        "--scenario",
-        "list",
-        "--rows",
-        "10000"
-      ],
-      "cell": {
-        "elements": null,
         "framework": "mygo",
         "hz": 144.0,
         "part": "full",
@@ -7725,6 +7545,288 @@
         "page-overview",
         "key-type",
         "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "30"
+      ],
+      "cell": {
+        "elements": 558,
+        "framework": "slint",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 30,
+        "scenario": "app"
+      },
+      "dir": "app/slint/144hz/30",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll-wheel",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [
+        [
+          "scroll",
+          "the rows are shorter than the scroll"
+        ],
+        [
+          "scroll-fling",
+          "the rows are shorter than the scroll"
+        ]
+      ],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "300"
+      ],
+      "cell": {
+        "elements": 3528,
+        "framework": "slint",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 300,
+        "scenario": "app"
+      },
+      "dir": "app/slint/144hz/300",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "1000"
+      ],
+      "cell": {
+        "elements": 11228,
+        "framework": "slint",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 1000,
+        "scenario": "app"
+      },
+      "dir": "app/slint/144hz/1000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "3000"
+      ],
+      "cell": {
+        "elements": 33228,
+        "framework": "slint",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 3000,
+        "scenario": "app"
+      },
+      "dir": "app/slint/144hz/3000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "3000"
+      ],
+      "cell": {
+        "elements": 33228,
+        "framework": "slint",
+        "hz": 60.0,
+        "part": "pacing",
+        "rows": 3000,
+        "scenario": "app"
+      },
+      "dir": "app/slint/60hz/3000",
+      "done": [
+        "startup",
+        "layout",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "list",
+        "--rows",
+        "10000"
+      ],
+      "cell": {
+        "elements": null,
+        "framework": "slint",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 10000,
+        "scenario": "list"
+      },
+      "dir": "list/slint/144hz/10000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-row",
+        "click-sort",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "list",
+        "--rows",
+        "1000000"
+      ],
+      "cell": {
+        "elements": null,
+        "framework": "slint",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 1000000,
+        "scenario": "list"
+      },
+      "dir": "list/slint/144hz/1000000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-row",
+        "click-sort",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling"
       ],
       "errors": [],
       "missed_refreshes": false,

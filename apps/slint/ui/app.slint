@@ -19,6 +19,7 @@ export component AppWindow inherits Window {
     in property <[string]> menu-items;
 
     title: "gui-bench app";
+    no-frame: true;
     preferred-width: 1280px;
     preferred-height: 800px;
     min-width: 400px;
@@ -63,6 +64,7 @@ export component AppWindow inherits Window {
 /// The `list` scenario: the header of the orders over the orders in Slint's virtual list.
 export component ListWindow inherits Window {
     title: "gui-bench list";
+    no-frame: true;
     preferred-width: 1280px;
     preferred-height: 800px;
     min-width: 400px;
