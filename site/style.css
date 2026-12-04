@@ -184,12 +184,12 @@ h2 + .grid, h2 + .card { margin-top: 16px; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 12.5px; }
 th, td { padding: 3px 6px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; padding-left: 0; }
-thead th { color: var(--text-2); font-weight: 600; vertical-align: bottom; white-space: normal; line-height: 1.2; padding-bottom: 5px; border-bottom-color: var(--border-strong); }
+thead th { color: var(--text-2); font-weight: 600; vertical-align: bottom; line-height: 1.2; padding-bottom: 5px; border-bottom-color: var(--border-strong); }
 thead .unit { display: block; font-weight: 400; color: var(--text-3); margin-top: 2px; }
 tr.groups th { color: var(--text-3); font-weight: 500; text-align: left; border-bottom: 0; padding-bottom: 2px; }
 th.start, td.start, tr.groups th + th { border-left: 1px solid var(--border-strong); }
 tbody tr:hover { background: var(--muted); }
-tr.nsh td { font-weight: 650; color: var(--text); }
+tr.nsh td:first-child { font-weight: 650; color: var(--text); }
 tbody td:first-child::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--bar); }
 thead tr:last-child th:first-child { padding-left: 14px; }
 tr.tsx td:first-child::before { background: var(--bar-tsx-edge); }

@@ -26,6 +26,12 @@ NOTES = {
 # Page names where the run's id would mislead: the gpui-kit apps measure GPUI, not gpui-kit.
 LABELS = {"gpui-kit": "gpui", "gpui-kit-tuned": "gpui-tuned", "gpui-kit-fast": "gpui-fast"}
 
+# One-line column heads for the numbers table.
+SHORT = {"startup": "Startup", "idle_cpu": "CPU", "idle_rss": "RSS", "idle_commits": "Commits",
+         "hover_row": "hover", "click_sort": "sort", "click_menu": "menu", "key_search": "search",
+         "key_type": "type", "page_messages": "page", "scroll_fps": "scroll",
+         "scroll_p99": "scroll p99", "wheel_fps": "wheel", "resize_fps": "resize", "live_fps": "live"}
+
 # (id, label, unit, better, group, measurement, section, metric, scale)
 METRICS = [
     ("startup", "Startup, first frame", "ms", "lower", "Baseline",
@@ -130,8 +136,8 @@ def build(run):
         "notes": {fw: NOTES[fw] for fw in frameworks if fw in NOTES},
         "nsh": [fw for fw in FIRST if fw in frameworks],
         "metrics": [
-            {"id": mid, "label": label, "unit": unit, "better": better, "group": group,
-             "source": f"{meas} / {sec} / {name}"}
+            {"id": mid, "label": label, "short": SHORT.get(mid, label), "unit": unit,
+             "better": better, "group": group, "source": f"{meas} / {sec} / {name}"}
             for mid, label, unit, better, group, meas, sec, name, _ in METRICS
         ],
         "sizes": out_sizes,

@@ -212,9 +212,9 @@
     hr.append(html("th", "", "framework"));
     B.metrics.forEach((m, k) => {
       const first = k === 0 || B.metrics[k - 1].group !== m.group;
-      const th = html("th", first ? "start" : "", m.label);
+      const th = html("th", first ? "start" : "", m.short || m.label);
       th.append(html("span", "unit", `${m.unit} ${m.better === "lower" ? "↓" : "↑"}`));
-      th.title = `${m.unit}, ${m.better} is better`;
+      th.title = `${m.label}: ${m.unit}, ${m.better} is better`;
       hr.append(th);
     });
     const thead = html("thead");
