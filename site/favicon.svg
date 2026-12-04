@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#ebe9e4"/><path d="M7 23 L13 15 L18 19 L25 9" fill="none" stroke="#4a5a8f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="9" r="2.6" fill="#a8542f"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 12 100 100">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="110">
+      <stop offset="0" stop-color="#d3f07c"/><stop offset="0.55" stop-color="#a9d63f"/><stop offset="1" stop-color="#b9e24f"/>
+    </linearGradient>
+    <radialGradient id="b" gradientUnits="userSpaceOnUse" cx="64" cy="76" r="11" fx="60" fy="71.5">
+      <stop offset="0" stop-color="#fff"/><stop offset="0.72" stop-color="#c9ced4"/><stop offset="1" stop-color="#7c838c"/>
+    </radialGradient>
+  </defs>
+  <path d="M30 100 V58 a34 34 0 0 1 68 0 V100" fill="none" stroke="#55800c" stroke-width="20" stroke-linecap="round"/>
+  <path d="M30 100 V58 a34 34 0 0 1 68 0 V100" fill="none" stroke="url(#g)" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="64" cy="76" r="11" fill="url(#b)"/>
+</svg>
