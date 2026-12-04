@@ -10,7 +10,7 @@
     size: B.sizes[params.get("size")] ? params.get("size") : largest,
     scale: params.get("scale") === "log" ? "log" : "linear",
   };
-  const name = (fw) => fw;
+  const name = (fw) => (B.labels && B.labels[fw]) || fw;
   const isNsh = (fw) => B.nsh.includes(fw);
 
   const fmt = (v, unit) => {

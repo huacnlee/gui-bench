@@ -58,7 +58,7 @@ def build(data):
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
            f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
            f'<rect width="{W}" height="8" fill="{NSH}"/>',
-           text(60, 76, "gui-bench", 24, INK2, 600),
+           text(60, 76, "GUI Bench", 24, INK2, 600),
            text(60, 132, "NSH against the GUI frameworks", 46, INK, 700),
            text(60, 172, f"Beside {others} frameworks and editions · {sz['label']} · "
                          f"{data['run']['hz']:g} Hz", 21, INK3),
@@ -91,7 +91,7 @@ def build(data):
             color = NSH if is_nsh else (BEST if rank == 1 else INK)
             weight = 700 if is_nsh or rank == 1 else 450
             out.append(text(x + 20, ry, f"{rank}", 20, INK3 if not is_nsh else NSH, 600))
-            out.append(text(x + 52, ry, fw, 20, color, weight))
+            out.append(text(x + 52, ry, data.get("labels", {}).get(fw, fw), 20, color, weight))
             out.append(text(x + cw - 20, ry, fmt(v), 20, color, weight, "end"))
             ry += 34
     out.append("</svg>")

@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gui-bench · NSH against the GUI frameworks</title>
-<meta name="description" content="NSH (Native Shell) measured beside the Rust GUI frameworks, Slint, Qt, MyGo and Tauri in gui-bench: response time, smoothness, memory and startup, with every number in data.json.">
+<title>GUI Bench · NSH against the GUI frameworks</title>
+<meta name="description" content="NSH (Native Shell) measured beside the Rust GUI frameworks, Slint, Qt, MyGo and Tauri in GUI Bench: response time, smoothness, memory and startup, with every number in data.json.">
 <link rel="icon" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://huacnlee.github.io/gui-bench/">
-<meta property="og:title" content="gui-bench · NSH against the GUI frameworks">
+<meta property="og:title" content="GUI Bench · NSH against the GUI frameworks">
 <meta property="og:description" content="Where NSH ranks beside the Rust GUI frameworks, Slint, Qt, MyGo and Tauri: startup, memory, response time and smoothness, from the newest run.">
 <meta property="og:image" content="https://huacnlee.github.io/gui-bench/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NSH's rank and the leaders in six gui-bench metrics at 3,000 rows">
+<meta property="og:image:alt" content="NSH's rank and the leaders in six GUI Bench metrics at 3,000 rows">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://huacnlee.github.io/gui-bench/og.png">
 <link rel="alternate" type="application/json" href="data.json" title="Every number on this page, as JSON">
@@ -34,14 +34,14 @@
 <body>
 <header class="nav">
   <div class="nav__inner">
-    <a class="brand" href="./" aria-label="gui-bench home">
+    <a class="brand" href="./" aria-label="GUI Bench home">
       <svg class="logo" viewBox="14 12 100 100" aria-hidden="true"><use href="#nsh-logo"/></svg>
-      <span>gui-bench</span>
+      <span>GUI Bench</span>
     </a>
     <div class="nav__end">
       <nav class="nav__links" aria-label="Links">
         <a href="https://nsh.dev">NSH</a>
-        <a href="https://github.com/huacnlee/gui-bench"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>Bench Source</a>
+        <a href="https://github.com/huacnlee/gui-bench">Source</a>
       </nav>
       <div class="theme" role="radiogroup" aria-label="Theme">
         <button type="button" role="radio" data-theme="system" aria-label="System theme" title="System">
@@ -63,7 +63,7 @@
     <h1>NSH against the GUI frameworks</h1>
     <p class="hero__body">
       The same dashboard built in <a href="https://nsh.dev">NSH</a> and <span id="hero-frameworks">the other</span>
-      frameworks and editions, driven by real input in <a href="https://github.com/huacnlee/gui-bench">gui-bench</a>.
+      frameworks and editions, driven by real input in <a href="https://github.com/huacnlee/gui-bench">GUI Bench</a>.
       Every number is also in <a href="data.json">data.json</a>.
     </p>
     <p class="verdict" id="verdict"></p>
@@ -99,6 +99,7 @@
     <h2>Notes</h2>
     <ul class="notes">
       <li><strong>nsh</strong> and <strong>nsh-rs</strong> are the same dashboard on the same NSH release. <strong>nsh</strong> is written in TSX, the way NSH apps are usually written (<a href="https://github.com/huacnlee/gui-bench/tree/main/apps/nsh"><code>apps/nsh</code></a>), and packaged with <code>nsh package</code>. <strong>nsh-rs</strong> is written in Rust against NSH's Rust API and runs on the Linux backend with no TSX layer (<a href="https://github.com/huacnlee/gui-bench/tree/main/apps/nsh-rs"><code>apps/nsh-rs</code></a>).</li>
+      <li><strong>gpui</strong>, <strong>gpui-tuned</strong> and <strong>gpui-fast</strong> measure GPUI. Their dashboard is built with <a href="https://github.com/longbridge/gpui-component">gpui-kit</a> components (<a href="https://github.com/huacnlee/gui-bench/tree/main/apps/gpui-kit"><code>apps/gpui-kit</code></a>; ids <code>gpui-kit*</code> in the run data). <strong>gpui-tuned</strong> is the same app with the sidebar, top bar, metric cards and orders embedded as <code>cached</code> views. <strong>gpui-fast</strong> is the same app on GPUI Fast.</li>
       <li>Response time is the median from the input to the finished frame (commit plus GPU), without the wait for the next refresh.</li>
       <li>Compare the numbers within this page, not with the <a href="https://blog.zortax.de/posts/benchmarking-gui-frameworks">original article</a>; the run's README says how noisy its host was.</li>
       <li>“skipped”: no value. The runner's budget rule (any response over 1&nbsp;s, or hover over 250&nbsp;ms) skipped the rest of the cell, or the step did not measure.</li>

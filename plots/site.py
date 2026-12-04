@@ -23,6 +23,9 @@ NOTES = {
               "TSX layer. Same NSH release as nsh.",
 }
 
+# Page names where the run's id would mislead: the gpui-kit apps measure GPUI, not gpui-kit.
+LABELS = {"gpui-kit": "gpui", "gpui-kit-tuned": "gpui-tuned", "gpui-kit-fast": "gpui-fast"}
+
 # (id, label, unit, better, group, measurement, section, metric, scale)
 METRICS = [
     ("startup", "Startup, first frame", "ms", "lower", "Baseline",
@@ -102,7 +105,8 @@ def build(run):
         "about": (
             "gui-bench: the same analytics dashboard built in every framework and driven by "
             "real Wayland input in a headless compositor. sizes.<rows>.values.<metric id> holds "
-            "one value per entry of frameworks, in that order; null means no value (the step was "
+            "one value per entry of frameworks, in that order; labels gives the name the page shows "
+            "for an id where it differs; null means no value (the step was "
             "skipped by the budget rule or not measured). noisy lists frameworks whose sample "
             "the runner flagged as noisy. Each value is the median from summary.csv."
         ),
@@ -122,6 +126,7 @@ def build(run):
             },
         },
         "frameworks": frameworks,
+        "labels": {fw: LABELS[fw] for fw in frameworks if fw in LABELS},
         "notes": {fw: NOTES[fw] for fw in frameworks if fw in NOTES},
         "nsh": [fw for fw in FIRST if fw in frameworks],
         "metrics": [
