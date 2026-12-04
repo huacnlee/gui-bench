@@ -78,6 +78,17 @@ Editions are other builds of an app:
 | gpui-kit-fast | GPUI Fast 0.1.19 |
 | dioxus-skia | Skia renderer |
 
+NSH has two columns, built from one NSH commit:
+
+| Framework | Version | Renderer |
+|---|---|---|
+| nsh | NSH TSX (`apps/nsh`, packaged with `nsh package`) | NSH Linux backend |
+| nsh-rs | NSH Rust API (`apps/nsh-rs`) | NSH Linux backend |
+
+Both implement both scenarios (`app`, and `list` in NSH's virtual list) and run in the
+default and full matrices, so an NSH result always has every other framework, size and
+measurement beside it. `just build-nsh` builds them and needs the `nsh` CLI on `PATH`.
+
 The tuned editions run by default; the last two run by name or with
 `just full`. Lorelei is not yet a complete framework and runs only by name
 (`--frameworks lorelei`). `run.json` records the exact version and git revision of every

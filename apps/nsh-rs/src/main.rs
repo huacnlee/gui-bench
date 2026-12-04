@@ -1,5 +1,6 @@
 //! gui-bench's `app` scenario in NSH's Rust API: the same layout, colors and data as the TSX app
-//! (`apps/nsh`), run straight on the Linux backend. `--rows N` sets the order and message count.
+//! (`apps/nsh`), run straight on the Linux backend. `--rows N` sets the order and message count;
+//! `--scenario list` shows the orders in NSH's virtual list instead (the `list` scenario).
 
 mod app;
 mod data;
@@ -15,7 +16,8 @@ fn main() -> impl std::process::Termination {
                 data::ROWS.store(rows, std::sync::atomic::Ordering::Relaxed);
             }
             "--scenario" => {
-                args.next();
+                let list = args.next().as_deref() == Some("list");
+                data::LIST.store(list, std::sync::atomic::Ordering::Relaxed);
             }
             _ => {}
         }
