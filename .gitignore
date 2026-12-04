@@ -3,3 +3,4 @@ target/
 __pycache__/
 **/.cargo/config.toml
 .playwright-mcp/
+site/data.json

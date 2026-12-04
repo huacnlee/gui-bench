@@ -1,0 +1,15 @@
+# gui-bench for NSH
+
+> NSH (Native Shell) measured beside the Rust GUI frameworks, Qt, Flutter, MyGo and Tauri in
+> gui-bench: the same analytics dashboard in every framework, driven by real Wayland input.
+
+The page renders its numbers with JavaScript. Read the data directly instead:
+
+- [data.json](data.json): every number on the page. `frameworks` lists the columns;
+  `sizes.<rows>.values.<metric id>` holds one value per framework, in that order (`null`: no
+  value). `metrics` gives each metric's label, unit, which direction is better and its source in
+  the run's summary.csv. `run` names the run, its date, refresh rate and framework versions.
+- `nsh` is the dashboard written in TSX; `nsh-rs` is the same dashboard written in Rust
+  against NSH's Rust API, on the same NSH release.
+- [Benchmark source](https://github.com/huacnlee/gui-bench): the apps, the runner and every run
+  in `data/`, each with a README and the full `summary.csv`.
