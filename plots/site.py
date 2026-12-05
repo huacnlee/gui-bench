@@ -50,8 +50,9 @@ METRICS = [
      "scroll", "frame_pacing", "fps", 1),
     ("scroll_p99", "scroll interval p99", "ms", "lower", "Smoothness",
      "scroll", "frame_pacing", "interval_p99", 1),
-    ("wheel_fps", "scroll-wheel", "fps", "higher", "Smoothness",
-     "scroll-wheel", "frame_pacing", "fps", 1),
+    # No scroll-wheel fps: the wheel turns about 13 notches a second, so an app that moves the
+    # content once per notch without smoothing draws about 27 frames a second at any speed.
+    # That rate counts the input events, not what the app can hold (see runner scrolls()).
     ("resize_fps", "resize", "fps", "higher", "Smoothness",
      "resize", "frame_pacing", "fps", 1),
     ("live_fps", "live updates", "fps", "higher", "Smoothness",
