@@ -25,7 +25,7 @@ NOTES = {
 
 # Shown beside the app-scenario results: NSH's numbers are its default configuration, which
 # builds fewer rows than the scenario's rule asks of the others (README, "NSH content culling").
-DIAG = f"{REPO}#nsh-content-culling"
+DIAG = f"{REPO}/blob/main/NSH-CULLING.md"
 CULLING_NOTE = (
     "NSH runs with its defaults here: it only builds the rows near the viewport (content culling), "
     "while the other frameworks build all of them. These NSH numbers are not a like-for-like rank."

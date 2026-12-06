@@ -165,7 +165,7 @@
     note.textContent = text;
     if (text && size.diagnostic) {
       note.append(" ");
-      const a = html("a", "", "Diagnostic run with culling off");
+      const a = html("a", "", "How NSH culling works");
       a.href = size.diagnostic;
       note.append(a, ".");
     }

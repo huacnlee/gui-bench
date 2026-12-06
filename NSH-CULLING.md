@@ -18,7 +18,6 @@ It keeps the published data honest without changing how NSH works.
 | | Rows given to the UI | Rows the engine builds | Work per filter / sort / search |
 |---|---|---|---|
 | NSH (TSX, Rust), default | all 3,000 | about 32 near the viewport, 2,968 placeholders | update the visible rows and placeholder sizes |
-| NSH, culling off (diagnostics only) | all 3,000 | all 3,000 | create, update and lay out every row |
 | Every other framework | all 3,000 | all 3,000 (no engine-side skipping found in the app code) | create, update and lay out every row |
 | `tuned` editions | all 3,000 | as the framework, with the app-side reuse listed in IDIOMS.md | as listed |
 
@@ -36,16 +35,13 @@ internally would also be marked here once found.
 - 3 iterations per cell, one run, at 60 Hz and 144 Hz; all sizes (300, 1,000, 3,000 rows).
 - Published data: `data/2026-12-04-linux-x64`, NSH v0.8.1 defaults, both NSH columns flagged
   `culling`.
-- Diagnostic data: [diagnostics/2026-12-06-nsh-culling-off](diagnostics/2026-12-06-nsh-culling-off/README.md),
-  NSH main plus longbridge/nsh#4585 (a host option, `NSH_CONTENT_CULLING=0`, default unchanged).
-  Every cell's `app.log` printed `content_culling=false`. The site does not read this folder.
 
 ## Stance
 
 - The public tables show NSH as shipped. NSH's default is not changed to fit the benchmark, and
   the benchmark is not changed to favour NSH.
-- The culling-off run is shown next to the defaults so readers can see the full-tree cost.
-- Slow paths it found (for example GTK state propagation and layout over 3,000 live rows) are
+- Culling is part of NSH's architecture (avoid rendering large node trees), not a user switch, so no culling-off numbers are published as NSH data.
+- Slow paths found while investigating (for example GTK state propagation and layout over 3,000 live rows) are
   worked on in NSH as normal optimizations.
 
 ## Timeline
@@ -56,4 +52,5 @@ internally would also be marked here once found.
 | 2026-12-06 | A public comment asks why NSH's `key-search` is far ahead; the culling default is confirmed. |
 | 2026-12-06 | #18: NSH columns flagged `culling`, README corrected. |
 | 2026-12-06 | #19: culling notes corrected, `app`-scenario ranking for NSH withdrawn. |
-| 2026-12-06 | #19: culling-off full-size rerun added as diagnostics; this note. |
+| 2026-12-06 | #19: this note. |
+| 2026-12-06 | #21: page note shortened; culling-off diagnostics removed (not an NSH configuration). |
