@@ -104,6 +104,31 @@ Both implement both scenarios (`app`, and `list` in NSH's virtual list) and run 
 default and full matrices, so an NSH result always has every other framework, size and
 measurement beside it. `just build-nsh` builds them and needs the `nsh` CLI on `PATH`.
 
+### NSH content culling
+
+The `app` scenario measures a retained tree with every order as an element (IDIOMS.md, rule 4).
+NSH culls scroll content by default: only the views near the viewport are made, and in TSX the
+far rows of an `Each` are placeholders that JS has not rendered. At 3,000 rows that is about 32
+rows and 2,968 stubs. The apps contain no virtualization, but the framework does it for them,
+and NSH v0.8.1 cannot turn it off on Linux. Both NSH columns carry the `culling` flag, and
+their `app` results, `key-search` above all, are not comparable with the frameworks that build
+every row.
+
+A local check with culling forced off in the NSH Linux backend (nsh-rs, 3,000 rows, 144 Hz,
+3 iterations, `powersave` host, `--allow-noisy-host`):
+
+| Measurement | nsh-rs as published | nsh-rs, culling off |
+|---|---|---|
+| key-search total p50 | 71 ms | 334 ms |
+| click-filter total p50 | 34 ms | 154 ms |
+| click-sort total p50 | 33 ms | 196 ms |
+| page-overview total p50 | 127 ms | 687 ms |
+| hover-row total p50 | 5.7 ms | 26 ms |
+| scroll fps | 141 | 44 |
+| idle RSS max | 223 MB | 501 MB |
+
+The NSH TSX column (12 ms key-search at 3,000 rows) has not been rerun without culling yet.
+
 The tuned editions run by default; the last two run by name or with
 `just full`. Lorelei is not yet a complete framework and runs only by name
 (`--frameworks lorelei`). `run.json` records the exact version and git revision of every

@@ -167,13 +167,23 @@
     "nsh": {
       "app": "nsh",
       "binary_bytes": 887,
-      "flags": [],
+      "flags": [
+        {
+          "note": "scroll views make only the rows near the viewport (content culling, on by default and not switchable on Linux at v0.8.1): the app scenario does not hold every order as a made view",
+          "part": "culling"
+        }
+      ],
       "min_binary_bytes": null
     },
     "nsh-rs": {
       "app": "nsh-rs",
       "binary_bytes": 54438144,
-      "flags": [],
+      "flags": [
+        {
+          "note": "scroll views make only the rows near the viewport (content culling, on by default and not switchable on Linux at v0.8.1): the app scenario does not hold every order as a made view",
+          "part": "culling"
+        }
+      ],
       "min_binary_bytes": null
     },
     "qt": {
