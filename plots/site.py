@@ -77,15 +77,20 @@ def build(run):
     rows = {}
     with (run / "summary.csv").open() as f:
         for r in csv.DictReader(f):
-            if r["scenario"] != "app" or float(r["hz"]) != hz:
+            if r["scenario"] not in ("app", "list") or float(r["hz"]) != hz:
                 continue
-            key = (r["framework"], int(r["rows"]), r["measurement"], r["section"], r["metric"])
+            size = int(r["rows"]) if r["scenario"] == "app" else f"list-{r['rows']}"
+            key = (r["framework"], size, r["measurement"], r["section"], r["metric"])
             rows[key] = (float(r["median"]), r["valid"] != "False")
 
     present = {fw for fw, *_ in rows}
     frameworks = [fw for fw in FIRST if fw in present]
     frameworks += [fw for fw in meta["frameworks"] if fw in present and fw not in frameworks]
-    sizes = sorted({n for _, n, *_ in rows})
+    over = {(c["cell"]["framework"], c["cell"]["rows"]) for c in meta["cells"]
+            if c["cell"]["scenario"] == "list" and c["cell"]["hz"] == hz and c.get("over_budget")}
+    # The list cells first, then the app sizes, so the page opens on the largest app size.
+    sizes = sorted({n for _, n, *_ in rows if isinstance(n, str)}, key=lambda k: int(k[5:]))
+    sizes += sorted({n for _, n, *_ in rows if isinstance(n, int)})
     elements = meta["elements"]
 
     out_sizes = {}
@@ -95,9 +100,26 @@ def build(run):
             cells = [rows.get((fw, n, meas, sec, name)) for fw in frameworks]
             values[mid] = [None if c is None else round_sig(c[0] * scale) for c in cells]
             noisy[mid] = [fw for fw, c in zip(frameworks, cells) if c is not None and not c[1]]
+        if isinstance(n, str):
+            count = int(n[5:])
+            over_fw = [fw for fw in frameworks if (fw, count) in over]
+            out_sizes[n] = {
+                "rows": count,
+                "scenario": "list",
+                "label": f"list {count:,} rows · virtual list",
+                "short": f"list {count:,}",
+                "note": "The list scenario puts the order rows in each framework's virtual list "
+                        "and measures startup, idle, hover and sort only."
+                        + (f" Over the response budget (a response over 1 s), measured and shown: "
+                           f"{', '.join(LABELS.get(fw, fw) for fw in over_fw)}." if over_fw else ""),
+                "values": values,
+                "noisy": {k: v for k, v in noisy.items() if v},
+            }
+            continue
         count = elements["chrome"] + elements["per_row"] * n
         out_sizes[str(n)] = {
             "rows": n,
+            "scenario": "app",
             "elements": count,
             "label": f"{n:,} rows · {count:,} elements",
             "short": f"{n:,} rows",
@@ -120,7 +142,7 @@ def build(run):
         "run": {
             "id": run.name,
             "started": started.isoformat(timespec="seconds"),
-            "scenario": "app",
+            "scenario": "app, list",
             "hz": hz,
             "output": meta["output"],
             "host": host,

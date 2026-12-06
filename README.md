@@ -104,6 +104,38 @@ Both implement both scenarios (`app`, and `list` in NSH's virtual list) and run 
 default and full matrices, so an NSH result always has every other framework, size and
 measurement beside it. `just build-nsh` builds them and needs the `nsh` CLI on `PATH`.
 
+### NSH content culling
+
+The `app` scenario measures a retained tree with every order as an element (IDIOMS.md, rule 4).
+NSH culls scroll content by default: only the views near the viewport are made, and in TSX the
+far rows of an `Each` are placeholders that JS has not rendered. At 3,000 rows that is about 32
+rows and 2,968 stubs. The apps contain no virtualization, but the framework does it for them,
+and NSH v0.8.1 cannot turn it off on Linux. Both NSH columns carry the `culling` flag, and
+their `app` results, `key-search` above all, are not comparable with the frameworks that build
+every row.
+
+A local check with culling forced off in the NSH Linux backend (3,000 rows, 144 Hz,
+3 iterations, `powersave` host, `--allow-noisy-host`, one run per column; the patched builds
+log `content_culling=false` in `app.log`):
+
+| Measurement | nsh-rs as published | nsh-rs, culling off | nsh (TSX) as published | nsh (TSX), culling off |
+|---|---|---|---|---|
+| key-search total p50 | 71 ms | 334 ms | 12 ms | 394 ms |
+| click-filter total p50 | 34 ms | 154 ms | 13 ms | 166 ms |
+| click-sort total p50 | 33 ms | 196 ms | 22 ms | 197 ms |
+| page-overview total p50 | 127 ms | 687 ms | 20 ms | 833 ms |
+| hover-row total p50 | 5.7 ms | 26 ms | 5.7 ms | 22 ms |
+| scroll fps | 141 | 44 | 142 | 46 |
+| idle RSS max | 223 MB | 501 MB | 102 MB | 529 MB |
+
+The other apps were checked against the same rule: each builds every order row and message
+card in the `app` scenario, and the only app-side reuse is the two `tuned` editions listed
+below. NSH is the only framework here whose engine skips building off-screen rows.
+
+The comparison page also shows the `list` scenario (10,000 and 1,000,000 rows) for every
+framework. Cells over the response budget keep their measured steps; for example NSH TSX sorts
+1,000,000 rows in about 1.1 s, the slowest of all frameworks.
+
 The tuned editions run by default; the last two run by name or with
 `just full`. Lorelei is not yet a complete framework and runs only by name
 (`--frameworks lorelei`). `run.json` records the exact version and git revision of every

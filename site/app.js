@@ -5,7 +5,7 @@
   const B = await (await fetch("data.json", { cache: "no-cache" })).json();
   const NS = "http://www.w3.org/2000/svg";
   const params = new URLSearchParams(location.search);
-  const largest = Object.keys(B.sizes).at(-1);
+  const largest = Object.keys(B.sizes).filter((k) => B.sizes[k].scenario !== "list").at(-1);
   const state = {
     size: B.sizes[params.get("size")] ? params.get("size") : largest,
     scale: params.get("scale") === "log" ? "log" : "linear",
@@ -150,14 +150,14 @@
 
   // Says which metrics have no nsh value at the selected size, and why.
   function renderMissing() {
+    const size = B.sizes[state.size];
     const missing = B.metrics.filter((m) => !rankOf(m, "nsh"));
     const note = document.getElementById("missing");
-    note.hidden = !missing.length;
-    note.textContent = missing.length
-      ? `No nsh value for ${missing.length} of the ${B.metrics.length} metrics in this run: its menu step ` +
-        `found no popup window, so the runner skipped every later step for nsh and nsh-rs. ` +
-        `The next run measures them.`
-      : "";
+    const text = size.note ||
+      (missing.length ? `No nsh value for ${missing.length} of the ${B.metrics.length} metrics at this size: ` +
+        `the step did not measure or the runner's budget rule skipped it.` : "");
+    note.hidden = !text;
+    note.textContent = text;
   }
 
   function renderCharts() {
