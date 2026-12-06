@@ -106,6 +106,8 @@ measurement beside it. `just build-nsh` builds them and needs the `nsh` CLI on `
 
 ### NSH content culling
 
+Method, background, per-framework workload and timeline: [NSH-CULLING.md](NSH-CULLING.md).
+
 The `app` scenario measures a retained tree with every order as an element (IDIOMS.md, rule 4).
 NSH culls scroll content by default: only the views near the viewport are made, and in TSX the
 far rows of an `Each` are placeholders that JS has not rendered. At 3,000 rows that is about 32
