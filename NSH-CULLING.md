@@ -56,4 +56,4 @@ internally would also be marked here once found.
 | 2026-12-06 | A public comment asks why NSH's `key-search` is far ahead; the culling default is confirmed. |
 | 2026-12-06 | #18: NSH columns flagged `culling`, README corrected. |
 | 2026-12-06 | #19: culling notes corrected, `app`-scenario ranking for NSH withdrawn. |
-| 2026-12-06 | #20: culling-off full-size rerun added as diagnostics; this note. |
+| 2026-12-06 | #19: culling-off full-size rerun added as diagnostics; this note. |
