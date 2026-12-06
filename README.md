@@ -129,6 +129,14 @@ A local check with culling forced off in the NSH Linux backend (nsh-rs, 3,000 ro
 
 The NSH TSX column (12 ms key-search at 3,000 rows) has not been rerun without culling yet.
 
+The other apps were checked against the same rule: each builds every order row and message
+card in the `app` scenario, and the only app-side reuse is the two `tuned` editions listed
+below. NSH is the only framework here whose engine skips building off-screen rows.
+
+The comparison page also shows the `list` scenario (10,000 and 1,000,000 rows) for every
+framework. Cells over the response budget keep their measured steps; for example NSH TSX sorts
+1,000,000 rows in about 1.1 s, the slowest of all frameworks.
+
 The tuned editions run by default; the last two run by name or with
 `just full`. Lorelei is not yet a complete framework and runs only by name
 (`--frameworks lorelei`). `run.json` records the exact version and git revision of every
