@@ -24,15 +24,21 @@ NOTES = {
 }
 
 # Shown beside the app-scenario results: NSH's numbers are its default configuration, which
-# builds fewer rows than the scenario's rule asks of the others (README, "NSH content culling").
-DIAG = f"{REPO}#nsh-content-culling"
+# builds fewer rows than the scenario's rule asks of the others.
+# The full explanation is the "NSH's default scroll culling" section at the end of the page.
+DIAG = "#nsh-culling"
 CULLING_NOTE = (
-    "NSH numbers here are NSH's default configuration: its scroll views cull content, so rows "
-    "far from the viewport are made only when scrolled near (on by default on Linux since v0.5.0). "
-    "This scenario's rule asks every other framework to build every row, so NSH did less building "
-    "work and its ranks here are not like-for-like; read them as NSH's real behaviour in this "
-    "dashboard, not as a win on the same work."
+    "NSH runs with its defaults: it builds only the rows near the viewport, "
+    "while the other frameworks build every row."
 )
+
+def compact(n):
+    """10000 -> "10K", 1000000 -> "1M": short enough to keep the size tabs on one line."""
+    for div, unit in ((1_000_000, "M"), (1_000, "K")):
+        if n >= div and n % div == 0:
+            return f"{n // div:,}{unit}"
+    return f"{n:,}"
+
 
 # Page names where the run's id would mislead: the gpui-kit apps measure GPUI, not gpui-kit.
 LABELS = {"gpui-kit": "gpui", "gpui-kit-tuned": "gpui-tuned", "gpui-kit-fast": "gpui-fast"}
@@ -117,8 +123,9 @@ def build(run):
             out_sizes[n] = {
                 "rows": count,
                 "scenario": "list",
-                "label": f"list {count:,} rows · virtual list",
+                "label": f"list {count:,} rows",
                 "short": f"list {count:,}",
+                "tab": f"List {compact(count)}",
                 "note": "The list scenario puts the order rows in each framework's virtual list "
                         "and measures startup, idle, hover and sort only."
                         + (f" Over the response budget (a response over 1 s), measured and shown: "
@@ -137,6 +144,7 @@ def build(run):
             "culling": [fw for fw in FIRST if fw in frameworks],
             "diagnostic": DIAG,
             "short": f"{n:,} rows",
+            "tab": f"{n:,}",
             "values": values,
             "noisy": {k: v for k, v in noisy.items() if v},
         }

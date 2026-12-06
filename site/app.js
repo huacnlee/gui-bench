@@ -119,9 +119,9 @@
   }
 
   function seg(id, options, current, key) {
-    document.getElementById(id).replaceChildren(...options.map(([value, label, extra]) => {
+    document.getElementById(id).replaceChildren(...options.map(([value, label, title]) => {
       const b = html("button", "", label);
-      if (extra) b.append(html("span", "seg__extra", extra));
+      if (title) b.title = title;
       b.type = "button";
       b.setAttribute("role", "radio");
       b.setAttribute("aria-checked", String(value === current));
@@ -131,7 +131,7 @@
   }
 
   function renderControls() {
-    seg("size", Object.entries(B.sizes).map(([k, s]) => [k, s.short, s.label.slice(s.short.length)]), state.size, "size");
+    seg("size", Object.entries(B.sizes).map(([k, s]) => [k, s.tab || s.short, s.label]), state.size, "size");
     seg("scale", [["linear", "Linear"], ["log", "Log"]], state.scale, "scale");
   }
 
@@ -146,9 +146,7 @@
     // In the app scenario NSH culls off-screen rows while the others build all of them, so a
     // rank there mixes different amounts of work: no ranking sentence for those sizes.
     document.getElementById("verdict").textContent = size.culling && size.culling.length
-      ? `At ${sizeShort()}, nsh runs its default content culling and builds only the rows near the ` +
-        `viewport, while the other frameworks build every row: its numbers show NSH's default ` +
-        `behaviour in this dashboard, not a rank on the same work.`
+      ? `At ${sizeShort()}, nsh builds only the visible rows (default content culling), so it is not ranked here.`
       : ranked.length
       ? `At ${sizeShort()}, nsh ranks first in ${first} of the ${ranked.length} metrics it was measured on, ` +
         `and in the top three in ${top3}.`
@@ -167,9 +165,9 @@
     note.textContent = text;
     if (text && size.diagnostic) {
       note.append(" ");
-      const a = html("a", "", "Diagnostic run with culling off");
+      const a = html("a", "", "How it works ↓");
       a.href = size.diagnostic;
-      note.append(a, ".");
+      note.append(a);
     }
   }
 
