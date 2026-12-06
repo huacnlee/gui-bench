@@ -108,29 +108,38 @@ measurement beside it. `just build-nsh` builds them and needs the `nsh` CLI on `
 
 The `app` scenario measures a retained tree with every order as an element (IDIOMS.md, rule 4).
 NSH culls scroll content by default: only the views near the viewport are made, and in TSX the
-far rows of an `Each` are placeholders that JS has not rendered. At 3,000 rows that is about 32
-rows and 2,968 stubs. The apps contain no virtualization, but the framework does it for them,
-and NSH v0.8.1 cannot turn it off on Linux. Both NSH columns carry the `culling` flag, and
-their `app` results, `key-search` above all, are not comparable with the frameworks that build
-every row.
+far rows of an `Each` are placeholders that JS has not rendered. Both NSH apps turn culling off
+so they build every row like the other apps: nsh-rs sets `AppOptions::content_culling: false`
+and `apps/nsh/run.sh` exports `NSH_CONTENT_CULLING=0`. The switch comes with
+longbridge/nsh#4585, so both apps are built from that branch (NSH main after v0.8.1) instead of
+v0.8.1. Every NSH cell of the 2026-12-04 run was measured again this way (`powersave` host,
+`--allow-noisy-host`, 3 iterations, every size); each `app.log` shows
+`content_culling=false`.
 
-A local check with culling forced off in the NSH Linux backend (3,000 rows, 144 Hz,
-3 iterations, `powersave` host, `--allow-noisy-host`, one run per column; the patched builds
-log `content_culling=false` in `app.log`):
+The earlier results, with culling on, against the new ones:
 
-| Measurement | nsh-rs as published | nsh-rs, culling off | nsh (TSX) as published | nsh (TSX), culling off |
+| 144 Hz, 3,000 rows unless noted | nsh (TSX) culling on | nsh (TSX) culling off | nsh-rs culling on | nsh-rs culling off |
 |---|---|---|---|---|
-| key-search total p50 | 71 ms | 334 ms | 12 ms | 394 ms |
-| click-filter total p50 | 34 ms | 154 ms | 13 ms | 166 ms |
-| click-sort total p50 | 33 ms | 196 ms | 22 ms | 197 ms |
-| page-overview total p50 | 127 ms | 687 ms | 20 ms | 833 ms |
-| hover-row total p50 | 5.7 ms | 26 ms | 5.7 ms | 22 ms |
-| scroll fps | 141 | 44 | 142 | 46 |
-| idle RSS max | 223 MB | 501 MB | 102 MB | 529 MB |
+| startup content | 210 ms | 959 ms | 314 ms | 877 ms |
+| key-search total p50 | 12.2 ms | 429 ms | 71.2 ms | 345 ms |
+| click-filter total p50 | 13.3 ms | 171 ms | 43.1 ms | 172 ms |
+| click-sort total p50 | 22.3 ms | 197 ms | 33.0 ms | 211 ms |
+| page-overview total p50 | 20.2 ms | 883 ms | 128 ms | 694 ms |
+| hover-row total p50 | 5.7 ms | 21.3 ms | 5.7 ms | 26.3 ms |
+| scroll fps | 142 | 43 | 142 | 39 |
+| idle RSS max | 102 MB | 528 MB | 224 MB | 502 MB |
+| 300 rows: key-search total p50 | 12.1 ms | 52.0 ms | 17.3 ms | 50.5 ms |
+| 1,000 rows: key-search total p50 | 12.2 ms | 137 ms | 37.8 ms | 113 ms |
+| list 1M: click-sort total p50 | 1103 ms | 1099 ms | 155 ms | 57.2 ms |
+| list 10k: hover-row total p50 | 5.7 ms | 5.7 ms | 5.7 ms | 5.9 ms |
+
+The `list` scenario uses NSH's virtual list, which does not depend on the switch; its changes
+(nsh-rs sorts 1,000,000 rows in 57 ms instead of 155 ms) come from the newer NSH commit.
 
 The other apps were checked against the same rule: each builds every order row and message
 card in the `app` scenario, and the only app-side reuse is the two `tuned` editions listed
-below. NSH is the only framework here whose engine skips building off-screen rows.
+below. NSH is the only framework here whose engine skips building off-screen rows by default, and both
+NSH apps turn that off.
 
 The comparison page also shows the `list` scenario (10,000 and 1,000,000 rows) for every
 framework. Cells over the response budget keep their measured steps; for example NSH TSX sorts

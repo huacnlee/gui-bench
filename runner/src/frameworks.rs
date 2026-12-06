@@ -40,11 +40,6 @@ pub struct Framework {
 }
 
 const NO_FLAGS: &[(&str, &str)] = &[];
-const NSH: &[(&str, &str)] = &[(
-    "culling",
-    "scroll views make only the rows near the viewport (content culling, on by default and not \
-     switchable on Linux at v0.8.1): the app scenario does not hold every order as a made view",
-)];
 const EGUI: &[(&str, &str)] = &[(
     "switch",
     "no switch widget: the app paints the toggle of the egui demo",
@@ -285,10 +280,10 @@ pub const ALL: &[Framework] = &[
         marks: false,
         default: true,
         full: true,
-        flags: NSH,
-        // NSH v0.8.1 paints its menus in the window; xdg_popup menus came with
-        // longbridge/nsh#3985, after 0.8.1. Set this back to true on a later NSH.
-        popup_menus: false,
+        flags: NO_FLAGS,
+        // The apps build on longbridge/nsh#4585 (main after v0.8.1), which opens menus in
+        // xdg_popup surfaces (longbridge/nsh#3985).
+        popup_menus: true,
     },
     Framework {
         name: "nsh-rs",
@@ -298,10 +293,10 @@ pub const ALL: &[Framework] = &[
         marks: false,
         default: true,
         full: true,
-        flags: NSH,
-        // NSH v0.8.1 paints its menus in the window; xdg_popup menus came with
-        // longbridge/nsh#3985, after 0.8.1. Set this back to true on a later NSH.
-        popup_menus: false,
+        flags: NO_FLAGS,
+        // The apps build on longbridge/nsh#4585 (main after v0.8.1), which opens menus in
+        // xdg_popup surfaces (longbridge/nsh#3985).
+        popup_menus: true,
     },
     Framework {
         name: "rune",
