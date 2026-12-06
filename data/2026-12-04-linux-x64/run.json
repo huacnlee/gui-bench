@@ -236,6 +236,12 @@
       "binary_bytes": 382964912,
       "flags": [],
       "min_binary_bytes": null
+    },
+    "flutter": {
+      "app": "flutter",
+      "binary_bytes": 209,
+      "flags": [],
+      "min_binary_bytes": null
     }
   },
   "cells": [
@@ -8251,6 +8257,471 @@
       "over_budget": false,
       "skipped": [],
       "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "30"
+      ],
+      "cell": {
+        "elements": 558,
+        "framework": "flutter",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 30,
+        "scenario": "app"
+      },
+      "dir": "app/flutter/144hz/30",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll-wheel",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [
+        [
+          "scroll",
+          "the rows are shorter than the scroll"
+        ],
+        [
+          "scroll-fling",
+          "the rows are shorter than the scroll"
+        ]
+      ],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "30"
+      ],
+      "cell": {
+        "elements": 558,
+        "framework": "flutter",
+        "hz": 60.0,
+        "part": "pacing",
+        "rows": 30,
+        "scenario": "app"
+      },
+      "dir": "app/flutter/60hz/30",
+      "done": [
+        "startup",
+        "layout",
+        "scroll-wheel",
+        "resize",
+        "live"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [
+        [
+          "scroll",
+          "the rows are shorter than the scroll"
+        ],
+        [
+          "scroll-fling",
+          "the rows are shorter than the scroll"
+        ]
+      ],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "300"
+      ],
+      "cell": {
+        "elements": 3528,
+        "framework": "flutter",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 300,
+        "scenario": "app"
+      },
+      "dir": "app/flutter/144hz/300",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "300"
+      ],
+      "cell": {
+        "elements": 3528,
+        "framework": "flutter",
+        "hz": 60.0,
+        "part": "pacing",
+        "rows": 300,
+        "scenario": "app"
+      },
+      "dir": "app/flutter/60hz/300",
+      "done": [
+        "startup",
+        "layout",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "1000"
+      ],
+      "cell": {
+        "elements": 11228,
+        "framework": "flutter",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 1000,
+        "scenario": "app"
+      },
+      "dir": "app/flutter/144hz/1000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": true,
+      "skipped": [
+        [
+          "to-messages",
+          "a response before took over a second or never came"
+        ],
+        [
+          "page-overview",
+          "a response before took over a second or never came"
+        ],
+        [
+          "key-type",
+          "a response before took over a second or never came"
+        ],
+        [
+          "resize-messages",
+          "a response before took over a second or never came"
+        ]
+      ],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "1000"
+      ],
+      "cell": {
+        "elements": 11228,
+        "framework": "flutter",
+        "hz": 60.0,
+        "part": "pacing",
+        "rows": 1000,
+        "scenario": "app"
+      },
+      "dir": "app/flutter/60hz/1000",
+      "done": [
+        "startup",
+        "layout",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "3000"
+      ],
+      "cell": {
+        "elements": 33228,
+        "framework": "flutter",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 3000,
+        "scenario": "app"
+      },
+      "dir": "app/flutter/144hz/3000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": true,
+      "skipped": [
+        [
+          "click-sort",
+          "a response before took over a second or never came"
+        ],
+        [
+          "click-menu",
+          "a response before took over a second or never came"
+        ],
+        [
+          "menu-shot",
+          "a response before took over a second or never came"
+        ],
+        [
+          "key-search",
+          "a response before took over a second or never came"
+        ],
+        [
+          "scroll",
+          "a response before took over a second or never came"
+        ],
+        [
+          "scroll-wheel",
+          "a response before took over a second or never came"
+        ],
+        [
+          "scroll-fling",
+          "a response before took over a second or never came"
+        ],
+        [
+          "resize",
+          "a response before took over a second or never came"
+        ],
+        [
+          "live",
+          "a response before took over a second or never came"
+        ],
+        [
+          "page-messages",
+          "a response before took over a second or never came"
+        ],
+        [
+          "to-messages",
+          "a response before took over a second or never came"
+        ],
+        [
+          "page-overview",
+          "a response before took over a second or never came"
+        ],
+        [
+          "key-type",
+          "a response before took over a second or never came"
+        ],
+        [
+          "resize-messages",
+          "a response before took over a second or never came"
+        ]
+      ],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "list",
+        "--rows",
+        "10000"
+      ],
+      "cell": {
+        "elements": null,
+        "framework": "flutter",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 10000,
+        "scenario": "list"
+      },
+      "dir": "list/flutter/144hz/10000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-row",
+        "click-sort",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "list",
+        "--rows",
+        "10000"
+      ],
+      "cell": {
+        "elements": null,
+        "framework": "flutter",
+        "hz": 60.0,
+        "part": "pacing",
+        "rows": 10000,
+        "scenario": "list"
+      },
+      "dir": "list/flutter/60hz/10000",
+      "done": [
+        "startup",
+        "layout",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "list",
+        "--rows",
+        "1000000"
+      ],
+      "cell": {
+        "elements": null,
+        "framework": "flutter",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 1000000,
+        "scenario": "list"
+      },
+      "dir": "list/flutter/144hz/1000000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-row",
+        "click-sort",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "list",
+        "--rows",
+        "1000000"
+      ],
+      "cell": {
+        "elements": null,
+        "framework": "flutter",
+        "hz": 60.0,
+        "part": "pacing",
+        "rows": 1000000,
+        "scenario": "list"
+      },
+      "dir": "list/flutter/60hz/1000000",
+      "done": [
+        "startup",
+        "layout",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
     }
   ],
   "effort": {
@@ -8350,6 +8821,11 @@
       "crate": "rune",
       "source": "git https://github.com/anomalyco/rune @ 6dbd757",
       "version": "0.0.1"
+    },
+    "flutter": {
+      "crate": "flutter",
+      "source": "Flutter SDK stable (framework ae9b586f34)",
+      "version": "3.50.1"
     }
   },
   "frameworks": [
@@ -8372,7 +8848,8 @@
     "mygo",
     "qt",
     "tauri",
-    "rune"
+    "rune",
+    "flutter"
   ],
   "history": [
     {
@@ -8566,6 +9043,31 @@
         "app"
       ],
       "started_unix": 1796382498
+    },
+    {
+      "accessibility": false,
+      "effort": {
+        "hover_repeats": 10,
+        "iterations": 5,
+        "launches": 5,
+        "op_repeats": 6,
+        "retries": 0
+      },
+      "frameworks": [
+        "flutter"
+      ],
+      "revisions": {
+        "fakeland": null,
+        "gui-bench": "30ed595",
+        "iceblink": null,
+        "zgui": null,
+        "zgui-compositor": null
+      },
+      "scenarios": [
+        "app",
+        "list"
+      ],
+      "started_unix": 1796529099
     }
   ],
   "hz": {
