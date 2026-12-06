@@ -106,7 +106,7 @@ measurement beside it. `just build-nsh` builds them and needs the `nsh` CLI on `
 
 ### NSH content culling
 
-Method, background, per-framework workload and timeline: [NSH-CULLING.md](NSH-CULLING.md).
+Method, background, per-framework workload, a survey of whether other engines skip off-screen content (they skip drawing it, not creating or laying it out) and timeline: [NSH-CULLING.md](NSH-CULLING.md).
 
 NSH culls scroll content: a scroll view makes the native views of its content only near the
 viewport and makes the rest as it is scrolled to

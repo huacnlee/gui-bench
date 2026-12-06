@@ -72,7 +72,7 @@
   </section>
 
   <div class="controls">
-    <span class="label" id="size-label">App size</span>
+    <span class="label" id="size-label">Rows</span>
     <div class="seg" id="size" role="radiogroup" aria-labelledby="size-label"></div>
     <span class="label" id="scale-label">Scale</span>
     <div class="seg" id="scale" role="radiogroup" aria-labelledby="scale-label"></div>
@@ -105,6 +105,18 @@
       <li>“skipped”: no value. The runner's budget rule (any response over 1&nbsp;s, or hover over 250&nbsp;ms) skipped the rest of the cell, or the step did not measure.</li>
     </ul>
     <ul class="notes" id="run"></ul>
+  </section>
+
+  <section id="nsh-culling">
+    <h2>NSH's default scroll culling</h2>
+    <p class="section__lead">Why the NSH columns are not ranked in the app scenario.</p>
+    <ul class="notes">
+      <li>Since v0.5.0, an NSH <code>Scroll</code> creates views only near the viewport, and an <code>Each</code> inside it leaves far rows as sized placeholders (<a href="https://github.com/longbridge/nsh/pull/1304">#1304</a>, <a href="https://github.com/longbridge/nsh/pull/1312">#1312</a>). It is on by default and is how NSH avoids large view trees; it is not a benchmark switch. At 3,000 rows NSH builds about 32 rows.</li>
+      <li>The NSH apps hand all 3,000 rows to <code>Each</code> (TSX) or the Rust list, like every other app. NSH runs here exactly as shipped.</li>
+      <li>We read the source of every other engine in GUI Bench. None skips <strong>creating and laying out</strong> off-screen rows. Most skip <strong>drawing</strong> them: egui, iced, floem, vizia, freya, Slint, Dioxus (Blitz), Tauri (WebKit), zgui, Rune and MyGo skip paint for rows outside the scroll area; GPUI drops clipped primitives after paint (GPUI Fast also reuses painted tiles while scrolling); Qt Quick only clips on the GPU. Flutter and lorelei, not in this run, also build every row and skip only drawing.</li>
+      <li>Most of them offer the saving NSH makes as an opt-in virtual list or lazy builder (for example <code>ScrollArea::show_rows</code>, <code>ListView</code>, <code>uniform_list</code>, CSS <code>content-visibility</code>); iced and Dioxus have none, and their apps window the rows themselves. The <em>list</em> sizes use those, so they compare like for like; the <em>app</em> sizes ask for real elements, so NSH does less work there.</li>
+      <li>Per-engine table with source links, method and timeline: <a href="https://github.com/huacnlee/gui-bench/blob/main/NSH-CULLING.md">NSH-CULLING.md</a>.</li>
+    </ul>
   </section>
 </main>
 

@@ -133,10 +133,10 @@ main { max-width: var(--content); margin: 0 auto; padding: 0 24px 72px; }
   padding: 12px 0; background: var(--bg); border-bottom: 1px solid var(--border);
 }
 .label { color: var(--text-3); font-size: 13px; }
-.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; background: var(--muted); border: 1px solid var(--border); border-radius: 9px; }
+.seg { display: inline-flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; gap: 2px; padding: 2px; background: var(--muted); border: 1px solid var(--border); border-radius: 9px; }
 .seg button {
   border: 0; background: none; color: var(--text-2); font: 500 13.5px var(--font);
-  height: 28px; padding: 0 12px; border-radius: 6px; white-space: nowrap; cursor: pointer; transition: background var(--t), color var(--t);
+  flex: none; height: 28px; padding: 0 12px; border-radius: 6px; white-space: nowrap; cursor: pointer; transition: background var(--t), color var(--t);
 }
 .seg button:hover { color: var(--text); }
 .seg button[aria-checked="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
@@ -227,6 +227,5 @@ tbody td.worst { color: var(--worst); background: color-mix(in srgb, var(--worst
   .nav__inner, main { padding-left: 16px; padding-right: 16px; }
     .controls { position: static; }
   .seg button { padding: 0 10px; white-space: nowrap; }
-  .seg__extra { display: none; }
   .card { padding: 14px; }
 }

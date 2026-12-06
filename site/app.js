@@ -119,9 +119,9 @@
   }
 
   function seg(id, options, current, key) {
-    document.getElementById(id).replaceChildren(...options.map(([value, label, extra]) => {
+    document.getElementById(id).replaceChildren(...options.map(([value, label, title]) => {
       const b = html("button", "", label);
-      if (extra) b.append(html("span", "seg__extra", extra));
+      if (title) b.title = title;
       b.type = "button";
       b.setAttribute("role", "radio");
       b.setAttribute("aria-checked", String(value === current));
@@ -131,7 +131,7 @@
   }
 
   function renderControls() {
-    seg("size", Object.entries(B.sizes).map(([k, s]) => [k, s.short, s.label.slice(s.short.length)]), state.size, "size");
+    seg("size", Object.entries(B.sizes).map(([k, s]) => [k, s.tab || s.short, s.label]), state.size, "size");
     seg("scale", [["linear", "Linear"], ["log", "Log"]], state.scale, "scale");
   }
 
@@ -165,9 +165,9 @@
     note.textContent = text;
     if (text && size.diagnostic) {
       note.append(" ");
-      const a = html("a", "", "How NSH culling works");
+      const a = html("a", "", "How it works ↓");
       a.href = size.diagnostic;
-      note.append(a, ".");
+      note.append(a);
     }
   }
 
