@@ -114,20 +114,19 @@ and NSH v0.8.1 cannot turn it off on Linux. Both NSH columns carry the `culling`
 their `app` results, `key-search` above all, are not comparable with the frameworks that build
 every row.
 
-A local check with culling forced off in the NSH Linux backend (nsh-rs, 3,000 rows, 144 Hz,
-3 iterations, `powersave` host, `--allow-noisy-host`):
+A local check with culling forced off in the NSH Linux backend (3,000 rows, 144 Hz,
+3 iterations, `powersave` host, `--allow-noisy-host`, one run per column; the patched builds
+log `content_culling=false` in `app.log`):
 
-| Measurement | nsh-rs as published | nsh-rs, culling off |
-|---|---|---|
-| key-search total p50 | 71 ms | 334 ms |
-| click-filter total p50 | 34 ms | 154 ms |
-| click-sort total p50 | 33 ms | 196 ms |
-| page-overview total p50 | 127 ms | 687 ms |
-| hover-row total p50 | 5.7 ms | 26 ms |
-| scroll fps | 141 | 44 |
-| idle RSS max | 223 MB | 501 MB |
-
-The NSH TSX column (12 ms key-search at 3,000 rows) has not been rerun without culling yet.
+| Measurement | nsh-rs as published | nsh-rs, culling off | nsh (TSX) as published | nsh (TSX), culling off |
+|---|---|---|---|---|
+| key-search total p50 | 71 ms | 334 ms | 12 ms | 394 ms |
+| click-filter total p50 | 34 ms | 154 ms | 13 ms | 166 ms |
+| click-sort total p50 | 33 ms | 196 ms | 22 ms | 197 ms |
+| page-overview total p50 | 127 ms | 687 ms | 20 ms | 833 ms |
+| hover-row total p50 | 5.7 ms | 26 ms | 5.7 ms | 22 ms |
+| scroll fps | 141 | 44 | 142 | 46 |
+| idle RSS max | 223 MB | 501 MB | 102 MB | 529 MB |
 
 The other apps were checked against the same rule: each builds every order row and message
 card in the `app` scenario, and the only app-side reuse is the two `tuned` editions listed
