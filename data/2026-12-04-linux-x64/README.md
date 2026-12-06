@@ -22,3 +22,11 @@
   and `--allow-noisy-host`. The Rune app now opens borderless like the other apps: the bench
   compositor offers no xdg-decoration, so winit drew a grey bar above the content and every
   Rune cell failed the layout check.
+- Flutter was added after the full run: its 11 cells (app and list, 60/144 Hz) were measured on
+  the same host on 2026-12-06 with `--frameworks flutter`, under the same `powersave` governor and
+  `--allow-noisy-host` (0 failed measurements). Flutter 3.50.1 stable, GTK embedder, release
+  build from `apps/flutter/build.sh`. The app at 1,000 and 3,000 rows went over the response
+  budget, so the budget rule skipped its later steps there, as for every framework. On the
+  144 Hz output Flutter presented at about 60 fps (list scroll 58-60 fps), which is why its
+  scroll smoothness score is 0: the GTK embedder paced frames at 60 Hz in this compositor. This
+  was not investigated further and is recorded as measured.
