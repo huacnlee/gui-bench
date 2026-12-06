@@ -62,8 +62,14 @@ def build(data):
            text(60, 132, "NSH against the GUI frameworks", 46, INK, 700),
            text(60, 172, f"Beside {others} frameworks and editions · {sz['label']} · "
                          f"{data['run']['hz']:g} Hz", 21, INK3),
-           text(W - 60, 100, f"1st in {firsts}", 46, NSH, 750, "end"),
-           text(W - 60, 132, f"of {len(nsh_ranks)} metrics · top 3 in {top3}", 21, INK2, 500, "end")]
+           ]
+    if sz.get("culling"):
+        # NSH culls off-screen rows by default and the others build all of them: no rank claim.
+        out += [text(W - 60, 100, "NSH default config", 30, NSH, 700, "end"),
+                text(W - 60, 132, "content culling on · not like-for-like", 21, INK2, 500, "end")]
+    else:
+        out += [text(W - 60, 100, f"1st in {firsts}", 46, NSH, 750, "end"),
+                text(W - 60, 132, f"of {len(nsh_ranks)} metrics · top 3 in {top3}", 21, INK2, 500, "end")]
 
     cols, cw, ch, gx, gy, x0, y0 = 3, 344, 186, 24, 22, 60, 208
     for i, mid in enumerate(SHOWN):
