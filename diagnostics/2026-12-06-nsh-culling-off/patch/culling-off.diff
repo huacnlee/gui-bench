@@ -1,0 +1,105 @@
+diff --git a/apps/nsh-rs/Cargo.toml b/apps/nsh-rs/Cargo.toml
+index 840d7aa..e7cc4e7 100644
+--- a/apps/nsh-rs/Cargo.toml
++++ b/apps/nsh-rs/Cargo.toml
+@@ -9,11 +9,12 @@ description = "gui-bench in NSH's Rust API (the same dashboard as apps/nsh, whic
+ name = "nsh-rs-bench"
+ path = "src/main.rs"
+ 
+-# The NSH commit the TSX app (apps/nsh) was measured on.
++# The NSH commit the TSX app (apps/nsh) was measured on: longbridge/nsh#4585, which lets a
++# Linux host turn content culling off.
+ [dependencies]
+-nsh-core = { git = "https://github.com/longbridge/nsh", tag = "v0.8.1" }
+-nsh-base = { git = "https://github.com/longbridge/nsh", tag = "v0.8.1" }
+-nsh-platform-linux = { git = "https://github.com/longbridge/nsh", tag = "v0.8.1" }
++nsh-core = { git = "https://github.com/longbridge/nsh", branch = "agent/T-13539-linux-content-culling" }
++nsh-base = { git = "https://github.com/longbridge/nsh", branch = "agent/T-13539-linux-content-culling" }
++nsh-platform-linux = { git = "https://github.com/longbridge/nsh", branch = "agent/T-13539-linux-content-culling" }
+ 
+ [profile.release]
+ opt-level = 3
+diff --git a/apps/nsh-rs/src/app.rs b/apps/nsh-rs/src/app.rs
+index 6b8b5f3..f00a323 100644
+--- a/apps/nsh-rs/src/app.rs
++++ b/apps/nsh-rs/src/app.rs
+@@ -448,7 +448,7 @@ fn order_list() -> impl IntoElement {
+     let count = data::rows();
+     let indices = computed(move || data::list_order(count, s.sorted.get()));
+     v("flex-1 bg-white").child(orders_head_flat(s)).child(
+-        virtual_list(count, move |at| {
++        list(count, move |at| {
+             dynamic(move || order_row(data::order(indices.with(|i| i[at.index()]) as usize)))
+         })
+         .keys(move || indices.get())
+diff --git a/apps/nsh-rs/src/main.rs b/apps/nsh-rs/src/main.rs
+index 6d13252..729ba4a 100644
+--- a/apps/nsh-rs/src/main.rs
++++ b/apps/nsh-rs/src/main.rs
+@@ -28,6 +28,8 @@ fn main() -> impl std::process::Termination {
+             title: "gui-bench app".to_owned(),
+             app_id: "dev.guibench.nshrs".to_owned(),
+             size: (1280, 800),
++            // Build every row (IDIOMS.md, rule 4): NSH culls scroll content by default.
++            content_culling: false,
+             ..Default::default()
+         },
+     )
+diff --git a/apps/nsh/run.sh b/apps/nsh/run.sh
+index 8742cee..026a9c9 100755
+--- a/apps/nsh/run.sh
++++ b/apps/nsh/run.sh
+@@ -18,5 +18,7 @@ if [ -z "$bin" ]; then
+   bin=$here/.nsh/out/gui-bench-nsh/guibenchnsh
+ fi
+ [ -x "$bin" ] || { echo "no packaged binary; run: nsh package --target linux" >&2; exit 1; }
++# Build every row (IDIOMS.md, rule 4): NSH culls scroll content by default.
++export NSH_CONTENT_CULLING=0
+ export GUI_BENCH_SCENARIO=$scenario GUI_BENCH_ROWS=$rows
+ exec "$bin"
+diff --git a/runner/src/frameworks.rs b/runner/src/frameworks.rs
+index f941faf..caeb479 100644
+--- a/runner/src/frameworks.rs
++++ b/runner/src/frameworks.rs
+@@ -40,11 +40,6 @@ pub struct Framework {
+ }
+ 
+ const NO_FLAGS: &[(&str, &str)] = &[];
+-const NSH: &[(&str, &str)] = &[(
+-    "culling",
+-    "scroll views make only the rows near the viewport (content culling, on by default and not \
+-     switchable on Linux at v0.8.1): the app scenario does not hold every order as a made view",
+-)];
+ const EGUI: &[(&str, &str)] = &[(
+     "switch",
+     "no switch widget: the app paints the toggle of the egui demo",
+@@ -285,10 +280,10 @@ pub const ALL: &[Framework] = &[
+         marks: false,
+         default: true,
+         full: true,
+-        flags: NSH,
+-        // NSH v0.8.1 paints its menus in the window; xdg_popup menus came with
+-        // longbridge/nsh#3985, after 0.8.1. Set this back to true on a later NSH.
+-        popup_menus: false,
++        flags: NO_FLAGS,
++        // The apps build on longbridge/nsh#4585 (main after v0.8.1), which opens menus in
++        // xdg_popup surfaces (longbridge/nsh#3985).
++        popup_menus: true,
+     },
+     Framework {
+         name: "nsh-rs",
+@@ -298,10 +293,10 @@ pub const ALL: &[Framework] = &[
+         marks: false,
+         default: true,
+         full: true,
+-        flags: NSH,
+-        // NSH v0.8.1 paints its menus in the window; xdg_popup menus came with
+-        // longbridge/nsh#3985, after 0.8.1. Set this back to true on a later NSH.
+-        popup_menus: false,
++        flags: NO_FLAGS,
++        // The apps build on longbridge/nsh#4585 (main after v0.8.1), which opens menus in
++        // xdg_popup surfaces (longbridge/nsh#3985).
++        popup_menus: true,
+     },
+     Framework {
+         name: "rune",

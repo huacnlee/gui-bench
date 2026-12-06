@@ -131,28 +131,32 @@ switching and sorting in the `app` scenario. That ranking put NSH's culled build
 builds and is withdrawn. The underlying measurements are unchanged.
 
 **Diagnostic run, culling off.** To see what culling contributes and what a full build costs in
-NSH, the v0.8.1 Linux backend source was patched to set `content_culling: false`, rebuilt, and
-the `nsh` CLI used to package the TSX app was rebuilt from the same patched source. This turns
+NSH, both apps were rebuilt from NSH main with longbridge/nsh#4585 and `content_culling: false`
+(the TSX app through an `nsh` CLI built from the same source) and every NSH cell was rerun. This turns
 off a capability the release ships with, so these numbers are a controlled experiment and not
-NSH's published result; the page keeps showing the release numbers. Conditions: 3,000 rows,
-144 Hz, 3 iterations, `powersave` host, `--allow-noisy-host`, one run per column; the patched
-builds log `content_culling=false` in `app.log`.
+NSH's published result; the page keeps showing the release numbers. Conditions: all sizes,
+60 and 144 Hz, 3 iterations, `powersave` host, `--allow-noisy-host`, one run per column; the patched
+builds log `content_culling=false` in `app.log`. Data and the patch are in
+[diagnostics/2026-12-06-nsh-culling-off](diagnostics/2026-12-06-nsh-culling-off/README.md).
 
-| Measurement | nsh-rs, release default | nsh-rs, culling off | nsh (TSX), release default | nsh (TSX), culling off |
+| 144 Hz, 3,000 rows unless noted | nsh (TSX), release default | nsh (TSX), culling off | nsh-rs, release default | nsh-rs, culling off |
 |---|---|---|---|---|
-| key-search total p50 | 71 ms | 334 ms | 12 ms | 394 ms |
-| click-filter total p50 | 34 ms | 154 ms | 13 ms | 166 ms |
-| click-sort total p50 | 33 ms | 196 ms | 22 ms | 197 ms |
-| page-overview total p50 | 127 ms | 687 ms | 20 ms | 833 ms |
-| hover-row total p50 | 5.7 ms | 26 ms | 5.7 ms | 22 ms |
-| scroll fps | 141 | 44 | 142 | 46 |
-| idle RSS max | 223 MB | 501 MB | 102 MB | 529 MB |
+| startup content | 210 ms | 959 ms | 314 ms | 877 ms |
+| key-search total p50 | 12.2 ms | 429 ms | 71.2 ms | 345 ms |
+| click-filter total p50 | 13.3 ms | 171 ms | 43.1 ms | 172 ms |
+| click-sort total p50 | 22.3 ms | 197 ms | 33.0 ms | 211 ms |
+| page-overview total p50 | 20.2 ms | 883 ms | 128 ms | 694 ms |
+| hover-row total p50 | 5.7 ms | 21.3 ms | 5.7 ms | 26.3 ms |
+| scroll fps | 142 | 43 | 142 | 39 |
+| idle RSS max | 102 MB | 528 MB | 224 MB | 502 MB |
+| 300 rows: key-search total p50 | 12.1 ms | 52.0 ms | 17.3 ms | 50.5 ms |
+| 1,000 rows: key-search total p50 | 12.2 ms | 137 ms | 37.8 ms | 113 ms |
 
 Page switching has two directions; do not mix them. `page-messages` switches from the overview to
 the messages page (NSH TSX, release default: 21.1 ms p50 at 3,000 rows and 144 Hz, the number
 quoted in the original post). `page-overview` switches back to the overview, which rebuilds the
-order table (833 ms above is that direction, with culling off). The two are different
-operations, and the 833 ms is not a remeasurement of the 21.1 ms.
+order table (883 ms above is that direction, with culling off). The two are different
+operations, and the 883 ms is not a remeasurement of the 21.1 ms.
 
 ### Comparing frameworks for real apps
 
