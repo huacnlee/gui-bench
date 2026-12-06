@@ -12,6 +12,11 @@ The page renders its numbers with JavaScript. Read the data directly instead:
   machine (`run.host`: OS, CPU, GPU, memory, kernel, CPU governor).
 - `nsh` is the dashboard written in TSX; `nsh-rs` is the same dashboard written in Rust
   against NSH's Rust API, on the same NSH release.
+- NSH is measured in its default configuration, which culls scroll content: in the `app`
+  scenario it builds only the rows near the viewport while the other frameworks build every
+  row. `sizes.<rows>.culling` lists the columns this applies to and `sizes.<rows>.note` says
+  so. Do not rank NSH against the others at those sizes; the `list` sizes (virtual lists in
+  every framework) are comparable. A diagnostic culling-off run is in the README.
 - `labels` maps an id to the name the page shows where they differ: `gpui-kit`, `gpui-kit-tuned`
   and `gpui-kit-fast` show as gpui, gpui-tuned and gpui-fast. They measure GPUI; the dashboard is
   built with gpui-kit components. gpui-tuned embeds its views with `cached`; gpui-fast runs on

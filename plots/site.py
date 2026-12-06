@@ -23,6 +23,17 @@ NOTES = {
               "TSX layer. Same NSH release as nsh.",
 }
 
+# Shown beside the app-scenario results: NSH's numbers are its default configuration, which
+# builds fewer rows than the scenario's rule asks of the others (README, "NSH content culling").
+DIAG = f"{REPO}#nsh-content-culling"
+CULLING_NOTE = (
+    "NSH numbers here are NSH's default configuration: its scroll views cull content, so rows "
+    "far from the viewport are made only when scrolled near (on by default on Linux since v0.5.0). "
+    "This scenario's rule asks every other framework to build every row, so NSH did less building "
+    "work and its ranks here are not like-for-like; read them as NSH's real behaviour in this "
+    "dashboard, not as a win on the same work."
+)
+
 # Page names where the run's id would mislead: the gpui-kit apps measure GPUI, not gpui-kit.
 LABELS = {"gpui-kit": "gpui", "gpui-kit-tuned": "gpui-tuned", "gpui-kit-fast": "gpui-fast"}
 
@@ -122,6 +133,9 @@ def build(run):
             "scenario": "app",
             "elements": count,
             "label": f"{n:,} rows · {count:,} elements",
+            "note": CULLING_NOTE,
+            "culling": [fw for fw in FIRST if fw in frameworks],
+            "diagnostic": DIAG,
             "short": f"{n:,} rows",
             "values": values,
             "noisy": {k: v for k, v in noisy.items() if v},
