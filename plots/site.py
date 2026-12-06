@@ -27,11 +27,8 @@ NOTES = {
 # builds fewer rows than the scenario's rule asks of the others (README, "NSH content culling").
 DIAG = f"{REPO}#nsh-content-culling"
 CULLING_NOTE = (
-    "NSH numbers here are NSH's default configuration: its scroll views cull content, so rows "
-    "far from the viewport are made only when scrolled near (on by default on Linux since v0.5.0). "
-    "This scenario's rule asks every other framework to build every row, so NSH did less building "
-    "work and its ranks here are not like-for-like; read them as NSH's real behaviour in this "
-    "dashboard, not as a win on the same work."
+    "NSH runs with its defaults here: it only builds the rows near the viewport (content culling), "
+    "while the other frameworks build all of them. These NSH numbers are not a like-for-like rank."
 )
 
 # Page names where the run's id would mislead: the gpui-kit apps measure GPUI, not gpui-kit.
@@ -117,7 +114,7 @@ def build(run):
             out_sizes[n] = {
                 "rows": count,
                 "scenario": "list",
-                "label": f"list {count:,} rows · virtual list",
+                "label": f"list {count:,} rows",
                 "short": f"list {count:,}",
                 "note": "The list scenario puts the order rows in each framework's virtual list "
                         "and measures startup, idle, hover and sort only."
