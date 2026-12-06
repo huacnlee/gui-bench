@@ -108,20 +108,40 @@ measurement beside it. `just build-nsh` builds them and needs the `nsh` CLI on `
 
 Method, background, per-framework workload and timeline: [NSH-CULLING.md](NSH-CULLING.md).
 
-The `app` scenario measures a retained tree with every order as an element (IDIOMS.md, rule 4).
-NSH culls scroll content by default: only the views near the viewport are made, and in TSX the
-far rows of an `Each` are placeholders that JS has not rendered. At 3,000 rows that is about 32
-rows and 2,968 stubs. The apps contain no virtualization, but the framework does it for them,
-and NSH v0.8.1 cannot turn it off on Linux. Both NSH columns carry the `culling` flag, and
-their `app` results, `key-search` above all, are not comparable with the frameworks that build
-every row.
+NSH culls scroll content: a scroll view makes the native views of its content only near the
+viewport and makes the rest as it is scrolled to
+([longbridge/nsh#1304](https://github.com/longbridge/nsh/pull/1304)), and inside a culling scroll
+view an `Each` renders its first rows and leaves far rows as sized placeholders until they come
+near ([longbridge/nsh#1312](https://github.com/longbridge/nsh/pull/1312)). Both landed in
+November 2026 and ship in every release since v0.5.0; the platform apps turn culling on, so on
+Linux it is the default, and v0.8.1 has no switch for it. It is a framework performance
+mechanism, not something written for this benchmark: the NSH dashboards use a plain `Scroll`
+with `Each` over every order, and neither opts into a virtual list. At 3,000 rows about 32 rows
+are made and 2,968 are placeholders.
 
-For diagnosis only, both NSH apps were also measured with culling turned off (NSH main with
-longbridge/nsh#4585, every NSH cell, `powersave` host, `--allow-noisy-host`, 3 iterations, one
-run). The published columns keep NSH's default configuration; the culling-off run and its
-conditions are in [diagnostics/2026-12-06-nsh-culling-off](diagnostics/2026-12-06-nsh-culling-off/README.md):
+**What the published NSH numbers mean.** The `app` results of both NSH columns are measured with
+the NSH release in its default configuration, and they stay that way: they show how NSH's
+default behaves in this dashboard. The `app` scenario's rule, however, asks for every order as an
+element (IDIOMS.md, rule 4), and every other framework here builds every row. NSH therefore does
+less building work than the others in the same cell, so a rank across the columns compares
+different amounts of work. Both NSH columns carry the `culling` flag (hollow markers in the
+plots), the page states this beside the results, and it no longer ranks NSH in the `app`
+scenario.
 
-| 144 Hz, 3,000 rows unless noted | nsh (TSX) default | nsh (TSX) culling off | nsh-rs default | nsh-rs culling off |
+**Correction.** Earlier posts and an earlier version of the page called NSH first in page
+switching and sorting in the `app` scenario. That ranking put NSH's culled build next to full
+builds and is withdrawn. The underlying measurements are unchanged.
+
+**Diagnostic run, culling off.** To see what culling contributes and what a full build costs in
+NSH, both apps were rebuilt from NSH main with longbridge/nsh#4585 and `content_culling: false`
+(the TSX app through an `nsh` CLI built from the same source) and every NSH cell was rerun. This turns
+off a capability the release ships with, so these numbers are a controlled experiment and not
+NSH's published result; the page keeps showing the release numbers. Conditions: all sizes,
+60 and 144 Hz, 3 iterations, `powersave` host, `--allow-noisy-host`, one run per column; the patched
+builds log `content_culling=false` in `app.log`. Data and the patch are in
+[diagnostics/2026-12-06-nsh-culling-off](diagnostics/2026-12-06-nsh-culling-off/README.md).
+
+| 144 Hz, 3,000 rows unless noted | nsh (TSX), release default | nsh (TSX), culling off | nsh-rs, release default | nsh-rs, culling off |
 |---|---|---|---|---|
 | startup content | 210 ms | 959 ms | 314 ms | 877 ms |
 | key-search total p50 | 12.2 ms | 429 ms | 71.2 ms | 345 ms |
@@ -133,6 +153,37 @@ conditions are in [diagnostics/2026-12-06-nsh-culling-off](diagnostics/2026-12-0
 | idle RSS max | 102 MB | 528 MB | 224 MB | 502 MB |
 | 300 rows: key-search total p50 | 12.1 ms | 52.0 ms | 17.3 ms | 50.5 ms |
 | 1,000 rows: key-search total p50 | 12.2 ms | 137 ms | 37.8 ms | 113 ms |
+
+Page switching has two directions; do not mix them. `page-messages` switches from the overview to
+the messages page (NSH TSX, release default: 21.1 ms p50 at 3,000 rows and 144 Hz, the number
+quoted in the original post). `page-overview` switches back to the overview, which rebuilds the
+order table (883 ms above is that direction, with culling off). The two are different
+operations, and the 883 ms is not a remeasurement of the 21.1 ms.
+
+### Comparing frameworks for real apps
+
+The `app` scenario answers one question: what a full retained UI tree of a given size costs
+each framework when every row is built. Keep it for that. It cannot say which framework makes
+a real app faster, because real apps do not build rows nobody sees.
+
+For that second question, compare frameworks this way:
+
+- Fix the same data, the same viewport size, the same user interaction and the same functional
+  result (the rows a user sees after the step, in the right order and content).
+- Measure the end-to-end latency of the same user operation, from input to the frame that shows
+  the result, plus smoothness, memory and CPU while doing it.
+- Let each framework use what production apps use: default content culling, virtual lists,
+  caching, lazy views. Disclose which mechanisms each entry uses next to its numbers.
+- Sorting, filtering and search must still cover the whole data set, not only the visible rows.
+
+The `list` scenario (10,000 and 1,000,000 rows in each framework's virtual list) is closest to
+this today. NSH's `app` numbers with culling on are a data point of this kind, not of a
+full-tree comparison. What each supports:
+
+| Test | Supports | Does not support |
+|---|---|---|
+| `app` scenario (full tree, rule 4) | the cost of building and updating every row of a large retained tree | which framework a real app should pick; any rank that includes NSH's culled numbers |
+| real-app method above (`list` today) | end-to-end latency of the same user operation with production techniques, disclosed | the raw cost of a full UI tree |
 
 The other apps were checked against the same rule: each builds every order row and message
 card in the `app` scenario, and the only app-side reuse is the two `tuned` editions listed

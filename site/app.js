@@ -142,7 +142,14 @@
     const ranked = B.metrics.map((m) => rankOf(m, "nsh")).filter(Boolean);
     const first = ranked.filter((r) => r.rank === 1).length;
     const top3 = ranked.filter((r) => r.rank <= 3).length;
-    document.getElementById("verdict").textContent = ranked.length
+    const size = B.sizes[state.size];
+    // In the app scenario NSH culls off-screen rows while the others build all of them, so a
+    // rank there mixes different amounts of work: no ranking sentence for those sizes.
+    document.getElementById("verdict").textContent = size.culling && size.culling.length
+      ? `At ${sizeShort()}, nsh runs its default content culling and builds only the rows near the ` +
+        `viewport, while the other frameworks build every row: its numbers show NSH's default ` +
+        `behaviour in this dashboard, not a rank on the same work.`
+      : ranked.length
       ? `At ${sizeShort()}, nsh ranks first in ${first} of the ${ranked.length} metrics it was measured on, ` +
         `and in the top three in ${top3}.`
       : "";
@@ -158,6 +165,12 @@
         `the step did not measure or the runner's budget rule skipped it.` : "");
     note.hidden = !text;
     note.textContent = text;
+    if (text && size.diagnostic) {
+      note.append(" ");
+      const a = html("a", "", "Diagnostic run with culling off");
+      a.href = size.diagnostic;
+      note.append(a, ".");
+    }
   }
 
   function renderCharts() {
