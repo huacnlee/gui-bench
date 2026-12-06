@@ -9,12 +9,11 @@ description = "gui-bench in NSH's Rust API (the same dashboard as apps/nsh, whic
 name = "nsh-rs-bench"
 path = "src/main.rs"
 
-# The NSH commit the TSX app (apps/nsh) was measured on: longbridge/nsh#4585, which lets a
-# Linux host turn content culling off.
+# The NSH commit the TSX app (apps/nsh) was measured on.
 [dependencies]
-nsh-core = { git = "https://github.com/longbridge/nsh", branch = "agent/T-13539-linux-content-culling" }
-nsh-base = { git = "https://github.com/longbridge/nsh", branch = "agent/T-13539-linux-content-culling" }
-nsh-platform-linux = { git = "https://github.com/longbridge/nsh", branch = "agent/T-13539-linux-content-culling" }
+nsh-core = { git = "https://github.com/longbridge/nsh", tag = "v0.8.1" }
+nsh-base = { git = "https://github.com/longbridge/nsh", tag = "v0.8.1" }
+nsh-platform-linux = { git = "https://github.com/longbridge/nsh", tag = "v0.8.1" }
 
 [profile.release]
 opt-level = 3

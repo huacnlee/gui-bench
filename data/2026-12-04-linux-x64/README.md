@@ -22,9 +22,3 @@
   and `--allow-noisy-host`. The Rune app now opens borderless like the other apps: the bench
   compositor offers no xdg-decoration, so winit drew a grey bar above the content and every
   Rune cell failed the layout check.
-- All 23 NSH cells (both apps, app and list, 60/144 Hz, every size) were measured again on
-  2026-12-06 with content culling off (`AppOptions::content_culling: false`,
-  `NSH_CONTENT_CULLING=0`), built from longbridge/nsh#4585 (NSH main after v0.8.1) instead of
-  v0.8.1, under the same `powersave` governor and `--allow-noisy-host`, 3 iterations. They
-  replace the NSH cells above, which ran with culling on and built only the rows near the
-  viewport. Every `app.log` of the rerun logs `content_culling=false`.

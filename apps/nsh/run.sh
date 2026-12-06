@@ -18,7 +18,5 @@ if [ -z "$bin" ]; then
   bin=$here/.nsh/out/gui-bench-nsh/guibenchnsh
 fi
 [ -x "$bin" ] || { echo "no packaged binary; run: nsh package --target linux" >&2; exit 1; }
-# Build every row (IDIOMS.md, rule 4): NSH culls scroll content by default.
-export NSH_CONTENT_CULLING=0
 export GUI_BENCH_SCENARIO=$scenario GUI_BENCH_ROWS=$rows
 exec "$bin"

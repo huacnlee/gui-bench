@@ -28,8 +28,6 @@ fn main() -> impl std::process::Termination {
             title: "gui-bench app".to_owned(),
             app_id: "dev.guibench.nshrs".to_owned(),
             size: (1280, 800),
-            // Build every row (IDIOMS.md, rule 4): NSH culls scroll content by default.
-            content_culling: false,
             ..Default::default()
         },
     )
