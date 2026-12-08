@@ -59,7 +59,8 @@ func TestDashboard(t *testing.T) {
 		t.Error("no first row")
 	}
 	if r, ok := tt.Find("Paid"); ok {
-		near(t, "Paid checkbox label x", r.X, 968)
+		// 1.0 finds the check box labeled Paid: its 16 px box, the gap of 12, then the label.
+		near(t, "Paid checkbox label x", r.X+16+12, 968)
 		near(t, "Paid row center y", r.Y+r.H/2, 288)
 	}
 
@@ -77,13 +78,13 @@ func TestDashboard(t *testing.T) {
 	if err := tt.Click(resetLabel); err != nil {
 		t.Fatal(err)
 	}
-	if d.query != "" || !tt.HasText("Lucas Kowalski") {
+	if d.query.Peek() != "" || !tt.HasText("Lucas Kowalski") {
 		t.Error("reset")
 	}
 	if err := tt.Click("Refunded"); err != nil {
 		t.Fatal(err)
 	}
-	if d.shown[3] || tt.HasText("#10201") {
+	if d.shown[3].Peek() || tt.HasText("#10201") {
 		t.Error("the Refunded checkbox does not filter")
 	}
 	tt.Click("Refunded")
@@ -92,27 +93,27 @@ func TestDashboard(t *testing.T) {
 	if err := tt.Click("Sort by amount"); err != nil {
 		t.Fatal(err)
 	}
-	if !d.sorted || d.shownOrders[0].Cents < d.shownOrders[1].Cents {
+	if !d.sorted.Peek() || d.shownOrders.Peek()[0].Cents < d.shownOrders.Peek()[1].Cents {
 		t.Error("sort")
 	}
 	tt.Click("Sort by amount")
 
 	// Segments and compare.
-	if err := tt.Click("Week"); err != nil || d.segment != 1 {
+	if err := tt.Click("Week"); err != nil || d.segment.Peek() != 1 {
 		t.Error("segment", err)
 	}
-	tt.ClickAt(1216, 426) // the switch of the compare row
-	if !d.compare {
+	tt.ClickAt(ui.Point{X: 1216, Y: 426}) // the switch of the compare row
+	if !d.compare.Peek() {
 		t.Error("compare")
 	}
 	snapshot(t, tt, "compare")
 	tt.Click(resetLabel)
-	if d.segment != 0 || d.compare {
+	if d.segment.Peek() != 0 || d.compare.Peek() {
 		t.Error("reset of segment and compare")
 	}
 
 	// Live updates tick every 100 ms and stop when off.
-	if err := tt.Click(liveLabel); err != nil || !d.live {
+	if err := tt.Click(liveLabel); err != nil || !d.live.Peek() {
 		t.Fatal("live", err)
 	}
 	tt.Advance(250 * time.Millisecond)
@@ -126,23 +127,23 @@ func TestDashboard(t *testing.T) {
 	}
 
 	// The export menu.
-	if err := tt.Click(exportLabel); err != nil || !d.menu {
+	if err := tt.Click(exportLabel); err != nil || !d.menu.Peek() {
 		t.Fatal("menu", err)
 	}
 	if r, ok := tt.Find(menuItems[0]); ok {
 		near(t, "menu item x", r.X, 1116)
 		near(t, "first item center y", r.Y+r.H/2, 54+4+18)
-		tt.Move(r.X+20, 54+4+36+18)
+		tt.MoveTo(ui.Point{X: r.X + 20, Y: 54 + 4 + 36 + 18})
 	} else {
 		t.Error("menu shows no items")
 	}
 	snapshot(t, tt, "menu")
-	if err := tt.Click(menuItems[1]); err != nil || d.menu {
+	if err := tt.Click(menuItems[1]); err != nil || d.menu.Peek() {
 		t.Error("choosing an item closes the menu", err)
 	}
 
 	// Pages.
-	if err := tt.Click(navItems[messagesItem]); err != nil || d.active != messagesItem {
+	if err := tt.Click(navItems[messagesItem]); err != nil || d.active.Peek() != messagesItem {
 		t.Fatal("messages", err)
 	}
 	if !tt.HasText(message(0).Body) {

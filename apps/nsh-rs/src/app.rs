@@ -448,7 +448,7 @@ fn order_list() -> impl IntoElement {
     let count = data::rows();
     let indices = computed(move || data::list_order(count, s.sorted.get()));
     v("flex-1 bg-white").child(orders_head_flat(s)).child(
-        virtual_list(count, move |at| {
+        list(count, move |at| {
             dynamic(move || order_row(data::order(indices.with(|i| i[at.index()]) as usize)))
         })
         .keys(move || indices.get())

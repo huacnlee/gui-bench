@@ -90,7 +90,7 @@ func main() {
 	}
 	fmt.Fprintf(os.Stderr, "%s: %+v\n", prog, s)
 
-	var view func(c *ui.Context)
+	var view func()
 	if s.list {
 		view = newList(s.count).view
 	} else {
