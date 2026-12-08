@@ -10,6 +10,13 @@
   menus in the window (`popup_menus: false`): xdg_popup menus came with longbridge/nsh#3985,
   after 0.8.1, so the popup probe saw no popup and skipped every later step. They now have
   menu, key-search, key-type, scroll, resize and live data.
+- 2026-12-09: NSH TSX, NSH Rust and MyGo were re-measured on the same host and settings
+  (`--full --allow-noisy-host`, powersave), 60 and 144 Hz, and replace all their earlier cells.
+  NSH is labelled NSH 0.9: main at longbridge/nsh@e9432a5, which is what 0.9 releases on
+  2026-12-09; the TSX app is packaged with the CLI built from that commit. The runner probes NSH
+  popup menus (`popup_menus: true`, longbridge/nsh#3985 is on main). MyGo is v1.0.0-beta.7, the
+  latest 1.0 build (no 1.0.0 stable yet); its app was ported to the 1.0 signal API with the same
+  elements, keys and interactions.
 - `run.json` indexes the run; `summary.csv` is `plots/export.py` output. Raw per-cell JSON and
   figures are not committed (about 300 MB); regenerate figures with `plots/all.py`.
 - Slint was measured again after the full run: its 7 cells (app and list at 144 Hz, app 3000
