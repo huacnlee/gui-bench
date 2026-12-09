@@ -37,3 +37,15 @@
   144 Hz output Flutter presented at about 60 fps (list scroll 58-60 fps), which is why its
   scroll smoothness score is 0: the GTK embedder paced frames at 60 Hz in this compositor. This
   was not investigated further and is recorded as measured.
+- NSH startup, `first_present_ms` and `content_ms`: in every NSH cell (0.8.1 and 0.9, TSX and
+  Rust) `content_ms`, the last presented frame before the window settles, sits at about
+  320-345 ms while `first_present_ms` is 90-190 ms. A check on 2026-12-09 (app 3000 and list
+  10,000, both apps, NSH 0.9, 144 Hz, `--allow-noisy-host`) took a screenshot after every
+  startup frame: the first presented frame already passes the layout check, and the second one,
+  about 220 ms later, is identical to it pixel for pixel. That second frame is NSH redrawing
+  after the desktop's settings portal answers its color scheme request
+  (`org.freedesktop.appearance color-scheme`, read asynchronously at start): NSH then updates
+  GTK's dark theme setting, which redraws the window. The bench session uses the host's session
+  bus, so the delay is the host portal's reply time; with no session bus the redraw does not
+  happen and `content_ms` equals `first_present_ms` (98 ms for list 10,000). The site's
+  Startup uses `first_present_ms`, which is the first complete NSH frame.

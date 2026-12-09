@@ -35,7 +35,7 @@ Each cell runs at 144 Hz and takes these steps:
 
 | Step | Input | Result |
 |---|---|---|
-| `startup` | three launches | time to the first frame with the content |
+| `startup` | three launches (five with `--full`, two with `--quick`) | time to the first frame with the content |
 | `idle` | none for 3 s | memory, VRAM, CPU time, wakeups |
 | `hover-nav`, `hover-row` | pointer onto a nav item, an order row | response time |
 | `click-compare`, `click-filter`, `click-sort`, `click-menu` | chart toggle, status filter, sort, export menu | response time |
