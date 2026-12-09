@@ -38,9 +38,11 @@
 | Flutter, Qt, MyGo, Rune, lorelei, zgui-compositor | not measured | not in this macOS set |
 
 The NSH TSX runner: `nsh package` builds the app's own runner with the `runner` profile
-(`strip = true`, fat LTO). On this host (Xcode 27.2) the stripped proc-macro dylibs of that
-build (`serde_derive`, `displaydoc`, ...) have a misaligned string table and fail to load
+(`strip = true`, fat LTO). The `rust-objcopy` of the repository's pinned nightly-2026-04-16
+strips its proc-macro dylibs (`serde_derive`, `displaydoc`, ...) with a misaligned string table
+(newer toolchains' and Xcode's `strip` do not), and they fail to load
 (`mis-aligned LINKEDIT string pool`), so the runner did not build and `nsh package` fell back to
 the prebuilt runner with every native feature. The run built it with
 `CARGO_PROFILE_RUNNER_BUILD_OVERRIDE_STRIP=false`, which leaves build scripts and proc-macros
-unstripped and does not change the runner itself (stripped, 18.9 MB). The fix belongs in NSH.
+unstripped and does not change the runner itself (stripped, 18.9 MB). Fixed in NSH by
+[longbridge/nsh#5156](https://github.com/longbridge/nsh/pull/5156).
