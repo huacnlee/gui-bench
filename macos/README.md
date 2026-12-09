@@ -8,9 +8,9 @@ injection:
 | Column | Meaning |
 |---|---|
 | `window_ms_*` | time from `exec` to the app's first on-screen window at least 200 pt wide (`CGWindowListCopyWindowInfo`, polled every 0.5 ms); median, min and max over 3 launches |
-| `footprint_mb` | physical footprint of the app's process tree (`proc_pid_rusage`, what Activity Monitor calls Memory) 2 s after the window appeared, last launch |
+| `footprint_mb` | physical footprint of the app's process tree (`proc_pid_rusage`, what Activity Monitor calls Memory) at the end of the idle sample, 5 s after the window appeared, last launch |
 | `peak_footprint_mb` | lifetime peak footprint of the same processes |
-| `idle_cpu_ms_per_s` | CPU time per second over 3 s of idle after that |
+| `idle_cpu_ms_per_s` | CPU time per second over 3 s of idle, starting 2 s after the window appeared |
 | `idle_wakeups_per_s` | package idle plus interrupt wakeups per second over the same 3 s |
 | `binary_mb` | size of the app's executable as built (for NSH TSX the one in the packaged `.app`), in MB |
 | `stripped_mb` | the same executable after `strip` on a copy: the Rust apps build with `debug = 1` and keep their symbol table, the packaged NSH runner has none, so compare this column |

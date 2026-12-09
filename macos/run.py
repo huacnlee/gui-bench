@@ -30,11 +30,10 @@ def sizes_mb(path):
         return round(os.path.getsize(path) / 1e6, 2), round(os.path.getsize(copy) / 1e6, 2)
 rows = []
 for fw in fws:
-    b = binary(fw)
-    if not os.path.exists(b):
+    b, exe = binary(fw), executable(fw)
+    if not exe or not os.path.exists(exe):
         print("skip", fw, "no binary", flush=True); continue
-    exe = executable(fw)
-    binary_mb, stripped_mb = sizes_mb(exe) if exe else ("", "")
+    binary_mb, stripped_mb = sizes_mb(exe)
     for scen, n in CELLS:
         launches = []
         for i in range(LAUNCHES):
