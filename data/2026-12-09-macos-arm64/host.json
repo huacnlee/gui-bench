@@ -1,0 +1,7 @@
+{
+  "cpu": "12-core Apple M6 (Mac mini, Mac18,5)",
+  "gpu": "Apple M6 integrated graphics",
+  "memory": "32 GB RAM",
+  "os": "macOS 27.2.1",
+  "session": "locked, display asleep; measured at the foreground scheduling priority"
+}

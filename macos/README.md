@@ -12,6 +12,8 @@ injection:
 | `peak_footprint_mb` | lifetime peak footprint of the same processes |
 | `idle_cpu_ms_per_s` | CPU time per second over 3 s of idle after that |
 | `idle_wakeups_per_s` | package idle plus interrupt wakeups per second over the same 3 s |
+| `binary_mb` | size of the app's executable as built (for NSH TSX the one in the packaged `.app`), in MB |
+| `stripped_mb` | the same executable after `strip` on a copy: the Rust apps build with `debug = 1` and keep their symbol table, the packaged NSH runner has none, so compare this column |
 
 `window_ms` is **not** the Linux `startup` number: it ends when the window server lists the
 window, not at the first frame that shows the content, so a framework that orders its window
@@ -24,7 +26,7 @@ Run:
 
 ```sh
 macos/build.sh                                   # the tool and the empty-window reference
-# build each app as for Linux; the NSH TSX app with `nsh package --target macos`
+# build each app with `cargo build --release`; the NSH TSX app with `nsh package --target macos`
 macos/run.py results.csv appkit-empty,nsh,nsh-rs,gpui-kit,iced
 ```
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Usage: macos/run.py <out.csv> <framework,...>. Runs the macOS cells: for each framework and size, LAUNCHES launches measure the time to
 the first on-screen window; the last also samples 3 s of idle. Writes results.csv."""
-import json, os, statistics, subprocess, sys, time, csv
+import glob, json, os, shutil, statistics, subprocess, sys, tempfile, time, csv
 G = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MB = os.path.join(G, "macos/target/macbench")
 OUT = sys.argv[1]
@@ -14,11 +14,27 @@ def binary(fw):
     if fw == "appkit-empty":
         return os.path.join(G, "macos/target/empty-window")
     return os.path.join(G, f"apps/{fw}/target/release/{fw}-bench")
+def executable(fw):
+    """The app's own executable: for NSH TSX the one in the packaged .app."""
+    if fw == "nsh":
+        found = glob.glob(os.path.join(G, "apps/nsh/.nsh/out/*.app/Contents/MacOS/*"))
+        return found[0] if found else None
+    return binary(fw)
+def sizes_mb(path):
+    """The executable as built, and a copy without its symbol table (`strip`): the Rust apps keep
+    their symbols (`debug = 1`), the packaged NSH runner has none."""
+    with tempfile.TemporaryDirectory() as d:
+        copy = os.path.join(d, "bin")
+        shutil.copy(path, copy)
+        subprocess.run(["strip", copy], capture_output=True)
+        return round(os.path.getsize(path) / 1e6, 2), round(os.path.getsize(copy) / 1e6, 2)
 rows = []
 for fw in fws:
     b = binary(fw)
     if not os.path.exists(b):
         print("skip", fw, "no binary", flush=True); continue
+    exe = executable(fw)
+    binary_mb, stripped_mb = sizes_mb(exe) if exe else ("", "")
     for scen, n in CELLS:
         launches = []
         for i in range(LAUNCHES):
@@ -37,6 +53,7 @@ for fw in fws:
         for k in ("footprint_mb", "peak_footprint_mb", "idle_cpu_ms_per_s", "idle_wakeups_per_s", "processes"):
             v = last.get(k); row[k] = round(v, 2) if isinstance(v, float) else (v if v is not None else "")
         row["exited"] = ";".join(str(l.get("exited")) for l in launches if "exited" in l)
+        row["binary_mb"], row["stripped_mb"] = binary_mb, stripped_mb
         rows.append(row); print(json.dumps(row), flush=True)
         with open(OUT, "w", newline="") as f:
             wr = csv.DictWriter(f, fieldnames=list(rows[0].keys())); wr.writeheader(); wr.writerows(rows)

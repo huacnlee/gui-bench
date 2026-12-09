@@ -239,6 +239,12 @@ text, which the page states in one sentence:
  "governor": "powersave"}
 ```
 
+`data/2026-12-09-macos-arm64/` is a macOS run, not a runner run: [`macos/`](macos) measures the
+time to the first on-screen window, memory, idle CPU and wakeups, and binary size, in
+`macos.csv`. Its `window_ms` is not the Linux `startup` (first content frame), so the two are
+not ranked side by side, and macOS has no response, scrolling, resize or animation numbers. The
+file is not named `summary.csv`, so the page keeps showing the Linux run.
+
 ### The page
 
 [`site/`](site) compares NSH with every framework in the numbers of the `app` scenario of the
