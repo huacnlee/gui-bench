@@ -3,10 +3,13 @@ package main
 // The colors and shared looks of the spec (apps/shared/dashboard.rs), and the theme the
 // widgets take them from.
 
-import "github.com/egoist/mygo/ui"
+import (
+	s "github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
+)
 
-// rgb makes a ui.Color of 0xrrggbb.
-func rgb(c uint32) ui.Color { return ui.RGB(uint8(c>>16), uint8(c>>8), uint8(c)) }
+// rgb makes a style.Color of 0xrrggbb.
+func rgb(c uint32) s.Color { return s.RGB(uint8(c>>16), uint8(c>>8), uint8(c)) }
 
 var (
 	pageBG        = rgb(0xf3f4f6)
@@ -45,13 +48,20 @@ var (
 	track         = rgb(0xe5e7eb)
 	menuHover     = rgb(0xf3f4f6)
 	// The shadow color 0x111827 at the alphas of SHADOW_CARD and SHADOW_SMALL.
-	shadowCard  = ui.RGBA(0x11, 0x18, 0x27, 0.10)
-	shadowSmall = ui.RGBA(0x11, 0x18, 0x27, 0.25)
+	shadowCard  = s.RGBA(0x11, 0x18, 0x27, 0.10)
+	shadowSmall = s.RGBA(0x11, 0x18, 0x27, 0.25)
 )
 
 const (
-	semibold = 600
-	bold     = 700
+	semibold = s.Weight(600)
+	bold     = s.Weight(700)
+)
+
+// Shared bundles of attributes.
+var (
+	cardStyle   = s.Of(s.Background(cardBG), s.Radius(12), s.Shadow(s.BoxShadow{Y: 4, Blur: 12, Color: shadowCard}))
+	smallShadow = s.Shadow(s.BoxShadow{Y: 1, Blur: 3, Color: shadowSmall})
+	centered    = s.Of(s.Align(s.Center), s.Justify(s.Center))
 )
 
 // benchTheme is the light theme in the spec's colors: the primary as the accent (switches,
@@ -67,18 +77,16 @@ func benchTheme() *ui.Theme {
 }
 
 // card gives an element the look of every card: white, radius 12 and SHADOW_CARD.
-func card(e ui.Element) ui.Element {
-	return e.Background(cardBG).Radius(12).Shadow(0, 4, 12, 0, shadowCard)
-}
+func card(e ui.Element) ui.Element { return e.Style(cardStyle) }
 
-// label is a line of text in a size and color.
-func label(c *ui.Context, s string, size float32, color ui.Color) ui.Element {
-	return ui.Text(c, s).FontSize(size).TextColor(color).SingleLine()
+// label is a line of text in a size and color: a string, or a function giving one.
+func label[V ui.StringValue, C s.ColorValue](v V, size float32, color C) ui.Element {
+	return ui.Text(v).Style(s.FontSize(size), s.TextColor(color), s.SingleLine(true))
 }
 
 // circle is a round avatar of size d with white initials.
-func circle(c *ui.Context, d float32, color ui.Color, initials string, size float32) {
-	ui.Row(c).Size(d, d).Radius(d / 2).Background(color).Center().Shrink(0).Children(func() {
-		label(c, initials, size, white).FontWeight(semibold)
+func circle(d float32, color s.Color, initials string, size float32) {
+	ui.Row().Style(s.Width(d), s.Height(d), s.Radius(d/2), s.Background(color), centered, s.NoShrink(true)).Children(func() {
+		label(initials, size, white).Style(s.FontWeight(semibold))
 	})
 }
