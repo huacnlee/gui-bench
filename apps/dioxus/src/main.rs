@@ -9,6 +9,7 @@ mod cli;
 mod dashboard;
 
 use dioxus::prelude::*;
+#[cfg(target_os = "linux")]
 use dioxus_native::winit::platform::wayland::WindowAttributesWayland;
 use dioxus_native::{Config, LogicalSize, WindowAttributes};
 
@@ -16,6 +17,7 @@ use crate::cli::Scenario;
 use crate::dashboard::{Dashboard, OrderList, spec};
 
 const NAME: &str = "dioxus-bench";
+#[cfg(target_os = "linux")]
 const APP_ID: &str = "gui-bench.dioxus";
 
 fn main() {
@@ -23,10 +25,12 @@ fn main() {
     let window = WindowAttributes::default()
         .with_title(scenario.title())
         .with_surface_size(LogicalSize::new(spec::WINDOW.0, spec::WINDOW.1))
-        .with_decorations(false)
-        .with_platform_attributes(Box::new(
-            WindowAttributesWayland::default().with_name(APP_ID, ""),
-        ));
+        .with_decorations(false);
+    // The Wayland app id; macOS (`macos/`) has no such attribute.
+    #[cfg(target_os = "linux")]
+    let window = window.with_platform_attributes(Box::new(
+        WindowAttributesWayland::default().with_name(APP_ID, ""),
+    ));
     let config = Config::new().with_window_attributes(window);
     dioxus_native::launch_cfg_with_props(
         App,

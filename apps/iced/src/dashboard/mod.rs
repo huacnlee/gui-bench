@@ -99,10 +99,13 @@ pub fn run(count: usize, title: &'static str, app_id: &str) -> iced::Result {
 }
 
 /// Returns the undecorated window of both scenarios, in the size of the spec.
+#[cfg_attr(not(target_os = "linux"), allow(unused_variables))]
 fn window(app_id: &str) -> window::Settings {
     window::Settings {
         size: Size::new(spec::WINDOW.0, spec::WINDOW.1),
         decorations: false,
+        // The Wayland app id; macOS (`macos/`) has no such field.
+        #[cfg(target_os = "linux")]
         platform_specific: window::settings::PlatformSpecific {
             application_id: app_id.to_owned(),
             ..Default::default()
