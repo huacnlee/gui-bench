@@ -44,8 +44,9 @@
   startup frame: the first presented frame already passes the layout check, and the second one,
   about 220 ms later, is identical to it pixel for pixel. That second frame is NSH redrawing
   after the desktop's settings portal answers its color scheme request
-  (`org.freedesktop.appearance color-scheme`, read asynchronously at start): NSH then updates
-  GTK's dark theme setting, which redraws the window. The bench session uses the host's session
-  bus, so the delay is the host portal's reply time; with no session bus the redraw does not
-  happen and `content_ms` equals `first_present_ms` (98 ms for list 10,000). The site's
+  (`org.freedesktop.appearance color-scheme`, read asynchronously at start). The bench session's
+  portal answers dark (1) while NSH drew its first frame with GTK's light default; NSH then
+  switches GTK's dark theme setting, which redraws the window. The gui-bench apps fix their own
+  colors, so nothing on screen changes. With no session bus the redraw does not happen and
+  `content_ms` equals `first_present_ms` (98 ms for list 10,000). The site's
   Startup uses `first_present_ms`, which is the first complete NSH frame.
