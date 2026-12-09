@@ -3,10 +3,12 @@
 - Host: Mac mini (Mac18,5), Apple M6, 12 cores, 32 GB, macOS 27.2.1 (`host.json`). The display was
   asleep and the session locked, so there is no screen recording or input injection.
 - Measured with `macos/run.py` started through a launchd Interactive job (foreground scheduling
-  priority). Every framework and size was launched 3 times; the last launch also sampled 3 s of
-  idle. Other agents were compiling on the host at the same time: the load average was 10.8 when
-  the run started and 6.7 when it ended (12 cores). Read the numbers as indicative, and compare
-  every row with `appkit-empty`, which was measured in the same run.
+  priority), all 14 frameworks in one run on 2026-12-09 from 13:17 to 13:28 (UTC+8), after every
+  build had finished. Every framework and size was launched 3 times (every launch opened its
+  window); the last launch also sampled 3 s of idle. Load average (1/5/15 min) was
+  1.86/4.84/8.52 at the start and 1.79/2.42/5.03 at the end (12 cores): the host was quiet, the 5
+  and 15 min averages were still falling from the builds before it. Compare every row with
+  `appkit-empty`, which was measured in the same run.
 - Method and columns: [macos/README.md](../../macos/README.md). `window_ms` is the time to the
   first on-screen window, not the Linux `startup` (first content frame), so the two runs are not
   ranked side by side. There are no response, scrolling, resize or animation numbers on macOS.
@@ -25,14 +27,14 @@
 | egui | `cargo build --release` | |
 | Slint | `cargo build --release` | |
 | iced | `cargo build --release` | the Wayland app id is set on Linux only; nothing else changed |
-| Vizia | `cargo build --release` | built; measured in the next full run |
-| Floem | `cargo build --release` | built; measured in the next full run |
-| Freya | `cargo build --release` | built; measured in the next full run |
-| Dioxus | `cargo build --release` | the Wayland app id is set on Linux only; built, measured in the next full run |
-| zgui | `cargo build --release` | zgui's portable winit backend on macOS; built, measured in the next full run |
-| GPUI Kit | `cargo +stable build --release` (rustc 1.100.0) | the repository's pinned `nightly-2026-04-16` fails: `gpui-pre-macos` 0.3.14 (the macOS platform crate, which Linux never builds) calls `Option::map_or_default`, unstable on that nightly; stable has it. Built, measured in the next full run |
-| GPUI Kit (Fast) | `cargo +stable build --release` (rustc 1.100.0) | same reason as GPUI Kit; built, measured in the next full run |
-| Tauri | `npm ci && npm run build` in `ui/`, then `cargo build --release` | built, measured in the next full run |
+| Vizia | `cargo build --release` | |
+| Floem | `cargo build --release` | |
+| Freya | `cargo build --release` | |
+| Dioxus | `cargo build --release` | the Wayland app id is set on Linux only; nothing else changed |
+| zgui | `cargo build --release` | zgui's portable winit backend on macOS |
+| GPUI Kit | `cargo +stable build --release` (rustc 1.100.0) | the repository's pinned `nightly-2026-04-16` fails: `gpui-pre-macos` 0.3.14 (the macOS platform crate, which Linux never builds) calls `Option::map_or_default`, unstable on that nightly; stable has it |
+| GPUI Kit (Fast) | `cargo +stable build --release` (rustc 1.100.0) | same reason as GPUI Kit |
+| Tauri | `npm ci && npm run build` in `ui/`, then `cargo build --release` | the system WKWebView: its WebContent, GPU and Networking processes are XPC services started by launchd, not children of the app, so `footprint_mb`, idle CPU and wakeups count only the app process and understate Tauri |
 | Flutter, Qt, MyGo, Rune, lorelei, zgui-compositor | not measured | not in this macOS set |
 
 The NSH TSX runner: `nsh package` builds the app's own runner with the `runner` profile
