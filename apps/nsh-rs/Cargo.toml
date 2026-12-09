@@ -13,7 +13,12 @@ path = "src/main.rs"
 [dependencies]
 nsh-core = { git = "https://github.com/longbridge/nsh", rev = "e9432a53b" }
 nsh-base = { git = "https://github.com/longbridge/nsh", rev = "e9432a53b" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
 nsh-platform-linux = { git = "https://github.com/longbridge/nsh", rev = "e9432a53b" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+nsh-platform-macos = { git = "https://github.com/longbridge/nsh", rev = "e9432a53b", default-features = false }
 
 [profile.release]
 opt-level = 3

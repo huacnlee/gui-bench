@@ -1,11 +1,14 @@
 //! gui-bench's `app` scenario in NSH's Rust API: the same layout, colors and data as the TSX app
-//! (`apps/nsh`), run straight on the Linux backend. `--rows N` sets the order and message count;
+//! (`apps/nsh`), run straight on the platform backend (Linux, or macOS for the macOS run). `--rows N` sets the order and message count;
 //! `--scenario list` shows the orders in NSH's virtual list instead (the `list` scenario).
 
 mod app;
 mod data;
 
+#[cfg(target_os = "linux")]
 use nsh_platform_linux as platform;
+#[cfg(target_os = "macos")]
+use nsh_platform_macos as platform;
 
 fn main() -> impl std::process::Termination {
     let mut args = std::env::args().skip(1);
