@@ -29,9 +29,10 @@
 | Floem | `cargo build --release` | built; measured in the next full run |
 | Freya | `cargo build --release` | built; measured in the next full run |
 | Dioxus | `cargo build --release` | the Wayland app id is set on Linux only; built, measured in the next full run |
-| zgui | `cargo build --release` | builds on macOS (zgui's portable winit backend), but on this locked host the app printed its scenario and never put a window on screen within 40 s; not investigated further, no port |
-| GPUI Kit | `cargo +stable build --release` (rustc 1.100.0) | the repository's pinned `nightly-2026-04-16` fails: `gpui-pre-macos` 0.3.14 (the macOS platform crate, which Linux never builds) calls `Option::map_or_default`, unstable on that nightly; stable has it. Built and opens its window |
-| GPUI Kit (Fast), Tauri | not built yet | follow on the same branch (GPUI Kit (Fast) with `cargo +stable`, Tauri after `npm ci && npm run build` in `ui/`) |
+| zgui | `cargo build --release` | zgui's portable winit backend on macOS; built, measured in the next full run |
+| GPUI Kit | `cargo +stable build --release` (rustc 1.100.0) | the repository's pinned `nightly-2026-04-16` fails: `gpui-pre-macos` 0.3.14 (the macOS platform crate, which Linux never builds) calls `Option::map_or_default`, unstable on that nightly; stable has it. Built, measured in the next full run |
+| GPUI Kit (Fast) | `cargo +stable build --release` (rustc 1.100.0) | same reason as GPUI Kit; built, measured in the next full run |
+| Tauri | `npm ci && npm run build` in `ui/`, then `cargo build --release` | built, measured in the next full run |
 | Flutter, Qt, MyGo, Rune, lorelei, zgui-compositor | not measured | not in this macOS set |
 
 The NSH TSX runner: `nsh package` builds the app's own runner with the `runner` profile
