@@ -6,6 +6,7 @@ mod d;
 mod orders;
 use Color::Literal as rgb;
 use d::*;
+use plico_desktop::WindowResizeEdges;
 use plico_tree::prelude::*;
 
 #[component]
@@ -30,7 +31,9 @@ fn main() -> Result<(), plico_desktop::DesktopError> {
     let options = plico_desktop::WindowOptions::new()
         .title(scenario.title())
         .initial_inner_size(1280, 800)
-        .decorations(false);
+        .decorations(false)
+        // Plico 0.9.1 reserves 12 px for resizing, covering the entire scrollbar track.
+        .resize_edges(WindowResizeEdges::all() - WindowResizeEdges::RIGHT);
     match scenario {
         cli::Scenario::List { count } => plico_desktop::run_source(
             TreeSource::with_clock(orders::List::new(count), plico::SystemClock::default()),
