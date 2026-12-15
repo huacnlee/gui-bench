@@ -1,0 +1,12 @@
+[package]
+name = "plico-bench"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+plico = { git = "https://github.com/SunDoge/plico", tag = "v0.9.1" }
+plico-tree = { git = "https://github.com/SunDoge/plico", tag = "v0.9.1" }
+plico-desktop = { git = "https://github.com/SunDoge/plico", tag = "v0.9.1" }

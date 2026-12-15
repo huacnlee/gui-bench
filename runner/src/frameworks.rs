@@ -324,6 +324,27 @@ pub const ALL: &[Framework] = &[
         popup_menus: false,
     },
     Framework {
+        name: "plico",
+        app: "plico",
+        package: "plico",
+        build: "",
+        marks: false,
+        default: false,
+        full: false,
+        flags: &[
+            (
+                "culling",
+                "Plico each mounts visible rows plus overscan for orders and messages; app does not build the full tree",
+            ),
+            (
+                "spinner",
+                "a rotating inline SVG follows the UI animation clock",
+            ),
+            ("menu", "anchored popover with Plico buttons"),
+        ],
+        popup_menus: false,
+    },
+    Framework {
         name: "mygo",
         app: "mygo",
         package: "mygo",
