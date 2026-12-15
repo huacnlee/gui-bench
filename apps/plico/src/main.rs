@@ -10,19 +10,11 @@ use plico_desktop::WindowResizeEdges;
 use plico_tree::prelude::*;
 
 #[component]
+#[rustfmt::skip]
 fn avatar(ui: &mut Ui<'_>, name: &str, color: u32, size: f32) {
-    row()
-        .size(size, size)
-        .radius(size / 2.)
-        .background(rgb(color))
-        .align(Align::Center)
-        .justify(Justify::Center)
+    row().size(size, size).radius(size / 2.).background(rgb(color)).align(Align::Center).justify(Justify::Center)
         .show(ui, |ui| {
-            text(name)
-                .font_size(if size == AVATAR { 11. } else { 13. })
-                .weight(600)
-                .color(rgb(CARD_BG))
-                .show(ui);
+            text(name).font_size(if size == AVATAR { 11. } else { 13. }).weight(600).color(rgb(CARD_BG)).show(ui);
         });
 }
 
