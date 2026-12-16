@@ -33,17 +33,17 @@ fn main() {
             window_decorations: Some(WindowDecorations::Server),
             ..Default::default()
         };
-        let opened = match scenario {
-            Scenario::App { count } => gpui_kit::open_window(options, cx, |window, cx| {
-                cx.new(|cx| Dashboard::new(count, window, cx))
+        // gpui-kit 1.0 opens windows asynchronously; the task panics inside if it fails.
+        match scenario {
+            Scenario::App { count } => gpui_kit::open_window(options, cx, move |window, cx| {
+                cx.new(move |cx| Dashboard::new(count, window, cx))
             })
-            .map(drop),
+            .detach(),
             Scenario::List { count } => {
-                gpui_kit::open_window(options, cx, |_, cx| cx.new(|_| OrderList::new(count)))
-                    .map(drop)
+                gpui_kit::open_window(options, cx, move |_, cx| cx.new(move |_| OrderList::new(count)))
+                    .detach()
             }
-        };
-        opened.expect("failed to open window");
+        }
         cx.activate(true);
     });
 }

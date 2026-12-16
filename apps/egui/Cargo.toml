@@ -8,7 +8,7 @@ publish = false
 [workspace]
 
 [dependencies]
-eframe = "0.37.0"
+eframe = "0.38.1"
 fontique = { version = "0.11.1", default-features = false, features = ["system", "fontconfig-dlopen"] }
 
 [profile.release]

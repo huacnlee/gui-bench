@@ -28,7 +28,7 @@ impl App for OrderList {
                     let order_index = order.read()[item.index] as usize;
                     OrderRow::new(spec::order(order_index))
                         .key(item.index)
-                        .into()
+                        .into_element()
                 })
                 .length(count)
                 .item_size(spec::ORDER_ROW_HEIGHT),

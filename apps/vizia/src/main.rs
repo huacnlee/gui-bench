@@ -19,13 +19,13 @@ fn main() -> Result<(), ApplicationError> {
     let scenario = cli::from_env(NAME);
     Application::new(move |cx| {
         cx.emit(EnvironmentEvent::SetThemeMode(ThemeMode::LightMode));
-        match scenario {
+        Window::new(cx, move |cx| match scenario {
             Scenario::App { count } => dashboard::build(cx, count),
             Scenario::List { count } => dashboard::list::build(cx, count),
-        }
+        })
+        .title(scenario.title())
+        .inner_size((WINDOW.0 as u32, WINDOW.1 as u32))
+        .decorations(false);
     })
-    .title(scenario.title())
-    .inner_size((WINDOW.0 as u32, WINDOW.1 as u32))
-    .decorations(false)
     .run()
 }

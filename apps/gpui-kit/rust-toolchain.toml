@@ -1,0 +1,4 @@
+# gpui 0.3 (gpui-kit 1.0) uses std::mem::DropGuard, stable since 1.100.
+[toolchain]
+channel = "1.100.0"
+profile = "minimal"
