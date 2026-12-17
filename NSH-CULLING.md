@@ -10,7 +10,8 @@ It keeps the published data honest without changing how NSH works.
   rendered. This is NSH's design for any scrollable content, not a benchmark mode.
 - The published NSH columns use NSH v0.8.1 with its defaults. The benchmark apps were not changed
   to win: they hand the full row set (3,000 rows at the largest size) to `Each` / the Rust list,
-  exactly as the other apps build every row (IDIOMS.md, rule 4).
+  as do the NSGo apps (`nsgo`, `nsgo-tsx`, which follow NSH's design); the other apps build every
+  row (IDIOMS.md, rule 4).
 - NSH v0.8.1 has no switch to turn culling off on Linux.
 
 ## What each framework does in the `app` scenario
@@ -18,11 +19,12 @@ It keeps the published data honest without changing how NSH works.
 | | Rows given to the UI | Rows the engine builds | Work per filter / sort / search |
 |---|---|---|---|
 | NSH (TSX, Rust), default | all 3,000 | about 32 near the viewport, 2,968 placeholders | update the visible rows and placeholder sizes |
-| Every other framework | all 3,000 | all 3,000 (see the survey below) | create and lay out every row; most skip drawing off-screen rows |
+| NSGo (`nsgo`, `nsgo-tsx`), default | all 3,000 | about 32 near the viewport, 2,968 placeholders | update the visible rows and placeholder sizes |
+| Every other framework without culling | all 3,000 | all 3,000 (see the survey below) | create and lay out every row; most skip drawing off-screen rows |
 | `tuned` editions | all 3,000 | as the framework, with the app-side reuse listed in IDIOMS.md | as listed |
 
-So NSH's default `app` numbers, `key-search` above all, measure less work than the other
-frameworks do. They are real results for an NSH app written the normal way, but they are not a
+So NSH's and NSGo's default `app` numbers, `key-search` above all, measure less work than the
+other frameworks do. They are real results for apps written the normal way, but they are not a
 like-for-like ranking. The `list` scenario (10,000 and 1,000,000 rows) asks every framework for
 its virtual list and is comparable across frameworks.
 
@@ -33,8 +35,8 @@ every row in a plain scroll container (as every `app` scenario here does), does 
 work for rows outside the viewport, and at which stage?
 
 Short answer: none of them skips **creating or laying out** off-screen rows, which is what NSH's
-culling skips. Most skip **drawing** what is outside the scroll clip (GPUI and Flutter only in
-part, after running paint code; Qt Quick only clips on the GPU). Most offer NSH's saving as an
+and NSGo's culling skips. Most skip **drawing** what is outside the scroll clip (GPUI and Flutter only in
+part, after running paint code; Qt Quick only clips on the GPU). Most offer the same saving as an
 opt-in virtual list or lazy builder, which the apps use in the `list` scenario and, per IDIOMS.md
 rule 4, not in `app`; iced and Dioxus Native have none, and their `list` apps window the rows
 themselves.
@@ -42,6 +44,7 @@ themselves.
 | Framework | Container in `app` | Creates every row | Lays out every row | Skips drawing off-screen | Opt-in alternative | Source |
 |---|---|---|---|---|---|---|
 | NSH | `Scroll` + `Each` | no, ~32 + placeholders | no, far rows are sized placeholders | yes | `List` (TSX), `virtual_list` (Rust) | [#1304](https://github.com/longbridge/nsh/pull/1304), [#1312](https://github.com/longbridge/nsh/pull/1312) |
+| NSGo `60d286e` | `Scroll` + `Each` | no, first 32 rows + placeholders | no, far rows are sized placeholders | yes | `List` (both apps) | [core/flow.go](https://github.com/nsgo-dev/nsgo/blob/60d286eeaa48eeefa76f92b65a819b6c5b83a643/core/flow.go) |
 | egui 0.37 | `ScrollArea::show` | yes, every frame | yes | yes: widgets check `is_rect_visible`, the tessellator drops clipped shapes | `ScrollArea::show_rows` | [ui.rs#L693](https://github.com/emilk/egui/blob/0.37.0/crates/egui/src/ui.rs#L693), [tessellator.rs#L1991](https://github.com/emilk/egui/blob/0.37.0/crates/epaint/src/tessellator.rs#L1991) |
 | iced 0.14 | `scrollable(column!)` | yes | yes | yes: `Column::draw` skips children outside the viewport | none built in; `lazy` (iced-tuned) only skips rebuilding the view | [column.rs#L316-L328](https://github.com/iced-rs/iced/blob/0.14.0/widget/src/column.rs#L316-L328), [lazy.rs](https://github.com/iced-rs/iced/blob/0.14.0/widget/src/lazy.rs#L28) |
 | floem `1351ffb` | `.scroll()` + `dyn_stack` | yes | yes | yes: clipped rows leave the paint order, the tree is still walked | `VirtualStack` | [paint/mod.rs#L158-L196](https://github.com/lapce/floem/blob/1351ffb162faeb8be983f1301d718a0d5fb59c27/src/paint/mod.rs#L158-L196) |
@@ -78,7 +81,8 @@ Notes:
 
 - The public tables show NSH as shipped. NSH's default is not changed to fit the benchmark, and
   the benchmark is not changed to favour NSH.
-- Culling is part of NSH's architecture (avoid rendering large node trees), not a user switch, so no culling-off numbers are published as NSH data.
+- Culling is part of NSH's and NSGo's architecture (avoid rendering large node trees), not a user
+  switch, so no culling-off numbers are published as NSH or NSGo data.
 - Slow paths found while investigating (for example GTK state propagation and layout over 3,000 live rows) are
   worked on in NSH as normal optimizations.
 

@@ -45,6 +45,13 @@ const NSH: &[(&str, &str)] = &[(
     "scroll views make only the rows near the viewport (content culling, on by default and not \
      switchable on Linux at v0.8.1): the app scenario does not hold every order as a made view",
 )];
+const NSGO: &[(&str, &str)] = &[(
+    "culling",
+    "scroll views make native views only near the viewport, and an Each in a Scroll builds only \
+     its first 32 rows (eachEagerRows, core/flow.go), leaving far rows as placeholders whose row \
+     callback does not run (content culling, on by default and not switchable): the app scenario \
+     does not hold every order as a made native view",
+)];
 const EGUI: &[(&str, &str)] = &[(
     "switch",
     "no switch widget: the app paints the toggle of the egui demo",
@@ -333,6 +340,30 @@ pub const ALL: &[Framework] = &[
         full: false,
         flags: NO_FLAGS,
         popup_menus: false,
+    },
+    Framework {
+        name: "nsgo",
+        app: "nsgo",
+        package: "nsgo",
+        build: "",
+        marks: false,
+        default: false,
+        full: false,
+        flags: NSGO,
+        // NSGo's menus and popups show in an xdg_popup surface of their own on Linux.
+        popup_menus: true,
+    },
+    Framework {
+        name: "nsgo-tsx",
+        app: "nsgo-tsx",
+        package: "nsgo-tsx",
+        build: "",
+        marks: false,
+        default: false,
+        full: false,
+        flags: NSGO,
+        // NSGo's menus and popups show in an xdg_popup surface of their own on Linux.
+        popup_menus: true,
     },
     Framework {
         name: "flutter",

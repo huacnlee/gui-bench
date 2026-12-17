@@ -4,8 +4,8 @@ default: build run plots
 # The framework apps under `apps/`.
 apps := "zgui gpui-kit gpui-kit-fast freya vizia floem iced egui dioxus lorelei tauri"
 
-# Apps that run only by name. Flutter and Qt need their own SDKs, MyGo needs Go: `just build-extra`.
-extra_apps := "rune slint mygo flutter qt"
+# Apps that run only by name. Flutter and Qt need their own SDKs, MyGo and NSGo need Go: `just build-extra`.
+extra_apps := "rune slint mygo nsgo nsgo-tsx flutter qt"
 
 # Memory limits: the runner and the apps it launches, and one app build. Each runs in its own
 # systemd scope without swap, so a runaway process is killed there instead of stalling the host.

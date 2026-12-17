@@ -13,11 +13,15 @@ def binary(fw):
         return os.path.join(G, "apps/nsh/run-macos.sh")
     if fw == "appkit-empty":
         return os.path.join(G, "macos/target/empty-window")
+    # The NSGo apps' macOS build.sh writes a launcher here that execs the .app bundle.
     return os.path.join(G, f"apps/{fw}/target/release/{fw}-bench")
 def executable(fw):
-    """The app's own executable: for NSH TSX the one in the packaged .app."""
+    """The app's own executable: for NSH TSX and the NSGo apps the one in the .app bundle."""
     if fw == "nsh":
         found = glob.glob(os.path.join(G, "apps/nsh/.nsh/out/*.app/Contents/MacOS/*"))
+        return found[0] if found else None
+    if fw in ("nsgo", "nsgo-tsx"):
+        found = glob.glob(os.path.join(G, f"apps/{fw}/target/gui-bench-*-macos_*/gui-bench.app/Contents/MacOS/*"))
         return found[0] if found else None
     return binary(fw)
 def sizes_mb(path):

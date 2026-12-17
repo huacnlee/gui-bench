@@ -81,6 +81,8 @@ These run only by name (`--frameworks`) and build with `just build-extra`:
 | rune | Rune at `6dbd757` (`dev` branch, pre-release), `rune-kit` | wgpu |
 | slint | Slint 1.19.1, UI in `.slint`, winit backend | FemtoVG, OpenGL |
 | mygo | MyGo v1.0.0-beta.7 (latest 1.0 release; no 1.0.0 stable yet), native `ui` package (Go, no cgo) | OpenGL in a GTK 3 `GtkGLArea` |
+| nsgo | NSGo at `60d286e` (main), Go, native views | GTK 4 on Linux, AppKit on macOS |
+| nsgo-tsx | NSGo TSX at `e93ac99` (main) on NSGo `60d286e` (`apps/nsgo-tsx`), Go, native views | GTK 4 on Linux, AppKit on macOS |
 | flutter | Flutter 3.50.1, Material (`material_ui` 1.12.0), GTK embedder | Impeller, OpenGL ES |
 | qt | Qt 6 Quick (QML, Basic style) from the host, 6.5 or later; built against 6.11.2 | Qt RHI, OpenGL, `wayland` QPA |
 
@@ -159,7 +161,8 @@ full-tree comparison. What each supports:
 
 The other apps were checked against the same rule: each builds every order row and message
 card in the `app` scenario, and the only app-side reuse is the two `tuned` editions listed
-below. NSH is the only framework here whose engine skips building off-screen rows.
+below. NSH and NSGo (`nsgo`, `nsgo-tsx`, which follow NSH's design and run only by name) are the
+frameworks here whose engines skip making off-screen rows; both carry the `culling` flag.
 
 The comparison page also shows the `list` scenario (10,000 and 1,000,000 rows) for every
 framework. Cells over the response budget keep their measured steps; for example NSH TSX sorts

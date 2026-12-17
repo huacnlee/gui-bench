@@ -1,0 +1,50 @@
+order	0	#10200	Olivia Schmidt	OS	f87171	Paid	0	$10.00
+order	1	#10201	Lucas Kowalski	LK	60a5fa	Refunded	37	$89.19
+order	2	#10202	Hanna Larsen	HL	fbbf24	Shipped	74	$168.38
+order	3	#10203	Elias Okafor	EO	f472b6	Pending	10	$247.57
+order	7	#10207	Liam Novak	LN	34d399	Pending	57	$564.33
+order	63	#10263	Mateo Novak	MN	34d399	Pending	8	$4,998.97
+order	130	#10330	Hanna Rossi	HR	fbbf24	Shipped	63	$304.70
+order	999	#11199	Liam Novak	LN	34d399	Pending	98	$4,120.81
+order	123456	#133656	Olivia Dubois	OD	f87171	Paid	46	$1,490.64
+kpi	0	0	$84,254
+kpi	0	1	$84,481
+kpi	0	2	$84,962
+kpi	0	57	$84,936
+kpi	0	1000	$84,559
+kpi	1	0	2,431
+kpi	1	1	2,448
+kpi	1	2	2,485
+kpi	1	57	2,483
+kpi	1	1000	2,454
+kpi	2	0	3.28%
+kpi	2	1	3.59%
+kpi	2	2	3.96%
+kpi	2	57	3.94%
+kpi	2	1000	3.65%
+kpi	3	0	$94.12
+kpi	3	1	$97.70
+kpi	3	2	$91.10
+kpi	3	57	$98.08
+kpi	3	1000	$94.76
+bar	0	0	40	126
+bar	0	5	157	42
+bar	0	13	92	112
+bar	0	23	75	122
+bar	1	0	142	116
+bar	1	5	145	76
+bar	1	13	149	90
+bar	1	23	110	137
+bar	2	0	194	70
+bar	2	5	88	154
+bar	2	13	167	91
+bar	2	23	190	80
+msg	0	Liam Nguyen	LN	f87171	08:00	The export for last quarter is ready and I attached the summary to the ticket.
+msg	1	Ava Moreau	AM	34d399	08:07	I moved the review to Thursday so that everyone from the warehouse team can join us. The export for last quarter is ready and I attached the summary to the ticket.
+msg	2	Lucas Okafor	LO	a78bfa	08:14	Conversion went down after the redesign of the checkout, so we are testing the old layout again. I moved the review to Thursday so that everyone from the warehouse team can join us. The export for last quarter is ready and I attached the summary to the ticket.
+msg	17	Ava Rossi	AR	34d399	10:59	Could you take another look at the numbers for the northern region before the call? Two orders are still waiting for the customs papers and should go out early next week. Refunds are up a little this week, mostly from one campaign that ran with the wrong price.
+msg	61	Sofia Schmidt	SS	f472b6	08:07	I moved the review to Thursday so that everyone from the warehouse team can join us. The export for last quarter is ready and I attached the summary to the ticket.
+list	[947, 505, 63, 568, 126, 631, 189, 694, 252, 757]
+elements	0	228
+elements	100	1328
+elements	1000	11228

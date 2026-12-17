@@ -1,4 +1,5 @@
 target/
+.nsgo/
 /results/
 __pycache__/
 **/.cargo/config.toml

@@ -64,8 +64,11 @@ def build(data):
                          f"{data['run']['hz']:g} Hz", 21, INK3),
            ]
     if sz.get("culling"):
-        # NSH culls off-screen rows by default and the others build all of them: no rank claim.
-        out += [text(W - 60, 100, "NSH default config", 30, NSH, 700, "end"),
+        # The flagged frameworks cull off-screen rows by default: no rank claim.
+        labels = data.get("labels", {})
+        names = [labels.get(fw, fw) for fw in sz["culling"]]
+        joined = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+        out += [text(W - 60, 100, f"{joined} default config", 24, NSH, 700, "end"),
                 text(W - 60, 132, "content culling on · not like-for-like", 21, INK2, 500, "end")]
     else:
         out += [text(W - 60, 100, f"1st in {firsts}", 46, NSH, 750, "end"),
