@@ -27,7 +27,7 @@ def export(run):
             for name, report in sorted(cell.files.items()):
                 if name.startswith("phases-") or name == "startup" or not isinstance(report, dict):
                     continue
-                for sec in report.get("sections", []):
+                for sec in report.get("sections", []) + c.direction_sections(report):
                     for m in sec["metrics"]:
                         out.writerow(key + [name, c.valid(report), sec["name"], m["name"],
                                             m["unit"], m["median"], m["mean"], m["min"], m["max"],

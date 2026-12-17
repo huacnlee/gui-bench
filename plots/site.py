@@ -59,8 +59,10 @@ METRICS = [
      "idle", "resources", "rss_max", 1e-6),
     ("idle_commits", "Idle commits", "/s", "lower", "Baseline",
      "idle", "idle_efficiency", "commits_per_s", 1),
+    # A sort counts the sort click alone: the click back to the unsorted order is measured
+    # too, and pooling both reports the midpoint of a slow and a fast click.
     *[(step.replace("-", "_"), step, "ms", "lower", "Response time (p50)",
-       step, "latency", "total_p50", 1)
+       step, "latency_forward" if step == "click-sort" else "latency", "total_p50", 1)
       for step in ["hover-row", "click-sort", "click-menu", "key-search", "key-type",
                    "page-messages"]],
     ("scroll_fps", "scroll (touchpad)", "fps", "higher", "Smoothness",
@@ -104,6 +106,11 @@ def read_rows(run, hz):
             size = int(r["rows"]) if r["scenario"] == "app" else f"list-{r['rows']}"
             key = (r["framework"], size, r["measurement"], r["section"], r["metric"])
             rows[key] = (float(r["median"]), r["valid"] != "False")
+    # A summary.csv written before the toggle clicks were split by direction has only the pooled
+    # latency; use it rather than drop the cell.
+    for (fw, size, meas, sec, name), value in list(rows.items()):
+        if meas.startswith("click-") and sec == "latency":
+            rows.setdefault((fw, size, meas, "latency_forward", name), value)
     return rows
 
 

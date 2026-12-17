@@ -258,8 +258,27 @@ def metric(report, section_name, name, stat="median"):
     return None if m is None else m[stat]
 
 
-def latency_samples(report, key="total_ms"):
-    """Returns every repeat's value of a latency field, pooled over iterations."""
+# The two directions of a toggle click: the click probe sends its click on the even repeats and
+# the click that brings the state back on the odd ones, and measures both. A sort of a long list
+# and the click back to the unsorted order cost very different amounts, so pooling them reports a
+# midpoint that neither click takes.
+DIRECTIONS = {"forward": 0, "back": 1}
+
+
+def toggled(report):
+    """Returns true when a report comes from a click probe that toggles the state back."""
+    return bool(report) and bool(report.get("params", {}).get("toggle"))
+
+
+def _keep(report, sample, direction):
+    if direction is None or not toggled(report):
+        return True
+    return sample.get("repeat", 0) % 2 == DIRECTIONS[direction]
+
+
+def latency_samples(report, key="total_ms", direction=None):
+    """Returns every repeat's value of a latency field, pooled over iterations. With a direction,
+    a toggle click keeps only the repeats of that direction."""
     sec = section(report, "latency")
     if not sec:
         return []
@@ -267,17 +286,50 @@ def latency_samples(report, key="total_ms"):
     for it in sec["iterations"]:
         for sample in it["report"].get("samples", []):
             value = sample.get(key)
-            if value is not None and not sample.get("timed_out"):
+            if value is not None and not sample.get("timed_out") and _keep(report, sample,
+                                                                            direction):
                 out.append(value)
     return out
 
 
-def response_samples(report):
+def direction_sections(report):
+    """Returns, for a toggle click, one latency section per direction in the shape of the report's
+    sections: the per-iteration p50, p95, mean and max of the total time and the p50 of the time
+    to the commit, summarized over the iterations. Other reports get none."""
+    sec = section(report, "latency")
+    if not sec or not toggled(report):
+        return []
+    out = []
+    for direction in DIRECTIONS:
+        per = {}
+        for it in sec["iterations"]:
+            samples = [s for s in it["report"].get("samples", [])
+                       if not s.get("timed_out") and _keep(report, s, direction)]
+            total = [s["total_ms"] for s in samples if s.get("total_ms") is not None]
+            commit = [s["input_to_commit_ms"] for s in samples
+                      if s.get("input_to_commit_ms") is not None]
+            if total:
+                per.setdefault("total_p50", []).append(percentile(total, 0.5))
+                per.setdefault("total_p95", []).append(percentile(total, 0.95))
+                per.setdefault("total_mean", []).append(sum(total) / len(total))
+                per.setdefault("total_max", []).append(max(total))
+            if commit:
+                per.setdefault("input_to_commit_p50", []).append(percentile(commit, 0.5))
+        metrics = [{"name": name, "unit": "ms", "median": percentile(values, 0.5),
+                    "mean": sum(values) / len(values), "min": min(values), "max": max(values),
+                    "n": len(values)} for name, values in per.items()]
+        if metrics:
+            out.append({"name": f"latency_{direction}", "metrics": metrics})
+    return out
+
+
+def response_samples(report, direction="forward"):
     """Returns the response time of every repeat of a probe in milliseconds: from the input to the
     commit of the frame that shows the response, plus the median time until the GPU finished it.
-    The refresh the frame then waits for is not part of it."""
+    The refresh the frame then waits for is not part of it. A toggle click keeps the repeats of
+    `direction`: by default the click itself (the sort), not the click that brings it back."""
     ready = metric(report, "latency", "commit_to_ready_p50") or 0.0
-    return [v + ready for v in latency_samples(report, "input_to_commit_ms")]
+    return [v + ready for v in latency_samples(report, "input_to_commit_ms", direction)]
 
 
 def timeouts(report):
