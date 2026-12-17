@@ -215,6 +215,13 @@ parts, framework versions. Each cell directory
 
 `python3 plots/all.py <run>` writes `summary.csv` and seven figures:
 
+A click probe that toggles (`click-sort`, `click-compare`, `click-filter`, `page-*`) measures both
+clicks: the click itself on the even repeats and the click that brings the state back on the odd
+ones. Their `latency` section pools both, so for a sort of a long list its `total_p50` is the
+midpoint of a slow sort and a fast click back to the unsorted order. `summary.csv` adds the
+sections `latency_forward` (the click itself) and `latency_back`. The page's sort column and the
+response figures use the forward click.
+
 | Figure | Shows |
 |---|---|
 | `capacity.png` | how many elements each interaction tolerates within a 144 Hz and a 60 Hz frame |
