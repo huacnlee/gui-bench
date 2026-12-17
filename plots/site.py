@@ -77,11 +77,34 @@ METRICS = [
 ]
 
 
+def full_runs():
+    """Runs that cover the comparison, oldest first. A partial rerun (e.g. NSH only) has fewer
+    than three frameworks in run.json and never becomes the page's run."""
+    runs = []
+    for p in sorted((ROOT / "data").glob("*/summary.csv")):
+        meta = p.parent / "run.json"
+        if meta.exists() and len(json.loads(meta.read_text()).get("frameworks", [])) >= 3:
+            runs.append(p.parent)
+    return runs
+
+
 def newest_run():
-    runs = sorted(p.parent for p in (ROOT / "data").glob("*/summary.csv"))
+    runs = full_runs()
     if not runs:
-        sys.exit("no run with a summary.csv in data/")
+        sys.exit("no full run with a summary.csv and run.json in data/")
     return runs[-1]
+
+
+def read_rows(run, hz):
+    rows = {}
+    with (run / "summary.csv").open() as f:
+        for r in csv.DictReader(f):
+            if r["scenario"] not in ("app", "list") or float(r["hz"]) != hz:
+                continue
+            size = int(r["rows"]) if r["scenario"] == "app" else f"list-{r['rows']}"
+            key = (r["framework"], size, r["measurement"], r["section"], r["metric"])
+            rows[key] = (float(r["median"]), r["valid"] != "False")
+    return rows
 
 
 def round_sig(v):
@@ -91,16 +114,23 @@ def round_sig(v):
 def build(run):
     meta = json.loads((run / "run.json").read_text())
     hz = meta["hz"]["main"]
-    rows = {}
-    with (run / "summary.csv").open() as f:
-        for r in csv.DictReader(f):
-            if r["scenario"] not in ("app", "list") or float(r["hz"]) != hz:
-                continue
-            size = int(r["rows"]) if r["scenario"] == "app" else f"list-{r['rows']}"
-            key = (r["framework"], size, r["measurement"], r["section"], r["metric"])
-            rows[key] = (float(r["median"]), r["valid"] != "False")
+    rows = read_rows(run, hz)
 
+    # A framework that failed to build or was skipped in this run keeps its numbers from the
+    # newest earlier full run that measured it, so a new run never drops a framework from the page.
     present = {fw for fw, *_ in rows}
+    carried = {}
+    for old in reversed([r for r in full_runs() if r.name < run.name]):
+        old_meta = json.loads((old / "run.json").read_text())
+        if old_meta["hz"]["main"] != hz:
+            continue
+        old_rows = read_rows(old, hz)
+        for fw in sorted({fw for fw, *_ in old_rows} - present):
+            carried[fw] = {"run": old.name,
+                           "version": old_meta.get("framework_versions", {}).get(fw)}
+            rows.update({k: v for k, v in old_rows.items() if k[0] == fw})
+            meta["frameworks"].append(fw)
+        present = {fw for fw, *_ in rows}
     frameworks = [fw for fw in FIRST if fw in present]
     frameworks += [fw for fw in meta["frameworks"] if fw in present and fw not in frameworks]
     over = {(c["cell"]["framework"], c["cell"]["rows"]) for c in meta["cells"]
@@ -172,13 +202,19 @@ def build(run):
             "readme": f"{REPO}/blob/main/data/{run.name}/README.md",
             "summary_csv": f"{REPO}/blob/main/data/{run.name}/summary.csv",
             "framework_versions": {
-                fw: meta["framework_versions"][fw]
-                for fw in frameworks if fw in meta["framework_versions"]
+                **{fw: meta["framework_versions"][fw]
+                   for fw in frameworks if fw in meta["framework_versions"]},
+                **{fw: c["version"] for fw, c in carried.items() if c["version"]},
             },
+            "carried": {fw: c["run"] for fw, c in carried.items()},
         },
         "frameworks": frameworks,
         "labels": {fw: LABELS[fw] for fw in frameworks if fw in LABELS},
-        "notes": {fw: NOTES[fw] for fw in frameworks if fw in NOTES},
+        "notes": {fw: " ".join(x for x in (
+            NOTES.get(fw),
+            f"Not measured in this run; numbers from the {carried[fw]['run']} run."
+            if fw in carried else None) if x)
+            for fw in frameworks if fw in NOTES or fw in carried},
         "nsh": [fw for fw in FIRST if fw in frameworks],
         "metrics": [
             {"id": mid, "label": label, "short": SHORT.get(mid, label), "unit": unit,
