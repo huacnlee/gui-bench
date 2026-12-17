@@ -6,3 +6,5 @@
   freya 0.6.0-alpha.5, iced 0.14.0, slint 1.19.1, dioxus-native 0.8.0-alpha.4; full list in `run.json` `framework_versions`.
 - Flutter and Qt failed to build on this host and Tauri was not run, so they have no cells in this run.
 - `host.json` is copied from the 2026-12-04 run (same machine).
+
+- Flutter, Qt and Tauri have no cells in this run. The page shows their 2026-12-04 numbers instead (`run.carried` in `site/data.json`).
