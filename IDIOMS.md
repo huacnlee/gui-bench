@@ -84,6 +84,9 @@ Flagged parts carry their name in `run.json`.
 | flutter | shadows | – | Buttons and the menu use Material elevation shadows; the cards use the spec's `BoxShadow`. |
 | flutter | pages | – | Overview and Messages are a `SingleChildScrollView` over a `Column`, so every row is laid out and painted; `ListView(children:)` paints only the visible ones. The list scenario is a plain `ListView.builder`. |
 | flutter | window | – | No decorations (`gtk_window_set_decorated(FALSE)`), so the content starts at the top of the window, as in the Tauri app. |
+| plico | content culling | `culling` | The app passes all matching orders and all messages to Plico's `each`, which mounts the viewport plus overscan. Plain Rust loops would build every row. Sorting, filtering and search cover the whole data set. |
+| plico | menu | `menu` | Export opens an anchored popover with buttons inside the window. |
+| plico | spinner | `spinner` | Plico spins an inline SVG of the rounded square with its animation clock. |
 | mygo | switch, checkbox | – | The framework draws them: the off track is the theme's border color, a little darker than `SWITCH_OFF`, and the checkbox is 16 px, not 18. |
 | mygo | spinner | – | `ui.Spinner` draws spokes. The square turns through `Box.Rotate` on a looping animation, as MyGo's drawing guide shows. |
 | qt | shadow | `shadow` | Qt Quick has no box shadow before 6.9 (`RectangularShadow`), and `MultiEffect` renders into a texture that the orders card outgrows. A C++ image provider paints a blurred rounded rect once; a `BorderImage` stretches it under every card. |

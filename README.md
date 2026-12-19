@@ -81,6 +81,7 @@ These run only by name (`--frameworks`) and build with `just build-extra`:
 | rune | Rune at `6dbd757` (`dev` branch, pre-release), `rune-kit` | wgpu |
 | slint | Slint 1.19.1, UI in `.slint`, winit backend | FemtoVG, OpenGL |
 | mygo | MyGo v1.0.0-beta.7 (latest 1.0 release; no 1.0.0 stable yet), native `ui` package (Go, no cgo) | OpenGL in a GTK 3 `GtkGLArea` |
+| plico | [Plico](apps/plico/README.md) v0.9.1, Rust retained tree with `each` (culled app) | wgpu |
 | flutter | Flutter 3.50.1, Material (`material_ui` 1.12.0), GTK embedder | Impeller, OpenGL ES |
 | qt | Qt 6 Quick (QML, Basic style) from the host, 6.5 or later; built against 6.11.2 | Qt RHI, OpenGL, `wayland` QPA |
 
@@ -122,11 +123,15 @@ are made and 2,968 are placeholders.
 **What the published NSH numbers mean.** The `app` results of both NSH columns are measured with
 the NSH release in its default configuration, and they stay that way: they show how NSH's
 default behaves in this dashboard. The `app` scenario's rule, however, asks for every order as an
-element (IDIOMS.md, rule 4), and every other framework here builds every row. NSH therefore does
+element (IDIOMS.md, rule 4), and the other frameworks in the published run build every row. NSH therefore does
 less building work than the others in the same cell, so a rank across the columns compares
 different amounts of work. Both NSH columns carry the `culling` flag (hollow markers in the
 plots), the page states this beside the results, and it no longer ranks NSH in the `app`
 scenario.
+
+The optional Plico adapter also carries the `culling` flag. It explicitly uses the built-in
+`each` for orders and messages. A Rust `for` loop would build all rows. Compare its `list`
+results with other virtual lists and keep its `app` results separate from full-tree rankings.
 
 **Correction.** Earlier posts and an earlier version of the page called NSH first in page
 switching and sorting in the `app` scenario. That ranking put NSH's culled build next to full
