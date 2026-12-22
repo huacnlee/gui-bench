@@ -1,0 +1,11 @@
+name: gui-bench
+id: dev.guibench.nsgo
+version: 0.1.0
+
+dev:
+  target: native
+
+build:
+  output: target
+  targets: [linux_x64]
+  installers: false

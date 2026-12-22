@@ -23,14 +23,17 @@ NOTES = {
               "TSX layer. Same NSH release as nsh.",
 }
 
-# Shown beside the app-scenario results: NSH's numbers are its default configuration, which
-# builds fewer rows than the scenario's rule asks of the others.
-# The full explanation is the "NSH's default scroll culling" section at the end of the page.
-DIAG = "#nsh-culling"
-CULLING_NOTE = (
-    "NSH runs with its defaults: it builds only the rows near the viewport, "
-    "while the other frameworks build every row."
-)
+# Shown beside the app-scenario results: frameworks flagged culling build fewer rows than the
+# scenario's rule asks of the others.
+# The full explanation is the "Default scroll culling" section at the end of the page.
+DIAG = "#scroll-culling"
+
+def join_names(names):
+    """Joins names with commas and a final "and"."""
+    if len(names) <= 1:
+        return "".join(names)
+    return ", ".join(names[:-1]) + " and " + names[-1]
+
 
 def compact(n):
     """10000 -> "10K", 1000000 -> "1M": short enough to keep the size tabs on one line."""
@@ -140,6 +143,9 @@ def build(run):
         present = {fw for fw, *_ in rows}
     frameworks = [fw for fw in FIRST if fw in present]
     frameworks += [fw for fw in meta["frameworks"] if fw in present and fw not in frameworks]
+    builds = meta.get("builds", {})
+    culling = [fw for fw in frameworks
+               if any(f.get("part") == "culling" for f in builds.get(fw, {}).get("flags", []))]
     over = {(c["cell"]["framework"], c["cell"]["rows"]) for c in meta["cells"]
             if c["cell"]["scenario"] == "list" and c["cell"]["hz"] == hz and c.get("over_budget")}
     # The list cells first, then the app sizes, so the page opens on the largest app size.
@@ -177,8 +183,12 @@ def build(run):
             "scenario": "app",
             "elements": count,
             "label": f"{n:,} rows · {count:,} elements",
-            "note": CULLING_NOTE,
-            "culling": [fw for fw in FIRST if fw in frameworks],
+            "note": (f"{join_names([LABELS.get(fw, fw) for fw in culling])} "
+                     + ("runs with its defaults: it builds" if len(culling) == 1
+                        else "run with their defaults: they build")
+                     + " only the rows near the viewport, while the other frameworks build every row.")
+                    if culling else "",
+            "culling": culling,
             "diagnostic": DIAG,
             "short": f"{n:,} rows",
             "tab": f"{n:,}",
