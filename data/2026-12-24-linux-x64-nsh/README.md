@@ -1,6 +1,6 @@
 # NSH 0.10.0 beside 0.11.0, 2026-12-24, Linux x64
 
-Both releases measured in one night on the host of [the full run](../2026-12-24-linux-x64/README.md), with the same
+Both releases measured on 2026-12-24 (04:37-06:50 UTC+8, the rechecks 09:30-10:22) on the host of [the full run](../2026-12-24-linux-x64/README.md), with the same
 runner, settings (5 iterations and 5 launches per cell, `powersave`, `--allow-noisy-host`) and app sources.
 
 - Two rounds of every cell, in the order 0.11, 0.10, 0.10, 0.11. Round 1 of 0.11.0 is the full run itself.
@@ -14,7 +14,7 @@ by chance in about one of three cells, so it means little alone. CPU is in perce
 
 ## What changed
 
-- Better: the TSX sort of 1,000,000 rows, 1069 -> 885 ms (-17%) for the click that sorts (the table pools it with the
+- Better: the TSX sort of 1,000,000 rows, 1068 -> 885 ms (-17%) for the click that sorts (the table pools it with the
   click back), every iteration below every 0.10 iteration.
 - Worse: idle memory (RSS) of the Rust app, about +1.2 MB (+1.3%) at all six sizes. The stripped executable grew by
   as much, 42.7 -> 44.0 MB.
@@ -22,9 +22,9 @@ by chance in about one of three cells, so it means little alone. CPU is in perce
   over four rounds, about 1% of a core. The other sizes go both ways, wheel scrolling of the list is not higher, and
   every scroll holds 144 fps.
 - Small, possibly chance: TSX filter at 1,000 rows, 8.4 -> 9.8 ms, while 30 and 300 rows got faster; Rust page switch
-  at 3,000 rows, 20.3 -> 21.3 ms. Among some 40 comparisons one or two get a `*` by chance.
+  at 3,000 rows, 20.3 -> 21.3 ms. Among some 55 comparisons one or two get a `*` by chance.
 - The rest is within the spread between rounds. PSS follows the libraries other processes share, so compare RSS.
-- The +13% of the Rust sort of 1,000,000 rows comes from one low 0.10 round (31 ms); the other 0.10 rounds, 2026-12-16
+- The +13% of the Rust sort of 1,000,000 rows comes from one low 0.10 round (31 ms for the click that sorts); the other 0.10 rounds, 2026-12-16
   and 2026-12-17 included, measured 40-42 ms, the same as 0.11.
 
 ## TSX, app
