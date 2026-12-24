@@ -12,10 +12,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 W, H = 1200, 630
 FONT = "Inter, Figtree, Helvetica, Arial, sans-serif"
-INK, INK2, INK3 = "#16181d", "#4b5059", "#868b94"
-LINE = "#e3e5e9"
-NSH, NSH_BG = "#55800c", "#eef6dc"
-BEST = "#3f7a12"
+INK, INK2, INK3 = "#0f1412", "#4c5a54", "#7d8983"
+LINE = "#e1e7e4"
+NSH, NSH_BG = "#217808", "#e9f9e0"
+BEST = "#217808"
+# The NSH logo as the page shows it, placed as a nested SVG.
+LOGO = (ROOT / "site" / "logo-light.svg").read_text()
 SHOWN = ["startup", "idle_rss", "hover_row", "key_type", "scroll_fps", "live_fps"]
 
 
@@ -57,10 +59,10 @@ def build(data):
 
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
            f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-           f'<rect width="{W}" height="8" fill="{NSH}"/>',
-           text(60, 76, "GUI Bench", 24, INK2, 600),
-           text(60, 132, "NSH against the GUI frameworks", 46, INK, 700),
-           text(60, 172, f"Beside {others} frameworks and editions · {sz['label']} · "
+           LOGO.replace("<svg ", '<svg x="56" y="40" width="48" height="48" ', 1),
+           text(116, 73, "GUI Bench", 26, INK, 600),
+           text(60, 138, "NSH against the GUI frameworks", 46, INK, 600),
+           text(60, 176, f"Beside {others} frameworks and editions · {sz['label']} · "
                          f"{data['run']['hz']:g} Hz", 21, INK3),
            ]
     if sz.get("culling"):
@@ -80,7 +82,7 @@ def build(data):
         shown = rows[:4]
         if nsh and nsh not in shown:
             shown = rows[:2] + [None, nsh]
-        out.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="10" fill="none" stroke="{LINE}" stroke-width="2"/>')
+        out.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="16" fill="none" stroke="{LINE}" stroke-width="2"/>')
         arrow = "↓" if m["better"] == "lower" else "↑"
         out.append(text(x + 20, y + 34, m["label"], 21, INK, 650))
         out.append(text(x + cw - 20, y + 34, f"{m['unit']} {arrow}", 17, INK3, 400, "end"))
@@ -93,7 +95,7 @@ def build(data):
             rank, fw, v = r
             is_nsh = fw == "nsh"
             if is_nsh:
-                out.append(f'<rect x="{x + 8}" y="{ry - 23}" width="{cw - 16}" height="32" rx="6" fill="{NSH_BG}"/>')
+                out.append(f'<rect x="{x + 8}" y="{ry - 23}" width="{cw - 16}" height="32" rx="10" fill="{NSH_BG}"/>')
             color = NSH if is_nsh else (BEST if rank == 1 else INK)
             weight = 700 if is_nsh or rank == 1 else 450
             out.append(text(x + 20, ry, f"{rank}", 20, INK3 if not is_nsh else NSH, 600))
