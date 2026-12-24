@@ -1,0 +1,312 @@
+{
+  "accessibility": false,
+  "builds": {
+    "nsh": {
+      "app": "nsh",
+      "binary_bytes": 887,
+      "flags": [
+        {
+          "note": "scroll views make only the rows near the viewport (content culling, on by default and not switchable on Linux at v0.8.1): the app scenario does not hold every order as a made view",
+          "part": "culling"
+        }
+      ],
+      "min_binary_bytes": null
+    },
+    "nsh-rs": {
+      "app": "nsh-rs",
+      "binary_bytes": 60098192,
+      "flags": [
+        {
+          "note": "scroll views make only the rows near the viewport (content culling, on by default and not switchable on Linux at v0.8.1): the app scenario does not hold every order as a made view",
+          "part": "culling"
+        }
+      ],
+      "min_binary_bytes": null
+    }
+  },
+  "cells": [
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "1000"
+      ],
+      "cell": {
+        "elements": 11228,
+        "framework": "nsh",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 1000,
+        "scenario": "app"
+      },
+      "dir": "app/nsh/144hz/1000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "3000"
+      ],
+      "cell": {
+        "elements": 33228,
+        "framework": "nsh",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 3000,
+        "scenario": "app"
+      },
+      "dir": "app/nsh/144hz/3000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "1000"
+      ],
+      "cell": {
+        "elements": 11228,
+        "framework": "nsh-rs",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 1000,
+        "scenario": "app"
+      },
+      "dir": "app/nsh-rs/144hz/1000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "3000"
+      ],
+      "cell": {
+        "elements": 33228,
+        "framework": "nsh-rs",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 3000,
+        "scenario": "app"
+      },
+      "dir": "app/nsh-rs/144hz/3000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    }
+  ],
+  "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+  },
+  "elements": {
+    "chrome": 228,
+    "per_row": 11
+  },
+  "format": 3,
+  "framework_versions": {
+    "nsh-rs": {
+      "crate": "nsh-core",
+      "source": "git https://github.com/longbridge/nsh @ 02c8f4f",
+      "version": "0.11.0"
+    },
+    "nsh": {
+      "crate": "nsh-core",
+      "source": "git https://github.com/longbridge/nsh @ 02c8f4f, `nsh package`",
+      "version": "0.11.0"
+    }
+  },
+  "frameworks": [
+    "nsh",
+    "nsh-rs"
+  ],
+  "history": [
+    {
+      "accessibility": false,
+      "effort": {
+        "hover_repeats": 10,
+        "iterations": 5,
+        "launches": 5,
+        "op_repeats": 6,
+        "retries": 0
+      },
+      "frameworks": [
+        "nsh"
+      ],
+      "revisions": {
+        "fakeland": null,
+        "gui-bench": "3888b51",
+        "iceblink": null,
+        "zgui": null,
+        "zgui-compositor": null
+      },
+      "scenarios": [
+        "app"
+      ],
+      "started_unix": 1798075800
+    },
+    {
+      "accessibility": false,
+      "effort": {
+        "hover_repeats": 10,
+        "iterations": 5,
+        "launches": 5,
+        "op_repeats": 6,
+        "retries": 0
+      },
+      "frameworks": [
+        "nsh-rs"
+      ],
+      "revisions": {
+        "fakeland": null,
+        "gui-bench": "3888b51",
+        "iceblink": null,
+        "zgui": null,
+        "zgui-compositor": null
+      },
+      "scenarios": [
+        "app"
+      ],
+      "started_unix": 1798077449
+    }
+  ],
+  "hz": {
+    "main": 144.0,
+    "slow": 60.0
+  },
+  "output": {
+    "height": 800,
+    "width": 1280
+  },
+  "revisions": {
+    "fakeland": null,
+    "gui-bench": "3888b51",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+  },
+  "scenarios": [
+    "app"
+  ],
+  "scroll": {
+    "fling_velocity": 8000.0,
+    "glide_velocity": 800.0,
+    "seconds": 1.0,
+    "wheel_velocity": 200.0
+  },
+  "started_unix": 1798075800
+}

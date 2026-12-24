@@ -1,0 +1,8 @@
+{
+  "cpu": "24-core Intel Core Ultra 7 270K Plus",
+  "gpu": "Intel integrated graphics",
+  "memory": "32 GB RAM",
+  "os": "Omarchy 4.6 (Arch Linux)",
+  "kernel": "Linux 7.3.6",
+  "governor": "powersave"
+}
