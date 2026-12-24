@@ -3,11 +3,11 @@ description: "gui-bench in Flutter: the dashboard of apps/shared/dashboard.rs."
 publish_to: 'none'
 version: 1.0.0+1
 
-# Pinned: Flutter 3.50.1 (stable, framework ae9b586f34, engine 4d35714800), Dart 3.14.0.
+# Pinned: Flutter 3.50.4 (stable, framework fd84ba6db8, engine 9cd60c2018), Dart 3.14.4.
 # Material and Cupertino ship as the packages material_ui / cupertino_ui since Flutter 3.47.
 environment:
-  sdk: 3.14.0
-  flutter: 3.50.1
+  sdk: 3.14.4
+  flutter: 3.50.4
 
 dependencies:
   flutter:

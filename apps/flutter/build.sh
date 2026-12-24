@@ -2,7 +2,7 @@
 # Builds the Flutter gui-bench app for Linux and puts the runner's launcher at
 # target/release/flutter-bench, which execs the bundle binary with the arguments.
 #
-# Pinned: Flutter 3.50.1 stable (framework ae9b586f34, engine 4d35714800, Dart 3.14.0); the
+# Pinned: Flutter 3.50.4 stable (framework fd84ba6db8, engine 9cd60c2018, Dart 3.14.4); the
 # pubspec pins the same SDK. Linux desktop needs the usual Flutter Linux deps (clang, cmake,
 # ninja, pkg-config, GTK 3 dev headers). FLUTTER selects the flutter binary (default: PATH).
 #
@@ -11,7 +11,7 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$here"
 flutter=${FLUTTER:-flutter}
-want=3.50.1
+want=3.50.4
 have=$("$flutter" --version --machine | sed -n 's/.*"frameworkVersion": *"\([^"]*\)".*/\1/p')
 if [ "$have" != "$want" ]; then
   echo "build.sh: Flutter $want wanted, found ${have:-none}" >&2

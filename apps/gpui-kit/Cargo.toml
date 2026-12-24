@@ -8,7 +8,7 @@ publish = false
 [workspace]
 
 [dependencies]
-gpui-kit = "1.0.0"
+gpui-kit = "1.1.0"
 
 # `tuned` embeds the stable views as cached views (`src/dashboard/style.rs`).
 [features]

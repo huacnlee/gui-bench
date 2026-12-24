@@ -64,15 +64,15 @@ To keep a run short:
 | Name | Stack | Renderer |
 |---|---|---|
 | zgui | zgui, branch `main` | wgpu |
-| gpui-kit | GPUI with gpui-kit 0.11.0 components (gpui-component) | wgpu |
-| freya | freya 0.6.0-alpha.4 | Skia, Vulkan |
-| vizia | vizia 0.4.0 | Skia, OpenGL |
+| gpui-kit | GPUI 0.3 with gpui-kit 1.1.0 components (gpui-component) | wgpu |
+| freya | freya 0.6.0-alpha.5 | Skia, Vulkan |
+| vizia | vizia 0.5.0 | Skia, OpenGL |
 | floem | floem at `1351ffb` | vger, wgpu |
 | iced | iced 0.14.0 | wgpu |
-| egui | eframe 0.37.0 | wgpu |
+| egui | eframe 0.38.1 | wgpu |
 | dioxus | dioxus-native 0.8.0-alpha.4 (Blitz) | vello-gpu, wgpu |
 | lorelei | lorelei at `17635c1` (its crates are still named `bough`) | CPU, `wl_shm` buffers |
-| tauri | Tauri 2.13.0 with SolidJS 1.9.20, as the web-stack reference | WebKitGTK 2.52 |
+| tauri | Tauri 2.13.1 with SolidJS 1.9.20, as the web-stack reference | WebKitGTK 2.52 |
 
 These run only by name (`--frameworks`) and build with `just build-extra`:
 
@@ -80,9 +80,9 @@ These run only by name (`--frameworks`) and build with `just build-extra`:
 |---|---|---|
 | rune | Rune at `6dbd757` (`dev` branch, pre-release), `rune-kit` | wgpu |
 | slint | Slint 1.19.1, UI in `.slint`, winit backend | FemtoVG, OpenGL |
-| mygo | MyGo v1.0.0-beta.7 (latest 1.0 release; no 1.0.0 stable yet), native `ui` package (Go, no cgo) | OpenGL in a GTK 3 `GtkGLArea` |
-| flutter | Flutter 3.50.1, Material (`material_ui` 1.12.0), GTK embedder | Impeller, OpenGL ES |
-| qt | Qt 6 Quick (QML, Basic style) from the host, 6.5 or later; built against 6.11.2 | Qt RHI, OpenGL, `wayland` QPA |
+| mygo | MyGo v1.0.0-beta.15 (latest 1.0 release; no 1.0.0 stable yet), native `ui` package (Go, no cgo) | OpenGL in a GTK 3 `GtkGLArea` |
+| flutter | Flutter 3.50.4, Material (`material_ui` 1.12.0), GTK embedder | Impeller, OpenGL ES |
+| qt | Qt 6 Quick (QML, Basic style) from the host, 6.5 or later; built against 6.12.1 | Qt RHI, OpenGL, `wayland` QPA |
 
 Editions are other builds of an app:
 
@@ -90,10 +90,10 @@ Editions are other builds of an app:
 |---|---|
 | gpui-kit-tuned | views embedded with `cached` |
 | iced-tuned | rows and cards wrapped in `lazy` |
-| gpui-kit-fast | GPUI Fast 0.1.19 |
+| gpui-kit-fast | GPUI Fast 0.1.24, with gpui-kit 1.1.0 |
 | dioxus-skia | Skia renderer |
 
-NSH has two columns, built from one NSH commit. The published data uses NSH 0.9 (main at `e9432a5`, the content of the 0.9 release on 2026-12-09):
+NSH has two columns, built from one NSH commit. The published data uses the NSH 0.11.0 release (tag `v0.11.0`, 2026-12-23):
 
 | Framework | Version | Renderer |
 |---|---|---|
