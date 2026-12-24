@@ -18,14 +18,32 @@ by chance in about one of three cells, so it means little alone. CPU is in perce
   click back), every iteration below every 0.10 iteration.
 - Worse: idle memory (RSS) of the Rust app, about +1.2 MB (+1.3%) at all six sizes. The stripped executable grew by
   as much, 42.7 -> 44.0 MB.
-- Possibly worse: CPU of mouse wheel scrolling in the app scenario. TSX at 1,000 rows and Rust at 3,000 rows are +13%
-  over four rounds, about 1% of a core. The other sizes go both ways, wheel scrolling of the list is not higher, and
-  every scroll holds 144 fps.
-- Small, possibly chance: TSX filter at 1,000 rows, 8.4 -> 9.8 ms, while 30 and 300 rows got faster; Rust page switch
-  at 3,000 rows, 20.3 -> 21.3 ms. Among some 55 comparisons one or two get a `*` by chance.
+- Not reproduced: wheel scroll CPU (+13% for TSX at 1,000 rows and Rust at 3,000), TSX filter at 1,000 rows
+  (8.4 -> 9.8 ms) and Rust page switch at 3,000 rows (20.3 -> 21.3 ms). They stand apart in the rounds below, but not
+  when measured alone; see the next section.
 - The rest is within the spread between rounds. PSS follows the libraries other processes share, so compare RSS.
 - The +13% of the Rust sort of 1,000,000 rows comes from one low 0.10 round (31 ms for the click that sorts); the other 0.10 rounds, 2026-12-16
   and 2026-12-17 included, measured 40-42 ms, the same as 0.11.
+
+## The four rows that looked worse, measured alone
+
+Each step was repeated in sessions that alternate the two versions, reading the CPU time of the app's threads and its
+user-mode instructions (`perf stat`). "Free" leaves the scheduler alone, as the benchmark does (15 runs a side); "pinned"
+keeps the session on the 8 performance cores of the host, which also has 16 efficiency cores (12 runs a side, 26 for the wheel).
+
+| step | free: 0.10.0 → 0.11.0 | pinned: 0.10.0 → 0.11.0 | instructions, pinned |
+|---|---:|---:|---:|
+| TSX 1,000 rows, wheel CPU | 9.27 → 9.12% (-2%) | 10.00 → 10.25% (+2%) | -0.2% |
+| Rust 3,000 rows, wheel CPU | 8.37 → 8.54% (+2%) | 8.73 → 8.98% (+3%) | -0.1% |
+| TSX 1,000 rows, filter p50 | 9.83 → 9.55 ms (-3%) | 8.68 → 8.28 ms (-5%) | +0.1% |
+| Rust 3,000 rows, page switch p50 | 20.51 → 20.87 ms (+2%) | 19.20 → 19.27 ms (+0.3%) | +1.3% |
+
+- Wheel and filter: 0.11.0 runs the same instructions, and the times differ within their spread. A rise of 2-3% in wheel
+  CPU, 0.25% of a core, can be neither shown nor excluded.
+- Page switch: 0.11.0 runs about 1% more instructions. That is real, and about 0.1 ms.
+- The scheduler moves the app between the two kinds of core. On efficiency cores a page switch takes 21.3 ms against
+  19.0 ms on performance cores, and a filter 10.2 ms against 8.9 ms, for either version. The rounds below did not record
+  the cores, so this shows what can move them, not what did.
 
 ## TSX, app
 
