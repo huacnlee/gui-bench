@@ -35,7 +35,7 @@
 <header class="nav">
   <div class="nav__inner">
     <a class="brand" href="./" aria-label="GUI Bench home">
-      <svg class="logo" viewBox="14 12 100 100" aria-hidden="true"><use href="#nsh-logo"/></svg>
+      <img class="logo logo--light" src="logo-light.svg" alt="" width="28" height="28"><img class="logo logo--dark" src="logo-dark.svg" alt="" width="28" height="28">
       <span>GUI Bench</span>
     </a>
     <div class="nav__end">
@@ -68,7 +68,7 @@
     </p>
     <p class="verdict" id="verdict"></p>
     <p class="missing" id="missing" hidden></p>
-    <p class="hero__actions"><a class="btn" href="data.json">Get the data as JSON</a></p>
+    <p class="hero__actions"><a class="btn btn--primary" href="data.json">Get the data as JSON</a></p>
   </section>
 
   <div class="controls">
@@ -123,7 +123,7 @@
 <footer class="footer">
   <div class="footer__inner">
     <div class="footer__brand">
-      <svg class="logo" viewBox="14 12 100 100" aria-hidden="true"><use href="#nsh-logo"/></svg>
+      <img class="logo logo--light" src="logo-light.svg" alt="" width="28" height="28"><img class="logo logo--dark" src="logo-dark.svg" alt="" width="28" height="28">
       <div>
         <strong>Native Shell</strong>
         <span>Build once, native everywhere.</span>
@@ -153,23 +153,6 @@
   </div>
 </footer>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="logo-g" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="110">
-      <stop offset="0" stop-color="#d3f07c"/><stop offset="0.55" stop-color="#a9d63f"/><stop offset="1" stop-color="#b9e24f"/>
-    </linearGradient>
-    <radialGradient id="logo-b" gradientUnits="userSpaceOnUse" cx="64" cy="76" r="11" fx="60" fy="71.5">
-      <stop offset="0" stop-color="#ffffff"/><stop offset="0.72" stop-color="#c9ced4"/><stop offset="1" stop-color="#7c838c"/>
-    </radialGradient>
-    <g id="nsh-logo">
-      <path d="M30 100 V58 a34 34 0 0 1 68 0 V100" fill="none" stroke="#55800c" stroke-width="20" stroke-linecap="round"/>
-      <path d="M30 100 V58 a34 34 0 0 1 68 0 V100" fill="none" stroke="url(#logo-g)" stroke-width="15" stroke-linecap="round"/>
-      <path d="M32 39.5 A37 37 0 0 1 48.4 24.5" fill="none" stroke="#fff" stroke-opacity="0.9" stroke-width="3.4" stroke-linecap="round"/>
-      <circle cx="64" cy="76" r="11" fill="url(#logo-b)"/>
-      <circle cx="60.4" cy="72" r="2.1" fill="#fff" fill-opacity="0.95"/>
-    </g>
-  </defs>
-</svg>
 <script src="app.js?v=dev"></script>
 </body>
 </html>

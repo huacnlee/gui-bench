@@ -109,7 +109,7 @@
       } else {
         const w = x(r.v);
         const by = y + (rowH - barH) / 2;
-        if (w > 0) g.append(el("rect", { class: "bar", x: labelW, y: by, width: w, height: barH }));
+        if (w > 0) g.append(el("rect", { class: "bar", x: labelW, y: by, width: w, height: barH, rx: Math.min(3, w / 2) }));
         g.append(el("text", { x: labelW + w + 7, y: y + rowH / 2 + 4 }, fmt(r.v)));
       }
       svg.append(g);
@@ -118,16 +118,21 @@
     return svg;
   }
 
+  // The buttons stay in place between renders, so the thumb can slide to the new choice.
   function seg(id, options, current, key) {
-    document.getElementById(id).replaceChildren(...options.map(([value, label, title]) => {
-      const b = html("button", "", label);
-      if (title) b.title = title;
-      b.type = "button";
-      b.setAttribute("role", "radio");
-      b.setAttribute("aria-checked", String(value === current));
-      b.onclick = () => set({ [key]: value });
-      return b;
-    }));
+    const box = document.getElementById(id);
+    if (!box.children.length) {
+      box.append(...options.map(([value, label, title]) => {
+        const b = html("button", "", label);
+        if (title) b.title = title;
+        b.type = "button";
+        b.dataset.value = value;
+        b.setAttribute("role", "radio");
+        b.onclick = () => set({ [key]: value });
+        return b;
+      }));
+    }
+    for (const b of box.children) b.setAttribute("aria-checked", String(b.dataset.value === current));
   }
 
   function renderControls() {
@@ -201,7 +206,7 @@
   function drawCharts() {
     for (const card of document.querySelectorAll(".chart[data-metric]")) {
       const m = B.metrics.find((m) => m.id === card.dataset.metric);
-      const svg = barChart(m, Math.max(280, card.clientWidth - 34));
+      const svg = barChart(m, Math.max(220, card.clientWidth - 32));
       const old = card.querySelector("svg");
       if (old) old.replaceWith(svg);
       else card.querySelector(".chart__sub").after(svg);
@@ -296,6 +301,11 @@
     history.replaceState(null, "", `?${q}`);
     render();
   }
+
+  // The bars turn to frosted glass once content runs under them. On <body>: the theme owns <html>'s class.
+  const onScroll = () => document.body.classList.toggle("scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
   let resizeTimer;
   addEventListener("resize", () => {
