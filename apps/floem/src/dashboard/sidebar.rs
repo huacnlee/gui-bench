@@ -11,11 +11,11 @@ const WHITE: u32 = 0xffffff;
 
 /// Returns the sidebar.
 pub fn view(state: State) -> impl IntoView {
-    let nav = Stack::vertical_from_iter(
+    let nav = Stack::vertical().children(
         dash::NAV_ITEMS
             .iter()
             .enumerate()
-            .map(|(i, label)| nav_item(i, label, state)),
+            .map(move |(i, label)| nav_item(i, label, state)),
     )
     .style(|s| {
         s.width_full()
@@ -24,7 +24,7 @@ pub fn view(state: State) -> impl IntoView {
             .row_gap(px(dash::NAV_STRIDE - dash::NAV_HEIGHT))
     });
     let spacer = Empty::new().style(|s| s.flex_grow(1.0_f32));
-    Stack::vertical((brand(), nav, spacer, user())).style(|s| {
+    Stack::vertical().children((brand(), nav, spacer, user())).style(|s| {
         s.flex_shrink(0.0_f32)
             .width(px(dash::SIDEBAR_WIDTH))
             .height_full()
@@ -40,11 +40,11 @@ fn brand() -> impl IntoView {
             .background(color(dash::LOGO))
     });
     let name = text(dash::APP_NAME, dash::TITLE_FONT, Weight::Semibold, WHITE);
-    Stack::horizontal((logo, name)).style(|s| {
+    Stack::horizontal().children((logo, name)).style(|s| {
         s.flex_shrink(0.0_f32)
             .height(px(dash::TOPBAR_HEIGHT))
             .padding_left(20.0)
-            .col_gap(12.0)
+            .column_gap(12.0)
             .items_center()
     })
 }
@@ -68,20 +68,20 @@ fn nav_item(i: usize, label: &'static str, state: State) -> impl IntoView {
         s.flex_grow(1.0_f32).color(color(hex))
     });
     let badge = if i == dash::BADGE_ITEM {
-        Container::new(text(dash::BADGE_COUNT, 12.0, Weight::Semibold, WHITE))
+        Stack::new().children(text(dash::BADGE_COUNT, 12.0, Weight::Semibold, WHITE))
             .style(|s| pill(s, 20.0, 7.0, dash::BADGE_BG))
             .into_any()
     } else {
         Empty::new().into_any()
     };
-    Stack::horizontal((icon, label, badge))
+    Stack::horizontal().children((icon, label, badge))
         .style(move |s| {
             s.flex_shrink(0.0_f32)
                 .width_full()
                 .height(px(dash::NAV_HEIGHT))
                 .padding_left(16.0)
                 .padding_right(12.0)
-                .col_gap(12.0)
+                .column_gap(12.0)
                 .items_center()
                 .border_radius(px(dash::NAV_RADIUS))
                 .apply_if(active(), |s| s.background(color(dash::NAV_ACTIVE)))
@@ -89,23 +89,23 @@ fn nav_item(i: usize, label: &'static str, state: State) -> impl IntoView {
                     s.hover(|s| s.background(color(dash::NAV_HOVER)))
                 })
         })
-        .action(move || state.nav.set(i))
+        .on_click(move |_| state.nav.set(i))
 }
 
 /// The user block: a rule, then the avatar with the name and role beside it.
 fn user() -> impl IntoView {
-    let avatar = Container::new(text(dash::USER_INITIALS, 12.0, Weight::Semibold, WHITE))
+    let avatar = Stack::new().children(text(dash::USER_INITIALS, 12.0, Weight::Semibold, WHITE))
         .style(|s| circle(s, dash::USER_AVATAR, dash::USER_COLOR));
     let name = text(dash::USER_NAME, dash::FONT_SIZE, Weight::Normal, WHITE);
     let role = text(dash::USER_ROLE, 12.0, Weight::Normal, dash::SIDEBAR_MUTED);
-    let lines = Stack::vertical((name, role)).style(|s| s.row_gap(2.0));
-    Stack::horizontal((avatar, lines)).style(|s| {
+    let lines = Stack::vertical().children((name, role)).style(|s| s.row_gap(2.0));
+    Stack::horizontal().children((avatar, lines)).style(|s| {
         s.flex_shrink(0.0_f32)
             .width_full()
             .height(px(dash::WINDOW.1 - dash::USER_RULE_Y))
             .padding_top(px(740.0 - dash::USER_RULE_Y - 1.0))
             .padding_left(20.0)
-            .col_gap(12.0)
+            .column_gap(12.0)
             .items_start()
             .border_top(1.0)
             .border_color(color(dash::SIDEBAR_RULE))

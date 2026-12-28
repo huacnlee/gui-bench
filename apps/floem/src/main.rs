@@ -29,7 +29,7 @@ fn main() {
         .undecorated(true)
         .theme_override(Theme::Light);
     Application::new()
-        .window(move |_| content(scenario), Some(config))
+        .open_window(move |_| content(scenario), config)
         .run();
 }
 

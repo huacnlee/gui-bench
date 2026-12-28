@@ -3,7 +3,6 @@
 //! border. The search writes the search signal, which filters the orders.
 
 use floem::ViewId;
-use floem::action::{add_overlay, remove_overlay};
 use floem::kurbo::Point;
 use floem::prelude::*;
 
@@ -18,10 +17,10 @@ const MENU_GAP: f32 = dash::MENU_Y - (dash::TOPBAR_HEIGHT + dash::CONTROL_HEIGHT
 
 /// Returns the top bar.
 pub fn view(state: State) -> impl IntoView {
-    let title = Label::derived(move || dash::NAV_ITEMS[state.nav.get()]).style(|s| {
+    let title = Label::new(move || dash::NAV_ITEMS[state.nav.get()]).style(|s| {
         style::font(s, dash::TITLE_FONT + 4.0, Weight::Semibold, dash::TEXT).flex_shrink(0.0_f32)
     });
-    let search = TextInput::new(state.search)
+    let search = TextInput::new_rw(state.search)
         .placeholder(dash::SEARCH_PLACEHOLDER)
         .style(|s| {
             s.flex_shrink(0.0_f32)
@@ -46,13 +45,13 @@ pub fn view(state: State) -> impl IntoView {
         .style(|s| s.margin_left(px(dash::SPINNER_X - dash::LIVE_X - dash::SWITCH_WIDTH)));
     let export = export()
         .style(|s| s.margin_left(px(dash::EXPORT_X - dash::SPINNER_X - dash::SPINNER_SIZE)));
-    let avatar = Container::new(text(dash::USER_INITIALS, 13.0, Weight::Semibold, 0xffffff))
+    let avatar = Stack::new().children(text(dash::USER_INITIALS, 13.0, Weight::Semibold, 0xffffff))
         .style(|s| {
             circle(s, dash::CONTROL_HEIGHT, dash::USER_COLOR)
                 .margin_left(px(dash::TOPBAR_AVATAR_X - dash::EXPORT_X - dash::EXPORT_WIDTH))
         });
     let fill = Empty::new().style(|s| s.flex_grow(1.0_f32));
-    Stack::horizontal((title, fill, search, live, spinner, export, avatar)).style(|s| {
+    Stack::horizontal().children((title, fill, search, live, spinner, export, avatar)).style(|s| {
         s.flex_shrink(0.0_f32)
             .width_full()
             .height(px(dash::TOPBAR_HEIGHT))
@@ -71,28 +70,30 @@ fn export() -> impl IntoView {
     let overlay = RwSignal::new(None::<ViewId>);
     let close = move || {
         if let Some(menu) = overlay.get_untracked() {
-            remove_overlay(menu);
+            Window::current().remove_overlay(menu);
             overlay.set(None);
         }
     };
     let button = primary_button(dash::EXPORT_LABEL, dash::EXPORT_WIDTH);
     let id = button.id();
-    button.action(move || {
+    button.on_click(move |_| {
         if overlay.get_untracked().is_some() {
             return close();
         }
-        let anchor = id.get_visual_rect();
+        let anchor = id.visual_rect();
         let at = Point::new(anchor.x0, anchor.y1 + px(MENU_GAP));
-        let menu = add_overlay(menu(at, close));
-        menu.set_style_parent(id);
-        overlay.set(Some(menu));
+        let menu = Window::current().add_overlay(|| menu(at, close));
+        if let Some(menu) = menu {
+            menu.set_style_parent(id);
+        }
+        overlay.set(menu);
     })
 }
 
 /// The box of the export menu with its items, its top left corner at the window point `at`.
 fn menu(at: Point, close: impl Fn() + Copy + 'static) -> impl View {
-    let items = dash::MENU_ITEMS.iter().map(|label| menu_item(label, close));
-    Stack::vertical_from_iter(items).style(move |s| {
+    let items = dash::MENU_ITEMS.iter().map(move |label| menu_item(label, close));
+    Stack::vertical().children(items).style(move |s| {
         let s = s
             .inset_left(at.x)
             .inset_top(at.y)
@@ -108,7 +109,7 @@ fn menu(at: Point, close: impl Fn() + Copy + 'static) -> impl View {
 
 /// One item of the export menu, which takes the hover color under the pointer.
 fn menu_item(label: &'static str, close: impl Fn() + 'static) -> impl IntoView {
-    Container::new(text(label, dash::FONT_SIZE, Weight::Normal, dash::TEXT))
+    Stack::new().children(text(label, dash::FONT_SIZE, Weight::Normal, dash::TEXT))
         .style(|s| {
             s.width_full()
                 .height(px(dash::MENU_ITEM_HEIGHT))
@@ -117,12 +118,12 @@ fn menu_item(label: &'static str, close: impl Fn() + 'static) -> impl IntoView {
                 .border_radius(6.0)
                 .hover(|s| s.background(color(dash::MENU_HOVER)))
         })
-        .action(close)
+        .on_click(move |_| close())
 }
 
 /// Returns a primary button: floem's button in the primary color with the small shadow.
 pub fn primary_button(label: &'static str, width: f32) -> Button {
-    Button::new(text(label, dash::FONT_SIZE, Weight::Semibold, dash::PRIMARY_TEXT))
+    Button::new().children(text(label, dash::FONT_SIZE, Weight::Semibold, dash::PRIMARY_TEXT))
         .style(move |s| {
             let s = s
                 .flex_shrink(0.0_f32)
@@ -140,7 +141,7 @@ pub fn primary_button(label: &'static str, width: f32) -> Button {
 
 /// Returns a secondary button: floem's button in white with a 1 px border.
 pub fn secondary_button(label: &'static str, width: f32) -> Button {
-    Button::new(text(label, dash::FONT_SIZE, Weight::Semibold, dash::TEXT))
+    Button::new().children(text(label, dash::FONT_SIZE, Weight::Semibold, dash::TEXT))
         .style(move |s| {
             s.flex_shrink(0.0_f32)
                 .width(px(width))

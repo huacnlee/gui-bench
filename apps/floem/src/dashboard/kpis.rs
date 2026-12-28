@@ -15,17 +15,17 @@ pub fn view(live: Live) -> impl IntoView {
         .iter()
         .enumerate()
         .map(move |(index, kpi)| card(index, kpi, live));
-    Stack::horizontal_from_iter(cards).style(|s| {
+    Stack::horizontal().children(cards).style(|s| {
         s.flex_shrink(0.0_f32)
             .width_full()
             .height(px(dash::KPI_HEIGHT))
-            .col_gap(px(dash::GAP))
+            .column_gap(px(dash::GAP))
     })
 }
 
 /// Metric card `index`: the texts on the left, the sparkline at the bottom right. The value
 /// follows the live tick.
-fn card(index: usize, kpi: &Kpi, live: Live) -> impl IntoView {
+fn card(index: usize, kpi: &'static Kpi, live: Live) -> impl IntoView {
     let (pill_bg, pill_text) = if kpi.up {
         (dash::UP_BG, dash::UP_TEXT)
     } else {
@@ -34,13 +34,13 @@ fn card(index: usize, kpi: &Kpi, live: Live) -> impl IntoView {
     // Each text sits at the top of a band that reaches the next one: the label at card y 18,
     // the value at 40, the pill at 78.
     let label = band(text(kpi.label, 13.0, Weight::Normal, dash::MUTED), 22.0);
-    let value = Label::derived(move || dash::kpi_value(index, live.tick.get()))
+    let value = Label::new(move || dash::kpi_value(index, live.tick.get()))
         .style(|s| style::font(s, 24.0, Weight::Bold, dash::TEXT));
     let value = band(value, 38.0);
-    let delta = Container::new(text(kpi.delta, 12.0, Weight::Semibold, pill_text))
-        .style(move |s| pill(s, 22.0, 8.0, pill_bg).align_self(AlignItems::FlexStart));
-    let texts = Stack::vertical((label, value, delta)).style(|s| s.align_self(AlignItems::FlexStart));
-    let spark = Stack::horizontal_from_iter(kpi.spark.iter().map(|&height| {
+    let delta = Stack::new().children(text(kpi.delta, 12.0, Weight::Semibold, pill_text))
+        .style(move |s| pill(s, 22.0, 8.0, pill_bg).align_self(AlignItems::FLEX_START));
+    let texts = Stack::vertical().children((label, value, delta)).style(|s| s.align_self(AlignItems::FLEX_START));
+    let spark = Stack::horizontal().children(kpi.spark.iter().map(|&height| {
         Empty::new().style(move |s| {
             s.flex_shrink(0.0_f32)
                 .size(px(dash::SPARK_BAR_WIDTH), px(height))
@@ -50,11 +50,11 @@ fn card(index: usize, kpi: &Kpi, live: Live) -> impl IntoView {
     }))
     .style(|s| {
         s.flex_shrink(0.0_f32)
-            .col_gap(px(dash::SPARK_STEP - dash::SPARK_BAR_WIDTH))
+            .column_gap(px(dash::SPARK_STEP - dash::SPARK_BAR_WIDTH))
             .items_end()
-            .align_self(AlignItems::FlexEnd)
+            .align_self(AlignItems::FLEX_END)
     });
-    Stack::horizontal((texts, spark)).style(|s| {
+    Stack::horizontal().children((texts, spark)).style(|s| {
         style::card(s)
             .flex_grow(1.0_f32)
             .flex_basis(0.0)
@@ -68,5 +68,5 @@ fn card(index: usize, kpi: &Kpi, live: Live) -> impl IntoView {
 
 /// Returns `label` at the top of a band `height` tall.
 fn band(label: Label, height: f32) -> impl IntoView {
-    Container::new(label).style(move |s| s.height(px(height)).items_start())
+    Stack::new().children(label).style(move |s| s.height(px(height)).items_start())
 }
