@@ -6,8 +6,8 @@
   the programs take turns launch by launch in random order, there are 13 launches per size (3 with the 3 s idle sample, 10
   for the window time alone), and memory and idle are the median of those 3 instead of the last launch. `idle_launches`
   counts them.
-- Frameworks were measured in groups, one after the other. The empty window had its own launches in four of the six
-  groups. The eight frameworks measured before zgui and Tauri were launched again with NSH and the empty window in one
+- Frameworks were measured in groups, one after the other. The empty window had its own launches in five of the seven
+  groups. The eight frameworks measured before zgui, Tauri and Freya were launched again with NSH and the empty window in one
   mixed round (6 launches, app 30 and list 1M): each window time came within 9% of its group's median.
 - There are no response, scrolling, resize or page switch numbers on macOS. `window_ms` is the time to the first on-screen
   window, not the Linux `startup`.
@@ -48,6 +48,7 @@ Both built from the same app sources and compiler (`nsh@0.11.0` and `nsh-rs@0.11
 | `iced` | 0.14.0 | nightly-2026-04-16 |
 | `slint` | 1.19.1 | nightly-2026-04-16 |
 | `floem` | 0.3.0 | nightly-2026-04-16 |
+| `freya` | 0.6.0-alpha.5 | nightly-2026-04-16 |
 | `vizia` | 0.5.0 | nightly-2026-04-16 |
 | `tauri` | 2.13.1 | nightly-2026-04-16 |
 
