@@ -80,7 +80,7 @@ These run only by name (`--frameworks`) and build with `just build-extra`:
 |---|---|---|
 | rune | Rune at `6dbd757` (`dev` branch, pre-release), `rune-kit` | wgpu |
 | slint | Slint 1.19.1, UI in `.slint`, winit backend | FemtoVG, OpenGL |
-| mygo | MyGo v1.0.0-beta.15 (latest 1.0 release; no 1.0.0 stable yet), native `ui` package (Go, no cgo) | OpenGL in a GTK 3 `GtkGLArea` |
+| mygo | MyGo v1.0.0-beta.17 (latest 1.0 release; no 1.0.0 stable yet), native `ui` package (Go, no cgo) | OpenGL in a GTK 3 `GtkGLArea` |
 | flutter | Flutter 3.50.4, Material (`material_ui` 1.12.0), GTK embedder | Impeller, OpenGL ES |
 | qt | Qt 6 Quick (QML, Basic style) from the host, 6.5 or later; built against 6.12.1 | Qt RHI, OpenGL, `wayland` QPA |
 
@@ -90,7 +90,7 @@ Editions are other builds of an app:
 |---|---|
 | gpui-kit-tuned | views embedded with `cached` |
 | iced-tuned | rows and cards wrapped in `lazy` |
-| gpui-kit-fast | GPUI Fast 0.1.24, with gpui-kit 1.2.0 |
+| gpui-kit-fast | GPUI Fast 0.1.25, with gpui-kit 1.2.0 |
 | dioxus-skia | Skia renderer |
 
 NSH has two columns, built from one NSH commit. The published data uses the NSH 0.11.0 release (tag `v0.11.0`, 2026-12-23):
