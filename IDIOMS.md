@@ -55,8 +55,8 @@ Flagged parts carry their name in `run.json`.
 | vizia | spinner | `spinner` | Animations cannot repeat without end at 0.4.0. A 16 ms timer sets the angle, so the spinner turns at about 62 Hz at any refresh rate. |
 | vizia | row rules | – | Vizia has no border per side. The rule under a row is a 1 px gradient background. |
 | vizia | line height | – | No `line-height` property. Message lines take the font's height, about 19 px. |
-| floem | menu | `menu` | Floem has no styleable menu. The app adds a stack of items with `add_overlay` under the button, as Floem's `Dropdown` does; the declarative `Overlay` view keeps the window from settling at the pinned revision. |
-| floem | spinner | `spinner` | A repeating keyframe animation stops after one pass at the pinned revision. The app turns an angle signal from `exec_after_animation_frame` and paints the square on a `canvas`, since vger draws a rotated rounded rect as its bounding box. |
+| floem | menu | `menu` | Floem has no styleable menu. The app adds a stack of items with `add_overlay` under the button, as Floem's `Dropdown` does; the declarative `Overlay` view kept the window from settling at `1351ffb`, the revision the app was written on; not tried again on 0.3.0. |
+| floem | spinner | `spinner` | A repeating keyframe animation stopped after one pass at `1351ffb`; not tried again on 0.3.0. The app turns an angle signal from `Timer::next_frame` and paints the square on a `canvas`, since vger draws a rotated rounded rect as its bounding box. |
 | dioxus | virtual list | `list` | Dioxus has none. `onscroll` gives the viewport; the component renders the visible rows and 8 more on each side between two spacers. |
 | dioxus | switch, menu | – | Written as on the web: a `button role=switch`, and a conditionally rendered absolute box for the menu. |
 | dioxus | placeholder | – | Blitz does not paint `placeholder`. A span over the input shows it. |
