@@ -1,0 +1,7 @@
+{
+  "cpu": "8-core Apple M3 (MacBook Pro, Mac15,3)",
+  "gpu": "Apple M3 integrated graphics",
+  "memory": "24 GB RAM",
+  "os": "macOS 27.2",
+  "session": "unlocked, display on, no input for over 100 minutes, AC power; measured at the foreground scheduling priority"
+}
