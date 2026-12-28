@@ -64,10 +64,10 @@ To keep a run short:
 | Name | Stack | Renderer |
 |---|---|---|
 | zgui | zgui, branch `main` | wgpu |
-| gpui-kit | GPUI 0.3 with gpui-kit 1.1.0 components (gpui-component) | wgpu |
+| gpui-kit | GPUI 0.3 with gpui-kit 1.2.0 components (gpui-component) | wgpu |
 | freya | freya 0.6.0-alpha.5 | Skia, Vulkan |
 | vizia | vizia 0.5.0 | Skia, OpenGL |
-| floem | floem at `1351ffb` | vger, wgpu |
+| floem | floem 0.3.0 | vger, wgpu |
 | iced | iced 0.14.0 | wgpu |
 | egui | eframe 0.38.1 | wgpu |
 | dioxus | dioxus-native 0.8.0-alpha.4 (Blitz) | vello-gpu, wgpu |
@@ -90,7 +90,7 @@ Editions are other builds of an app:
 |---|---|
 | gpui-kit-tuned | views embedded with `cached` |
 | iced-tuned | rows and cards wrapped in `lazy` |
-| gpui-kit-fast | GPUI Fast 0.1.24, with gpui-kit 1.1.0 |
+| gpui-kit-fast | GPUI Fast 0.1.24, with gpui-kit 1.2.0 |
 | dioxus-skia | Skia renderer |
 
 NSH has two columns, built from one NSH commit. The published data uses the NSH 0.11.0 release (tag `v0.11.0`, 2026-12-23):
