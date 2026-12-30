@@ -65,7 +65,7 @@ To keep a run short:
 |---|---|---|
 | zgui | zgui, branch `main` | wgpu |
 | gpui-kit | GPUI 0.3 with gpui-kit 1.2.0 components (gpui-component) | wgpu |
-| freya | freya 0.6.0-alpha.5 | Skia, Vulkan |
+| freya | freya 0.6.0-alpha.6 | Skia, Vulkan |
 | vizia | vizia 0.5.0 | Skia, OpenGL |
 | floem | floem 0.3.0 | vger, wgpu |
 | iced | iced 0.14.0 | wgpu |
@@ -80,7 +80,7 @@ These run only by name (`--frameworks`) and build with `just build-extra`:
 |---|---|---|
 | rune | Rune at `6dbd757` (`dev` branch, pre-release), `rune-kit` | wgpu |
 | slint | Slint 1.19.1, UI in `.slint`, winit backend | FemtoVG, OpenGL |
-| mygo | MyGo v1.0.0-beta.17 (latest 1.0 release; no 1.0.0 stable yet), native `ui` package (Go, no cgo) | OpenGL in a GTK 3 `GtkGLArea` |
+| mygo | MyGo v1.0.0-beta.19 (latest 1.0 release; no 1.0.0 stable yet), native `ui` package (Go, no cgo) | OpenGL in a GTK 3 `GtkGLArea` |
 | flutter | Flutter 3.50.4, Material (`material_ui` 1.12.0), GTK embedder | Impeller, OpenGL ES |
 | qt | Qt 6 Quick (QML, Basic style) from the host, 6.5 or later; built against 6.12.1 | Qt RHI, OpenGL, `wayland` QPA |
 
