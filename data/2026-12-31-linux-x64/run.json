@@ -1,0 +1,3446 @@
+{
+ "accessibility": false,
+ "builds": {
+  "floem": {
+   "app": "floem",
+   "binary_bytes": 343077048,
+   "flags": [
+    {
+     "note": "no styleable menu: the app adds a stack of items as an overlay under the button",
+     "part": "menu"
+    },
+    {
+     "note": "a repeating animation stops after one pass: the app turns the square from the frame callback and paints it on a canvas",
+     "part": "spinner"
+    }
+   ],
+   "min_binary_bytes": null
+  },
+  "freya": {
+   "app": "freya",
+   "binary_bytes": 172843168,
+   "flags": [
+    {
+     "note": "the menu has no anchor: the app places it in an absolute box under the button",
+     "part": "menu"
+    }
+   ],
+   "min_binary_bytes": null
+  },
+  "gpui-kit": {
+   "app": "gpui-kit",
+   "binary_bytes": 470659616,
+   "flags": [
+    {
+     "note": "only svg elements rotate: the square is an inline svg, as in the kit's own spinner",
+     "part": "spinner"
+    }
+   ],
+   "min_binary_bytes": null
+  },
+  "gpui-kit-fast": {
+   "app": "gpui-kit-fast",
+   "binary_bytes": 550442232,
+   "flags": [
+    {
+     "note": "only svg elements rotate: the square is an inline svg, as in the kit's own spinner",
+     "part": "spinner"
+    }
+   ],
+   "min_binary_bytes": null
+  },
+  "gpui-kit-tuned": {
+   "app": "gpui-kit",
+   "binary_bytes": 470771568,
+   "flags": [
+    {
+     "note": "only svg elements rotate: the square is an inline svg, as in the kit's own spinner",
+     "part": "spinner"
+    }
+   ],
+   "min_binary_bytes": null
+  },
+  "mygo": {
+   "app": "mygo",
+   "binary_bytes": 15455533,
+   "flags": [],
+   "min_binary_bytes": null
+  },
+  "nsh": {
+   "app": "nsh",
+   "binary_bytes": 887,
+   "flags": [
+    {
+     "note": "scroll views make only the rows near the viewport (content culling, on by default and not switchable on Linux at v0.8.1): the app scenario does not hold every order as a made view",
+     "part": "culling"
+    }
+   ],
+   "min_binary_bytes": null
+  },
+  "nsh-rs": {
+   "app": "nsh-rs",
+   "binary_bytes": 62253432,
+   "flags": [
+    {
+     "note": "scroll views make only the rows near the viewport (content culling, on by default and not switchable on Linux at v0.8.1): the app scenario does not hold every order as a made view",
+     "part": "culling"
+    }
+   ],
+   "min_binary_bytes": null
+  }
+ },
+ "cells": [
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "30"
+   ],
+   "cell": {
+    "elements": 558,
+    "framework": "nsh",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 30,
+    "scenario": "app"
+   },
+   "dir": "app/nsh/144hz/30",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll-wheel",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [
+    [
+     "scroll",
+     "the rows are shorter than the scroll"
+    ],
+    [
+     "scroll-fling",
+     "the rows are shorter than the scroll"
+    ]
+   ],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "300"
+   ],
+   "cell": {
+    "elements": 3528,
+    "framework": "nsh",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 300,
+    "scenario": "app"
+   },
+   "dir": "app/nsh/144hz/300",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "1000"
+   ],
+   "cell": {
+    "elements": 11228,
+    "framework": "nsh",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 1000,
+    "scenario": "app"
+   },
+   "dir": "app/nsh/144hz/1000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "3000"
+   ],
+   "cell": {
+    "elements": 33228,
+    "framework": "nsh",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 3000,
+    "scenario": "app"
+   },
+   "dir": "app/nsh/144hz/3000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "10000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "nsh",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 10000,
+    "scenario": "list"
+   },
+   "dir": "list/nsh/144hz/10000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-row",
+    "click-sort",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "1000000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "nsh",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 1000000,
+    "scenario": "list"
+   },
+   "dir": "list/nsh/144hz/1000000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-row",
+    "click-sort",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "30"
+   ],
+   "cell": {
+    "elements": 558,
+    "framework": "nsh-rs",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 30,
+    "scenario": "app"
+   },
+   "dir": "app/nsh-rs/144hz/30",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll-wheel",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [
+    [
+     "scroll",
+     "the rows are shorter than the scroll"
+    ],
+    [
+     "scroll-fling",
+     "the rows are shorter than the scroll"
+    ]
+   ],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "300"
+   ],
+   "cell": {
+    "elements": 3528,
+    "framework": "nsh-rs",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 300,
+    "scenario": "app"
+   },
+   "dir": "app/nsh-rs/144hz/300",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "1000"
+   ],
+   "cell": {
+    "elements": 11228,
+    "framework": "nsh-rs",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 1000,
+    "scenario": "app"
+   },
+   "dir": "app/nsh-rs/144hz/1000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "3000"
+   ],
+   "cell": {
+    "elements": 33228,
+    "framework": "nsh-rs",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 3000,
+    "scenario": "app"
+   },
+   "dir": "app/nsh-rs/144hz/3000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "10000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "nsh-rs",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 10000,
+    "scenario": "list"
+   },
+   "dir": "list/nsh-rs/144hz/10000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-row",
+    "click-sort",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "1000000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "nsh-rs",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 1000000,
+    "scenario": "list"
+   },
+   "dir": "list/nsh-rs/144hz/1000000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-row",
+    "click-sort",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "10000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "gpui-kit",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 10000,
+    "scenario": "list"
+   },
+   "dir": "list/gpui-kit/144hz/10000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-row",
+    "click-sort",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "1000000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "gpui-kit",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 1000000,
+    "scenario": "list"
+   },
+   "dir": "list/gpui-kit/144hz/1000000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-row",
+    "click-sort",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "30"
+   ],
+   "cell": {
+    "elements": 558,
+    "framework": "gpui-kit",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 30,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit/144hz/30",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll-wheel",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [
+    [
+     "scroll",
+     "the rows are shorter than the scroll"
+    ],
+    [
+     "scroll-fling",
+     "the rows are shorter than the scroll"
+    ]
+   ],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "300"
+   ],
+   "cell": {
+    "elements": 3528,
+    "framework": "gpui-kit",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 300,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit/144hz/300",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": true,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "300"
+   ],
+   "cell": {
+    "elements": 3528,
+    "framework": "gpui-kit",
+    "hz": 60.0,
+    "part": "pacing",
+    "rows": 300,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit/60hz/300",
+   "done": [
+    "startup",
+    "layout",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "1000"
+   ],
+   "cell": {
+    "elements": 11228,
+    "framework": "gpui-kit",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 1000,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit/144hz/1000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": true,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "1000"
+   ],
+   "cell": {
+    "elements": 11228,
+    "framework": "gpui-kit",
+    "hz": 60.0,
+    "part": "pacing",
+    "rows": 1000,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit/60hz/1000",
+   "done": [
+    "startup",
+    "layout",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live"
+   ],
+   "errors": [],
+   "missed_refreshes": true,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "3000"
+   ],
+   "cell": {
+    "elements": 33228,
+    "framework": "gpui-kit",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 3000,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit/144hz/3000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": true,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "3000"
+   ],
+   "cell": {
+    "elements": 33228,
+    "framework": "gpui-kit",
+    "hz": 60.0,
+    "part": "pacing",
+    "rows": 3000,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit/60hz/3000",
+   "done": [
+    "startup",
+    "layout",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live"
+   ],
+   "errors": [],
+   "missed_refreshes": true,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "10000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "gpui-kit-tuned",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 10000,
+    "scenario": "list"
+   },
+   "dir": "list/gpui-kit-tuned/144hz/10000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-row",
+    "click-sort",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "1000000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "gpui-kit-tuned",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 1000000,
+    "scenario": "list"
+   },
+   "dir": "list/gpui-kit-tuned/144hz/1000000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-row",
+    "click-sort",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "30"
+   ],
+   "cell": {
+    "elements": 558,
+    "framework": "gpui-kit-tuned",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 30,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit-tuned/144hz/30",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll-wheel",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [
+    [
+     "scroll",
+     "the rows are shorter than the scroll"
+    ],
+    [
+     "scroll-fling",
+     "the rows are shorter than the scroll"
+    ]
+   ],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "300"
+   ],
+   "cell": {
+    "elements": 3528,
+    "framework": "gpui-kit-tuned",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 300,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit-tuned/144hz/300",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": true,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "300"
+   ],
+   "cell": {
+    "elements": 3528,
+    "framework": "gpui-kit-tuned",
+    "hz": 60.0,
+    "part": "pacing",
+    "rows": 300,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit-tuned/60hz/300",
+   "done": [
+    "startup",
+    "layout",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "1000"
+   ],
+   "cell": {
+    "elements": 11228,
+    "framework": "gpui-kit-tuned",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 1000,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit-tuned/144hz/1000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": true,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "1000"
+   ],
+   "cell": {
+    "elements": 11228,
+    "framework": "gpui-kit-tuned",
+    "hz": 60.0,
+    "part": "pacing",
+    "rows": 1000,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit-tuned/60hz/1000",
+   "done": [
+    "startup",
+    "layout",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live"
+   ],
+   "errors": [],
+   "missed_refreshes": true,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "3000"
+   ],
+   "cell": {
+    "elements": 33228,
+    "framework": "gpui-kit-tuned",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 3000,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit-tuned/144hz/3000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": true,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "3000"
+   ],
+   "cell": {
+    "elements": 33228,
+    "framework": "gpui-kit-tuned",
+    "hz": 60.0,
+    "part": "pacing",
+    "rows": 3000,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit-tuned/60hz/3000",
+   "done": [
+    "startup",
+    "layout",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live"
+   ],
+   "errors": [],
+   "missed_refreshes": true,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "10000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "gpui-kit-fast",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 10000,
+    "scenario": "list"
+   },
+   "dir": "list/gpui-kit-fast/144hz/10000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-row",
+    "click-sort",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "1000000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "gpui-kit-fast",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 1000000,
+    "scenario": "list"
+   },
+   "dir": "list/gpui-kit-fast/144hz/1000000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-row",
+    "click-sort",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "30"
+   ],
+   "cell": {
+    "elements": 558,
+    "framework": "gpui-kit-fast",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 30,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit-fast/144hz/30",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": true,
+   "skipped": [
+    [
+     "menu-shot",
+     "a response before took over a second or never came"
+    ],
+    [
+     "key-search",
+     "a response before took over a second or never came"
+    ],
+    [
+     "scroll",
+     "the rows are shorter than the scroll"
+    ],
+    [
+     "scroll-wheel",
+     "a response before took over a second or never came"
+    ],
+    [
+     "scroll-fling",
+     "the rows are shorter than the scroll"
+    ],
+    [
+     "resize",
+     "a response before took over a second or never came"
+    ],
+    [
+     "live",
+     "a response before took over a second or never came"
+    ],
+    [
+     "page-messages",
+     "a response before took over a second or never came"
+    ],
+    [
+     "to-messages",
+     "a response before took over a second or never came"
+    ],
+    [
+     "page-overview",
+     "a response before took over a second or never came"
+    ],
+    [
+     "key-type",
+     "a response before took over a second or never came"
+    ],
+    [
+     "resize-messages",
+     "a response before took over a second or never came"
+    ]
+   ],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "300"
+   ],
+   "cell": {
+    "elements": 3528,
+    "framework": "gpui-kit-fast",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 300,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit-fast/144hz/300",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": true,
+   "skipped": [
+    [
+     "menu-shot",
+     "a response before took over a second or never came"
+    ],
+    [
+     "key-search",
+     "a response before took over a second or never came"
+    ],
+    [
+     "scroll",
+     "a response before took over a second or never came"
+    ],
+    [
+     "scroll-wheel",
+     "a response before took over a second or never came"
+    ],
+    [
+     "scroll-fling",
+     "a response before took over a second or never came"
+    ],
+    [
+     "resize",
+     "a response before took over a second or never came"
+    ],
+    [
+     "live",
+     "a response before took over a second or never came"
+    ],
+    [
+     "page-messages",
+     "a response before took over a second or never came"
+    ],
+    [
+     "to-messages",
+     "a response before took over a second or never came"
+    ],
+    [
+     "page-overview",
+     "a response before took over a second or never came"
+    ],
+    [
+     "key-type",
+     "a response before took over a second or never came"
+    ],
+    [
+     "resize-messages",
+     "a response before took over a second or never came"
+    ]
+   ],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "1000"
+   ],
+   "cell": {
+    "elements": 11228,
+    "framework": "gpui-kit-fast",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 1000,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit-fast/144hz/1000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": true,
+   "skipped": [
+    [
+     "menu-shot",
+     "a response before took over a second or never came"
+    ],
+    [
+     "key-search",
+     "a response before took over a second or never came"
+    ],
+    [
+     "scroll",
+     "a response before took over a second or never came"
+    ],
+    [
+     "scroll-wheel",
+     "a response before took over a second or never came"
+    ],
+    [
+     "scroll-fling",
+     "a response before took over a second or never came"
+    ],
+    [
+     "resize",
+     "a response before took over a second or never came"
+    ],
+    [
+     "live",
+     "a response before took over a second or never came"
+    ],
+    [
+     "page-messages",
+     "a response before took over a second or never came"
+    ],
+    [
+     "to-messages",
+     "a response before took over a second or never came"
+    ],
+    [
+     "page-overview",
+     "a response before took over a second or never came"
+    ],
+    [
+     "key-type",
+     "a response before took over a second or never came"
+    ],
+    [
+     "resize-messages",
+     "a response before took over a second or never came"
+    ]
+   ],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "3000"
+   ],
+   "cell": {
+    "elements": 33228,
+    "framework": "gpui-kit-fast",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 3000,
+    "scenario": "app"
+   },
+   "dir": "app/gpui-kit-fast/144hz/3000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": true,
+   "skipped": [
+    [
+     "menu-shot",
+     "a response before took over a second or never came"
+    ],
+    [
+     "key-search",
+     "a response before took over a second or never came"
+    ],
+    [
+     "scroll",
+     "a response before took over a second or never came"
+    ],
+    [
+     "scroll-wheel",
+     "a response before took over a second or never came"
+    ],
+    [
+     "scroll-fling",
+     "a response before took over a second or never came"
+    ],
+    [
+     "resize",
+     "a response before took over a second or never came"
+    ],
+    [
+     "live",
+     "a response before took over a second or never came"
+    ],
+    [
+     "page-messages",
+     "a response before took over a second or never came"
+    ],
+    [
+     "to-messages",
+     "a response before took over a second or never came"
+    ],
+    [
+     "page-overview",
+     "a response before took over a second or never came"
+    ],
+    [
+     "key-type",
+     "a response before took over a second or never came"
+    ],
+    [
+     "resize-messages",
+     "a response before took over a second or never came"
+    ]
+   ],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "10000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "mygo",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 10000,
+    "scenario": "list"
+   },
+   "dir": "list/mygo/144hz/10000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-row",
+    "click-sort",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "1000000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "mygo",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 1000000,
+    "scenario": "list"
+   },
+   "dir": "list/mygo/144hz/1000000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-row",
+    "click-sort",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "30"
+   ],
+   "cell": {
+    "elements": 558,
+    "framework": "mygo",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 30,
+    "scenario": "app"
+   },
+   "dir": "app/mygo/144hz/30",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll-wheel",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [
+    [
+     "scroll",
+     "the rows are shorter than the scroll"
+    ],
+    [
+     "scroll-fling",
+     "the rows are shorter than the scroll"
+    ]
+   ],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "300"
+   ],
+   "cell": {
+    "elements": 3528,
+    "framework": "mygo",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 300,
+    "scenario": "app"
+   },
+   "dir": "app/mygo/144hz/300",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "1000"
+   ],
+   "cell": {
+    "elements": 11228,
+    "framework": "mygo",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 1000,
+    "scenario": "app"
+   },
+   "dir": "app/mygo/144hz/1000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "3000"
+   ],
+   "cell": {
+    "elements": 33228,
+    "framework": "mygo",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 3000,
+    "scenario": "app"
+   },
+   "dir": "app/mygo/144hz/3000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "10000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "freya",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 10000,
+    "scenario": "list"
+   },
+   "dir": "list/freya/144hz/10000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-row",
+    "click-sort",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "1000000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "freya",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 1000000,
+    "scenario": "list"
+   },
+   "dir": "list/freya/144hz/1000000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-row",
+    "click-sort",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "30"
+   ],
+   "cell": {
+    "elements": 558,
+    "framework": "freya",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 30,
+    "scenario": "app"
+   },
+   "dir": "app/freya/144hz/30",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll-wheel",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [
+    [
+     "scroll",
+     "the rows are shorter than the scroll"
+    ],
+    [
+     "scroll-fling",
+     "the rows are shorter than the scroll"
+    ]
+   ],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "300"
+   ],
+   "cell": {
+    "elements": 3528,
+    "framework": "freya",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 300,
+    "scenario": "app"
+   },
+   "dir": "app/freya/144hz/300",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "1000"
+   ],
+   "cell": {
+    "elements": 11228,
+    "framework": "freya",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 1000,
+    "scenario": "app"
+   },
+   "dir": "app/freya/144hz/1000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "1000"
+   ],
+   "cell": {
+    "elements": 11228,
+    "framework": "freya",
+    "hz": 60.0,
+    "part": "pacing",
+    "rows": 1000,
+    "scenario": "app"
+   },
+   "dir": "app/freya/60hz/1000",
+   "done": [
+    "startup",
+    "layout",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live"
+   ],
+   "errors": [],
+   "missed_refreshes": true,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "3000"
+   ],
+   "cell": {
+    "elements": 33228,
+    "framework": "freya",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 3000,
+    "scenario": "app"
+   },
+   "dir": "app/freya/144hz/3000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": true,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "3000"
+   ],
+   "cell": {
+    "elements": 33228,
+    "framework": "freya",
+    "hz": 60.0,
+    "part": "pacing",
+    "rows": 3000,
+    "scenario": "app"
+   },
+   "dir": "app/freya/60hz/3000",
+   "done": [
+    "startup",
+    "layout",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "10000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "floem",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 10000,
+    "scenario": "list"
+   },
+   "dir": "list/floem/144hz/10000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-row",
+    "click-sort",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "10000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "floem",
+    "hz": 60.0,
+    "part": "pacing",
+    "rows": 10000,
+    "scenario": "list"
+   },
+   "dir": "list/floem/60hz/10000",
+   "done": [
+    "startup",
+    "layout",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "1000000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "floem",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 1000000,
+    "scenario": "list"
+   },
+   "dir": "list/floem/144hz/1000000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-row",
+    "click-sort",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "list",
+    "--rows",
+    "1000000"
+   ],
+   "cell": {
+    "elements": null,
+    "framework": "floem",
+    "hz": 60.0,
+    "part": "pacing",
+    "rows": 1000000,
+    "scenario": "list"
+   },
+   "dir": "list/floem/60hz/1000000",
+   "done": [
+    "startup",
+    "layout",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "30"
+   ],
+   "cell": {
+    "elements": 558,
+    "framework": "floem",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 30,
+    "scenario": "app"
+   },
+   "dir": "app/floem/144hz/30",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll-wheel",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [
+    [
+     "scroll",
+     "the rows are shorter than the scroll"
+    ],
+    [
+     "scroll-fling",
+     "the rows are shorter than the scroll"
+    ]
+   ],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "300"
+   ],
+   "cell": {
+    "elements": 3528,
+    "framework": "floem",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 300,
+    "scenario": "app"
+   },
+   "dir": "app/floem/144hz/300",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": true,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "300"
+   ],
+   "cell": {
+    "elements": 3528,
+    "framework": "floem",
+    "hz": 60.0,
+    "part": "pacing",
+    "rows": 300,
+    "scenario": "app"
+   },
+   "dir": "app/floem/60hz/300",
+   "done": [
+    "startup",
+    "layout",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "1000"
+   ],
+   "cell": {
+    "elements": 11228,
+    "framework": "floem",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 1000,
+    "scenario": "app"
+   },
+   "dir": "app/floem/144hz/1000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": true,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "1000"
+   ],
+   "cell": {
+    "elements": 11228,
+    "framework": "floem",
+    "hz": 60.0,
+    "part": "pacing",
+    "rows": 1000,
+    "scenario": "app"
+   },
+   "dir": "app/floem/60hz/1000",
+   "done": [
+    "startup",
+    "layout",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live"
+   ],
+   "errors": [],
+   "missed_refreshes": false,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "3000"
+   ],
+   "cell": {
+    "elements": 33228,
+    "framework": "floem",
+    "hz": 144.0,
+    "part": "full",
+    "rows": 3000,
+    "scenario": "app"
+   },
+   "dir": "app/floem/144hz/3000",
+   "done": [
+    "startup",
+    "layout",
+    "idle",
+    "hover-nav",
+    "hover-row",
+    "click-compare",
+    "click-filter",
+    "click-sort",
+    "click-menu",
+    "menu-shot",
+    "key-search",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live",
+    "page-messages",
+    "to-messages",
+    "page-overview",
+    "key-type",
+    "resize-messages"
+   ],
+   "errors": [],
+   "missed_refreshes": true,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  },
+  {
+   "args": [
+    "--scenario",
+    "app",
+    "--rows",
+    "3000"
+   ],
+   "cell": {
+    "elements": 33228,
+    "framework": "floem",
+    "hz": 60.0,
+    "part": "pacing",
+    "rows": 3000,
+    "scenario": "app"
+   },
+   "dir": "app/floem/60hz/3000",
+   "done": [
+    "startup",
+    "layout",
+    "scroll",
+    "scroll-wheel",
+    "scroll-fling",
+    "resize",
+    "live"
+   ],
+   "errors": [],
+   "missed_refreshes": true,
+   "over_budget": false,
+   "skipped": [],
+   "stopped": null
+  }
+ ],
+ "effort": {
+  "hover_repeats": 10,
+  "iterations": 5,
+  "launches": 5,
+  "op_repeats": 6,
+  "retries": 0
+ },
+ "elements": {
+  "chrome": 228,
+  "per_row": 11
+ },
+ "format": 3,
+ "framework_versions": {
+  "floem": {
+   "crate": "floem",
+   "source": "crates.io",
+   "version": "0.3.0"
+  },
+  "freya": {
+   "crate": "freya",
+   "source": "crates.io",
+   "version": "0.6.0-alpha.6"
+  },
+  "gpui-kit": {
+   "crate": "gpui-kit",
+   "source": "crates.io",
+   "version": "1.2.0"
+  },
+  "gpui-kit-fast": {
+   "crate": "gpui-fast",
+   "source": "crates.io",
+   "version": "0.1.25"
+  },
+  "gpui-kit-tuned": {
+   "crate": "gpui-kit",
+   "source": "crates.io",
+   "version": "1.2.0"
+  },
+  "nsh-rs": {
+   "crate": "nsh-core",
+   "source": "git https://github.com/longbridge/nsh @ 7b4d3a7",
+   "version": "0.12.0"
+  }
+ },
+ "frameworks": [
+  "nsh",
+  "nsh-rs",
+  "gpui-kit",
+  "gpui-kit-tuned",
+  "gpui-kit-fast",
+  "mygo",
+  "freya",
+  "floem"
+ ],
+ "history": [
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "nsh"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app",
+    "list"
+   ],
+   "started_unix": 1798641397
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "nsh-rs"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app",
+    "list"
+   ],
+   "started_unix": 1798647630
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "gpui-kit"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "list"
+   ],
+   "started_unix": 1798654894
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "gpui-kit"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798655166
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "gpui-kit"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798655699
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "gpui-kit"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798656094
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "gpui-kit-tuned"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "list"
+   ],
+   "started_unix": 1798656512
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "gpui-kit-tuned"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798656783
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "gpui-kit-tuned"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798657315
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "gpui-kit-tuned"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798657706
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "gpui-kit-fast"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "list"
+   ],
+   "started_unix": 1798658115
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "gpui-kit-fast"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798658387
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "gpui-kit-fast"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798658939
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "gpui-kit-fast"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798659300
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "mygo"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "list"
+   ],
+   "started_unix": 1798659669
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "mygo"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798659952
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "mygo"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798660394
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "mygo"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798661027
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "freya"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "list"
+   ],
+   "started_unix": 1798661337
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "freya"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798661713
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "freya"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798662199
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "freya"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798662625
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "floem"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "list"
+   ],
+   "started_unix": 1798663051
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "floem"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798663421
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "floem"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798663947
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "floem"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bda74d9",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798664349
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "floem"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bfd73c4+dirty",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "list"
+   ],
+   "started_unix": 1798671347
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "floem"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bfd73c4+dirty",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798671468
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "freya"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bfd73c4+dirty",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798671836
+  },
+  {
+   "accessibility": false,
+   "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 0
+   },
+   "frameworks": [
+    "freya"
+   ],
+   "revisions": {
+    "fakeland": null,
+    "gui-bench": "bfd73c4+dirty",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+   },
+   "scenarios": [
+    "app"
+   ],
+   "started_unix": 1798672024
+  }
+ ],
+ "hz": {
+  "main": 144.0,
+  "slow": 60.0
+ },
+ "output": {
+  "height": 800,
+  "width": 1280
+ },
+ "revisions": {
+  "fakeland": null,
+  "gui-bench": "bda74d9",
+  "iceblink": null,
+  "zgui": null,
+  "zgui-compositor": null
+ },
+ "scenarios": [
+  "app",
+  "list"
+ ],
+ "scroll": {
+  "fling_velocity": 8000.0,
+  "glide_velocity": 800.0,
+  "seconds": 1.0,
+  "wheel_velocity": 200.0
+ },
+ "started_unix": 1798641397
+}

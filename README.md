@@ -93,7 +93,7 @@ Editions are other builds of an app:
 | gpui-kit-fast | GPUI Fast 0.1.25, with gpui-kit 1.2.0 |
 | dioxus-skia | Skia renderer |
 
-NSH has two columns, built from one NSH commit. The published data uses the NSH 0.11.0 release (tag `v0.11.0`, 2026-12-23):
+NSH has two columns, built from one NSH commit. The published data uses the NSH 0.12.0 release (tag `v0.12.0`, 2026-12-30):
 
 | Framework | Version | Renderer |
 |---|---|---|
