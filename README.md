@@ -246,8 +246,8 @@ text, which the page states in one sentence:
  "governor": "powersave"}
 ```
 
-`data/2026-12-09-macos-arm64/` (Apple M6) and `data/2026-12-29-macos-arm64/` (Apple M3, NSH 0.11.1 beside 0.11.0) are
-macOS runs, not runner runs, and not comparable with each other: [`macos/`](macos) measures the
+`data/2026-12-09-macos-arm64/` (Apple M6), `data/2026-12-29-macos-arm64/` (Apple M3, NSH 0.11.1 beside 0.11.0) and
+`data/2026-12-30-macos-arm64/` (Apple M6, NSH 0.12.0 beside 0.11.1) are macOS runs, not runner runs, and not comparable with each other: [`macos/`](macos) measures the
 time to the first on-screen window, memory, idle CPU and wakeups, and binary size, in
 `macos.csv`. Its `window_ms` is not the Linux `startup` (first content frame), so the two are
 not ranked side by side, and macOS has no response, scrolling, resize or animation numbers. The
