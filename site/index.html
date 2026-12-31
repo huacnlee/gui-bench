@@ -73,12 +73,8 @@
 
   <div class="controls">
     <div class="control">
-      <span class="label" id="size-app-label">App rows</span>
+      <span class="label" id="size-app-label">Rows</span>
       <div class="seg" id="size-app" role="radiogroup" aria-labelledby="size-app-label"></div>
-    </div>
-    <div class="control">
-      <span class="label" id="size-list-label">Virtual list rows</span>
-      <div class="seg" id="size-list" role="radiogroup" aria-labelledby="size-list-label"></div>
     </div>
     <div class="control">
       <span class="label" id="scale-label">Scale</span>
@@ -103,37 +99,35 @@
     <div class="tablewrap"><table id="table"></table></div>
   </section>
 
-  <section>
-    <h2>Notes</h2>
-    <ul class="notes">
-      <li><strong>nsh</strong> and <strong>nsh-rs</strong> are the same dashboard on the same NSH release. <strong>nsh</strong> is written in TSX, the way NSH apps are usually written (<a href="https://github.com/huacnlee/gui-bench/tree/main/apps/nsh"><code>apps/nsh</code></a>), and packaged with <code>nsh package</code>. <strong>nsh-rs</strong> is written in Rust against NSH's Rust API and runs on the Linux backend with no TSX layer (<a href="https://github.com/huacnlee/gui-bench/tree/main/apps/nsh-rs"><code>apps/nsh-rs</code></a>).</li>
-      <li><strong>gpui</strong>, <strong>gpui-tuned</strong> and <strong>gpui-fast</strong> measure GPUI. Their dashboard is built with <a href="https://github.com/longbridge/gpui-component">gpui-kit</a> components (<a href="https://github.com/huacnlee/gui-bench/tree/main/apps/gpui-kit"><code>apps/gpui-kit</code></a>; ids <code>gpui-kit*</code> in the run data). <strong>gpui-tuned</strong> is the same app with the sidebar, top bar, metric cards and orders embedded as <code>cached</code> views. <strong>gpui-fast</strong> is the same app on GPUI Fast.</li>
-      <li><strong>App rows</strong> and <strong>virtual list rows</strong> are two scenarios with different windows. The app is a whole dashboard that builds every order as a real element: 33,228 elements at 3,000 rows (NSH <a href="#nsh-culling">builds fewer</a>). The list is only the orders table in a virtual list, which builds the rows in and near the window. Most frameworks bring one; iced and Dioxus have none, so their apps do it by hand, and the Tauri app uses TanStack Virtual. So a framework can use less memory at 10,000 list rows than at 3,000 app rows: <a href="#same-rows">the same rows both ways</a>.</li>
-      <li>Response time is the median from the input to the finished frame (commit plus GPU), without the wait for the next refresh.</li>
-      <li>Compare the numbers within this page, not with the <a href="https://blog.zortax.de/posts/benchmarking-gui-frameworks">original article</a>; the run's README says how noisy its host was.</li>
-      <li>“skipped”: no value. The runner's budget rule (any response over 1&nbsp;s, or hover over 250&nbsp;ms) skipped the rest of the cell, or the step did not measure.</li>
-    </ul>
-    <ul class="notes" id="run"></ul>
+  <section id="virtual-list">
+    <h2>Virtual lists: 10,000 and 1,000,000 rows</h2>
+    <p class="section__lead">A separate test: only the orders table, in the virtual list the framework ships. The data has all the rows, but only those in and near the window are built (about 15 fit), so <strong>low memory here does not mean that a framework can build 10,000 rows in it</strong>. “no virtual list”: iced, Dioxus and Tauri ship none, so they have no number here.</p>
+    <div class="control">
+      <span class="label" id="size-list-label">Rows in the data</span>
+      <div class="seg" id="size-list" role="radiogroup" aria-labelledby="size-list-label"></div>
+    </div>
+    <p class="missing" id="list-over" hidden></p>
+    <div id="list-charts"></div>
   </section>
 
   <section id="same-rows">
-    <h2>The same rows, with and without a virtual list</h2>
-    <p class="section__lead">Without a virtual list, memory grows with the rows in every framework. The virtual list sizes above are low because only the rows in and near the window are built, by the framework's own virtual list or, in iced and Dioxus, by the app. Idle memory in MB:</p>
+    <h2>The same 10,000 rows, with and without a virtual list</h2>
+    <p class="section__lead">Without a virtual list, more rows always take more memory. Idle memory in MB:</p>
     <div class="tablewrap"><table class="rows">
         <thead>
-          <tr><th rowspan="2" scope="col">Framework</th><th colspan="2" scope="colgroup">Every row built (app)</th><th colspan="3" scope="colgroup">Virtual list (list)</th></tr>
+          <tr><th rowspan="2" scope="col">Framework</th><th colspan="2" scope="colgroup">Every row built</th><th colspan="3" scope="colgroup">Own virtual list</th></tr>
           <tr><th scope="col">3,000</th><th scope="col">10,000</th><th scope="col">3,000</th><th scope="col">10,000</th><th scope="col">1,000,000</th></tr>
         </thead>
         <tbody>
           <tr><th scope="row">nsh ¹</th><td>38</td><td>63</td><td>25</td><td>25</td><td>41</td></tr>
           <tr><th scope="row">nsh-rs ¹</th><td>33</td><td>58</td><td>21</td><td>21</td><td>36</td></tr>
-          <tr><th scope="row">dioxus</th><td>175</td><td>520</td><td>29</td><td>29</td><td>33</td></tr>
+          <tr><th scope="row">dioxus</th><td>175</td><td>520</td><td class="none" colspan="3">no virtual list</td></tr>
           <tr><th scope="row">egui</th><td>116</td><td>217</td><td>52</td><td>52</td><td>56</td></tr>
           <tr><th scope="row">floem</th><td>955</td><td>2,716</td><td>80</td><td>80</td><td>89</td></tr>
           <tr><th scope="row">freya</th><td>347</td><td>1,000</td><td>76</td><td>76</td><td>79</td></tr>
           <tr><th scope="row">gpui</th><td>268</td><td>714</td><td>65</td><td>65</td><td>69</td></tr>
           <tr><th scope="row">gpui-fast</th><td>217</td><td>605</td><td>66</td><td>66</td><td>70</td></tr>
-          <tr><th scope="row">iced</th><td>127</td><td>294</td><td>68</td><td>68</td><td>72</td></tr>
+          <tr><th scope="row">iced</th><td>127</td><td>294</td><td class="none" colspan="3">no virtual list</td></tr>
           <tr><th scope="row">mygo</th><td>76</td><td>139</td><td>65</td><td>65</td><td>69</td></tr>
           <tr><th scope="row">slint</th><td>2,638</td><td>–</td><td>134</td><td>134</td><td>138</td></tr>
           <tr><th scope="row">vizia</th><td>581</td><td>1,304</td><td>172</td><td>172</td><td>179</td></tr>
@@ -146,6 +140,19 @@
     </ul>
   </section>
 
+  <section>
+    <h2>Notes</h2>
+    <ul class="notes">
+      <li><strong>nsh</strong> and <strong>nsh-rs</strong> are the same dashboard on the same NSH release. <strong>nsh</strong> is written in TSX, the way NSH apps are usually written (<a href="https://github.com/huacnlee/gui-bench/tree/main/apps/nsh"><code>apps/nsh</code></a>), and packaged with <code>nsh package</code>. <strong>nsh-rs</strong> is written in Rust against NSH's Rust API and runs on the Linux backend with no TSX layer (<a href="https://github.com/huacnlee/gui-bench/tree/main/apps/nsh-rs"><code>apps/nsh-rs</code></a>).</li>
+      <li><strong>gpui</strong>, <strong>gpui-tuned</strong> and <strong>gpui-fast</strong> measure GPUI. Their dashboard is built with <a href="https://github.com/longbridge/gpui-component">gpui-kit</a> components (<a href="https://github.com/huacnlee/gui-bench/tree/main/apps/gpui-kit"><code>apps/gpui-kit</code></a>; ids <code>gpui-kit*</code> in the run data). <strong>gpui-tuned</strong> is the same app with the sidebar, top bar, metric cards and orders embedded as <code>cached</code> views. <strong>gpui-fast</strong> is the same app on GPUI Fast.</li>
+      <li>The charts and the table above show the whole dashboard, with every order as a real element: 33,228 elements at 3,000 rows (NSH <a href="#nsh-culling">builds fewer</a>). They stop at 3,000 rows. This run has 10,000 and 1,000,000 rows only <a href="#virtual-list">in a virtual list</a>, which is another test; <a href="#same-rows">10,000 rows all built</a> were measured on macOS.</li>
+      <li>Response time is the median from the input to the finished frame (commit plus GPU), without the wait for the next refresh.</li>
+      <li>Compare the numbers within this page, not with the <a href="https://blog.zortax.de/posts/benchmarking-gui-frameworks">original article</a>; the run's README says how noisy its host was.</li>
+      <li>“skipped”: no value. The runner's budget rule (any response over 1&nbsp;s, or hover over 250&nbsp;ms) skipped the rest of the cell, or the step did not measure.</li>
+    </ul>
+    <ul class="notes" id="run"></ul>
+  </section>
+
   <section id="nsh-culling">
     <h2>NSH's default scroll culling</h2>
     <p class="section__lead">Why the NSH columns are not ranked in the app scenario.</p>
@@ -153,7 +160,7 @@
       <li>Since v0.5.0, an NSH <code>Scroll</code> creates views only near the viewport, and an <code>Each</code> inside it leaves far rows as sized placeholders (<a href="https://github.com/longbridge/nsh/pull/1304">#1304</a>, <a href="https://github.com/longbridge/nsh/pull/1312">#1312</a>). It is on by default and is how NSH avoids large view trees; it is not a benchmark switch. At 3,000 rows NSH builds about 32 rows.</li>
       <li>The NSH apps hand all 3,000 rows to <code>Each</code> (TSX) or the Rust list, like every other app. NSH runs here exactly as shipped.</li>
       <li>We read the source of every other engine in GUI Bench. None skips <strong>creating and laying out</strong> off-screen rows. Most skip <strong>drawing</strong> them: egui, iced, floem, vizia, freya, Slint, Dioxus (Blitz), Tauri (WebKit), zgui, Rune and MyGo skip paint for rows outside the scroll area; GPUI drops clipped primitives after paint (GPUI Fast also reuses painted tiles while scrolling); Qt Quick only clips on the GPU. Flutter and lorelei, not in this run, also build every row and skip only drawing.</li>
-      <li>Most of them offer the saving NSH makes as an opt-in virtual list or lazy builder (for example <code>ScrollArea::show_rows</code>, <code>ListView</code>, <code>uniform_list</code>, CSS <code>content-visibility</code>); iced and Dioxus have none, and their apps window the rows themselves. The <em>list</em> sizes use those, so they compare like for like; the <em>app</em> sizes ask for real elements, so NSH does less work there.</li>
+      <li>Most of them offer the saving NSH makes as an opt-in virtual list or lazy builder (for example <code>ScrollArea::show_rows</code>, <code>ListView</code>, <code>uniform_list</code>); iced, Dioxus and Tauri have no virtual list. The <a href="#virtual-list">virtual list test</a> uses those, so it compares like for like; the <em>app</em> sizes ask for real elements, so NSH does less work there.</li>
       <li>Per-engine table with source links, method and timeline: <a href="https://github.com/huacnlee/gui-bench/blob/main/NSH-CULLING.md">NSH-CULLING.md</a>.</li>
     </ul>
   </section>

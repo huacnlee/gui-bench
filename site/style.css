@@ -222,6 +222,10 @@ tbody td.worst { color: var(--worst); background: color-mix(in srgb, var(--worst
 .rows { max-width: 880px; margin-top: 14px; }
 .rows thead tr:last-child th:first-child { padding-left: 6px; text-align: right; }
 .rows tbody th { font-weight: 400; }
+.rows thead th[colspan] { text-align: center; }
+.rows .none { text-align: center; color: var(--text-3); font-style: italic; }
+#virtual-list .control { margin: 14px 0; }
+#virtual-list .section__lead { max-width: 880px; }
 
 .notes { color: var(--text-2); padding-left: 18px; max-width: 880px; margin: 12px 0 0; }
 .notes li { margin-bottom: 6px; }
