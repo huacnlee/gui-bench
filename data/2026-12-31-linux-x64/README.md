@@ -15,6 +15,10 @@
   conditions, and with 0.12.0 compiled on this host: [2026-12-31-linux-x64-nsh](../2026-12-31-linux-x64-nsh/README.md).
 - `gpui-kit-fast`: menu clicks in the app scenario time out, so its later steps are skipped, as in the earlier runs.
 - No failed measurement.
+- The CPU has two kinds of cores, and the runner does not choose one. A frame that lands on a small core takes about 1.4 to 1.6 times as long, so one
+  round can differ by that much from the next. gpui-kit 1.2.0 and gpui-fast 0.1.25 look slower here than in the 2026-12-24 run for that reason:
+  measured beside 1.1.0 and 0.1.24 on the same day, first frame, hover and sort take the same time on the same kind of core, and the instruction
+  counts are equal within 0.1%.
 
 ## Cells measured twice
 
