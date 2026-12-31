@@ -94,7 +94,7 @@ impl View {
             View::Baseline => {
                 "What a small app costs: startup, memory, work at rest, hover response, binary size"
             }
-            View::List => "The virtual list at 10,000 and 1,000,000 rows",
+            View::List => "The virtual list at up to 1,000,000 rows",
             View::Compare => "One framework or run against another, every metric",
             View::Explore => "Any metric against any other",
             View::Runs => "Every run with its provenance, and the differences of two runs",

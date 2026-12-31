@@ -108,12 +108,42 @@
     <ul class="notes">
       <li><strong>nsh</strong> and <strong>nsh-rs</strong> are the same dashboard on the same NSH release. <strong>nsh</strong> is written in TSX, the way NSH apps are usually written (<a href="https://github.com/huacnlee/gui-bench/tree/main/apps/nsh"><code>apps/nsh</code></a>), and packaged with <code>nsh package</code>. <strong>nsh-rs</strong> is written in Rust against NSH's Rust API and runs on the Linux backend with no TSX layer (<a href="https://github.com/huacnlee/gui-bench/tree/main/apps/nsh-rs"><code>apps/nsh-rs</code></a>).</li>
       <li><strong>gpui</strong>, <strong>gpui-tuned</strong> and <strong>gpui-fast</strong> measure GPUI. Their dashboard is built with <a href="https://github.com/longbridge/gpui-component">gpui-kit</a> components (<a href="https://github.com/huacnlee/gui-bench/tree/main/apps/gpui-kit"><code>apps/gpui-kit</code></a>; ids <code>gpui-kit*</code> in the run data). <strong>gpui-tuned</strong> is the same app with the sidebar, top bar, metric cards and orders embedded as <code>cached</code> views. <strong>gpui-fast</strong> is the same app on GPUI Fast.</li>
-      <li><strong>App rows</strong> and <strong>virtual list rows</strong> are two scenarios with different windows. The app is a whole dashboard that asks for every order as a real element: 33,228 elements at 3,000 rows (NSH <a href="#nsh-culling">builds fewer</a>). The list is only the orders table, and builds just the rows in and near the window, at 10,000 rows as at 1,000,000. A framework can therefore use less memory at 10,000 list rows than at 3,000 app rows. Between the two list sizes the data itself grows by one index per row, about 4&nbsp;MB per million rows in most apps. Most frameworks add 3 to 5&nbsp;MB there; Rune (110&nbsp;MB), Tauri (36), NSH (17 in TSX, 13 in Rust) and Flutter (10) add more.</li>
+      <li><strong>App rows</strong> and <strong>virtual list rows</strong> are two scenarios with different windows. The app is a whole dashboard that builds every order as a real element: 33,228 elements at 3,000 rows (NSH <a href="#nsh-culling">builds fewer</a>). The list is only the orders table in a virtual list, which builds the rows in and near the window. Most frameworks bring one; iced and Dioxus have none, so their apps do it by hand, and the Tauri app uses TanStack Virtual. So a framework can use less memory at 10,000 list rows than at 3,000 app rows: <a href="#same-rows">the same rows both ways</a>.</li>
       <li>Response time is the median from the input to the finished frame (commit plus GPU), without the wait for the next refresh.</li>
       <li>Compare the numbers within this page, not with the <a href="https://blog.zortax.de/posts/benchmarking-gui-frameworks">original article</a>; the run's README says how noisy its host was.</li>
       <li>“skipped”: no value. The runner's budget rule (any response over 1&nbsp;s, or hover over 250&nbsp;ms) skipped the rest of the cell, or the step did not measure.</li>
     </ul>
     <ul class="notes" id="run"></ul>
+  </section>
+
+  <section id="same-rows">
+    <h2>The same rows, with and without a virtual list</h2>
+    <p class="section__lead">Without a virtual list, memory grows with the rows in every framework. The virtual list sizes above are low because only the rows in and near the window are built, by the framework's own virtual list or, in iced and Dioxus, by the app. Idle memory in MB:</p>
+    <div class="tablewrap"><table class="rows">
+        <thead>
+          <tr><th rowspan="2" scope="col">Framework</th><th colspan="2" scope="colgroup">Every row built (app)</th><th colspan="3" scope="colgroup">Virtual list (list)</th></tr>
+          <tr><th scope="col">3,000</th><th scope="col">10,000</th><th scope="col">3,000</th><th scope="col">10,000</th><th scope="col">1,000,000</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">nsh ¹</th><td>38</td><td>63</td><td>25</td><td>25</td><td>41</td></tr>
+          <tr><th scope="row">nsh-rs ¹</th><td>33</td><td>58</td><td>21</td><td>21</td><td>36</td></tr>
+          <tr><th scope="row">dioxus</th><td>175</td><td>520</td><td>29</td><td>29</td><td>33</td></tr>
+          <tr><th scope="row">egui</th><td>116</td><td>217</td><td>52</td><td>52</td><td>56</td></tr>
+          <tr><th scope="row">floem</th><td>955</td><td>2,716</td><td>80</td><td>80</td><td>89</td></tr>
+          <tr><th scope="row">freya</th><td>347</td><td>1,000</td><td>76</td><td>76</td><td>79</td></tr>
+          <tr><th scope="row">gpui</th><td>268</td><td>714</td><td>65</td><td>65</td><td>69</td></tr>
+          <tr><th scope="row">gpui-fast</th><td>217</td><td>605</td><td>66</td><td>66</td><td>70</td></tr>
+          <tr><th scope="row">iced</th><td>127</td><td>294</td><td>68</td><td>68</td><td>72</td></tr>
+          <tr><th scope="row">mygo</th><td>76</td><td>139</td><td>65</td><td>65</td><td>69</td></tr>
+          <tr><th scope="row">slint</th><td>2,638</td><td>–</td><td>134</td><td>134</td><td>138</td></tr>
+          <tr><th scope="row">vizia</th><td>581</td><td>1,304</td><td>172</td><td>172</td><td>179</td></tr>
+          <tr><th scope="row">zgui</th><td>304</td><td>836</td><td>77</td><td>79</td><td>82</td></tr>
+        </tbody>
+    </table></div>
+    <ul class="notes">
+      <li>¹ NSH does not build every row in the app: it stays low there too, because it culls off-screen rows by default and keeps only a placeholder for each (<a href="#nsh-culling">below</a>). Slint was not run with 10,000 real rows: at 3,000 it takes 2.6&nbsp;GB.</li>
+      <li>Measured on macOS (Apple M6) as physical footprint, so compare these numbers only with each other, not with the Linux RSS above. <a href="https://github.com/huacnlee/gui-bench/tree/main/data/2026-12-31-macos-arm64-rows">Method and data</a>.</li>
+    </ul>
   </section>
 
   <section id="nsh-culling">

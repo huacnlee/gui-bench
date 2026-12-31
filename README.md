@@ -28,13 +28,32 @@ with it:
 |---|---|---|---|---|
 | elements | 558 | 3,528 | 11,228 | 33,228 |
 
-**`list`** is the same order rows in the framework's virtual list, with 10,000
-and 1,000,000 rows.
+**`list`** is the same order rows in the framework's virtual list, with 3,000,
+10,000 and 1,000,000 rows. iced and Dioxus have no virtual list, so their apps
+build only the visible rows by hand ([IDIOMS.md](IDIOMS.md#parts-built-by-hand)).
 
-The two are different windows, so their sizes are not one series. A virtual list builds only the
-rows in and near the window: most frameworks use less memory at 10,000 list rows than at 3,000
-app rows. The step from 10,000 to 1,000,000 adds 3 to 5 MB in most of them, about the size of the
-row indices (4 bytes a row in most apps); Rune, Tauri, NSH and Flutter add 10 MB or more.
+The two are different windows, so their sizes are not one series: most frameworks use less memory at
+10,000 list rows than at 3,000 app rows, because a virtual list builds only the rows in and near the
+window. At the same row count, idle memory in MB on macOS
+([data](data/2026-12-31-macos-arm64-rows/README.md)):
+
+| Framework | 3,000 rows, all | 10,000 rows, all | 3,000 rows, list | 10,000 rows, list | 1,000,000 rows, list |
+|---|---:|---:|---:|---:|---:|
+| nsh ¹ | 38 | 63 | 25 | 25 | 41 |
+| nsh-rs ¹ | 33 | 58 | 21 | 21 | 36 |
+| dioxus | 175 | 520 | 29 | 29 | 33 |
+| egui | 116 | 217 | 52 | 52 | 56 |
+| floem | 955 | 2,716 | 80 | 80 | 89 |
+| freya | 347 | 1,000 | 76 | 76 | 79 |
+| gpui | 268 | 714 | 65 | 65 | 69 |
+| gpui-fast | 217 | 605 | 66 | 66 | 70 |
+| iced | 127 | 294 | 68 | 68 | 72 |
+| mygo | 76 | 139 | 65 | 65 | 69 |
+| slint | 2,638 | not run | 134 | 134 | 138 |
+| vizia | 581 | 1,304 | 172 | 172 | 179 |
+| zgui | 304 | 836 | 77 | 79 | 82 |
+
+¹ NSH [culls](#nsh-content-culling) off-screen rows in the `app` scenario by default.
 
 Each cell runs at 144 Hz and takes these steps:
 
@@ -153,7 +172,7 @@ For that second question, compare frameworks this way:
   caching, lazy views. Disclose which mechanisms each entry uses next to its numbers.
 - Sorting, filtering and search must still cover the whole data set, not only the visible rows.
 
-The `list` scenario (10,000 and 1,000,000 rows in each framework's virtual list) is closest to
+The `list` scenario (3,000, 10,000 and 1,000,000 rows in each framework's virtual list) is closest to
 this today. NSH's `app` numbers with culling on are a data point of this kind, not of a
 full-tree comparison. What each supports:
 
@@ -166,8 +185,8 @@ The other apps were checked against the same rule: each builds every order row a
 card in the `app` scenario, and the only app-side reuse is the two `tuned` editions listed
 below. NSH is the only framework here whose engine skips building off-screen rows.
 
-The comparison page also shows the `list` scenario (10,000 and 1,000,000 rows) for every
-framework. Cells over the response budget keep their measured steps; for example NSH TSX sorts
+The comparison page also shows the `list` sizes of its run for every framework (3,000 rows from
+the next full Linux run on). Cells over the response budget keep their measured steps; for example NSH TSX sorts
 1,000,000 rows in about 1.1 s, the slowest of all frameworks.
 
 The tuned editions run by default; the last two run by name or with
@@ -242,7 +261,7 @@ response figures use the forward click.
 | `smoothness.png` | slowest frames and missed refreshes against elements |
 | `timelines.png` | a fling, frame by frame |
 | `baseline.png` | startup, memory, idle CPU, hover and binary size (of the size build, if built) of the small app |
-| `list.png` | the virtual list at both sizes |
+| `list.png` | the virtual list at each size |
 
 The [explorer](explorer/README.md) is a web app over the same data.
 

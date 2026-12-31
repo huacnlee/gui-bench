@@ -77,7 +77,7 @@ pub fn ListView() -> impl IntoView {
         <div class="gx-view">
             <ViewHead
                 title="List"
-                text="The order rows of the app in the framework's virtual list, with 10,000 and 1,000,000 rows of data, of which only the visible ones exist. A fling brings many new rows into view per frame. Hollow dots: the framework has no virtual list, so the app builds one by hand."
+                text="The order rows of the app in the framework's virtual list, with up to 1,000,000 rows of data, of which only the visible ones exist. A fling brings many new rows into view per frame. Hollow dots: the framework has no virtual list, so the app builds one by hand."
             />
             <RunView view={move |o: Arc<RunOverview>| view! { <Body overview=o/> }}/>
         </div>

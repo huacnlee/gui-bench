@@ -35,11 +35,11 @@ CULLING_NOTE = (
 # The two scenarios are different windows, so a value may fall from 3,000 app rows to 10,000 list
 # rows. Every list size says so, because read as one series it looks like a measurement error.
 LIST_NOTE = (
-    "The list sizes show another window than the app sizes: only the orders table, in each "
-    "framework's virtual list, which builds just the rows in and near the window (about 15 fit). "
-    "Every framework but NSH therefore uses less memory here than at 3,000 app rows, where it "
-    "builds all 33,228 elements. Compare list sizes only with each other. The list measures "
-    "startup, idle, hover, sort and scroll only."
+    "The list sizes show another window than the app sizes: only the orders table, in a virtual "
+    "list, which builds just the rows in and near the window (about 15 fit). "
+    "In most frameworks memory is therefore lower than at 3,000 app rows, where every one but NSH builds all of them. "
+    "Compare list sizes only with each other. The list measures startup, idle, hover, sort and "
+    "scroll only."
 )
 METRIC_NOTES = {
     "idle_rss": "App sizes grow with the elements a framework builds; list sizes build only the "
@@ -180,6 +180,7 @@ def build(run):
                 "note": LIST_NOTE
                         + (f" Over the response budget (a response over 1 s), measured and shown: "
                            f"{', '.join(LABELS.get(fw, fw) for fw in over_fw)}." if over_fw else ""),
+                "diagnostic": "#same-rows",
                 "values": values,
                 "noisy": {k: v for k, v in noisy.items() if v},
             }
