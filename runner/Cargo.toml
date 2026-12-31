@@ -17,7 +17,7 @@ fakeland = { version = "0.1.0", git = "https://github.com/zortax/fakeland", bran
 fakeland-bench = { version = "0.1.0", git = "https://github.com/zortax/fakeland", branch = "main" }
 fakeland-trace = { version = "0.1.0", git = "https://github.com/zortax/fakeland", branch = "main" }
 fakeland-types = { version = "0.1.0", git = "https://github.com/zortax/fakeland", branch = "main" }
-rustix = { version = "1.1.6", features = ["process"] }
+rustix = { version = "1.1.6", features = ["process", "thread"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 

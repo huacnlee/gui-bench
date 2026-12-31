@@ -9,6 +9,7 @@
 //! run, or grows it: cells outside the new matrix stay in the index.
 
 mod cell;
+mod cpus;
 mod dashboard;
 mod frameworks;
 mod index;
@@ -26,6 +27,7 @@ use clap::Parser;
 use serde_json::Value;
 
 use crate::cell::CellOutcome;
+use crate::cpus::Cpus;
 use crate::frameworks::Framework;
 use crate::index::{Index, Invocation};
 use crate::scenarios::{Cell, Effort, Kind, MAIN_HZ, Part, SLOW_HZ};
@@ -86,6 +88,11 @@ struct Args {
     /// they do while an assistive technology runs. Off by default, as on a desktop without one.
     #[arg(long)]
     a11y: bool,
+    /// The CPUs the compositor and the apps run on, such as 0-7. On a host with two kinds of
+    /// cores, name the fast ones: `/sys/devices/cpu_core/cpus` lists them on Intel. The default
+    /// is every CPU, which leaves the kind of core to the scheduler.
+    #[arg(long)]
+    cpus: Option<Cpus>,
     /// Leave `results/latest` as it is.
     #[arg(long)]
     keep_latest: bool,
@@ -97,6 +104,9 @@ struct Args {
 fn main() -> anyhow::Result<()> {
     let mut args = Args::parse();
     limits::raise_open_files();
+    if let Some(cpus) = args.cpus {
+        cpus.pin()?;
+    }
     if check_host(args.allow_noisy_host)? {
         args.retries = 0;
     }
@@ -145,9 +155,6 @@ fn main() -> anyhow::Result<()> {
         .clone()
         .unwrap_or_else(|| root.join("results").join(format!("run-{stamp}")));
     std::fs::create_dir_all(&run_dir)?;
-    if !args.keep_latest {
-        link_latest(&root, &run_dir);
-    }
 
     let invocation = Invocation {
         scenarios: &args.scenarios,
@@ -155,8 +162,13 @@ fn main() -> anyhow::Result<()> {
         effort,
         started_unix: stamp,
         a11y: args.a11y,
+        cpus: Cpus::current()?.to_string(),
+        pinned: args.cpus.is_some(),
     };
-    let run_index = Index::new(&run_dir, &invocation, args.resume);
+    let run_index = Index::new(&run_dir, &invocation, args.resume)?;
+    if !args.keep_latest {
+        link_latest(&root, &run_dir);
+    }
     let mut run = Run {
         args: &args,
         effort,

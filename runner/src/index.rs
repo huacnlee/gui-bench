@@ -6,6 +6,7 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+use anyhow::bail;
 use serde_json::{Value, json};
 
 use crate::frameworks::Framework;
@@ -23,6 +24,8 @@ pub struct Index {
     frameworks: Vec<String>,
     effort: Effort,
     a11y: bool,
+    /// The CPUs of every cell. `None` when an earlier part of the run does not say.
+    cpus: Option<String>,
     history: Vec<Value>,
     /// The cells of the earlier index.
     kept: Vec<Value>,
@@ -36,12 +39,16 @@ pub struct Invocation<'a> {
     pub started_unix: u64,
     /// The sessions run an accessibility bus.
     pub a11y: bool,
+    /// The CPUs the compositor and the apps may use.
+    pub cpus: String,
+    /// `--cpus` names them.
+    pub pinned: bool,
 }
 
 impl Index {
     /// Starts the index of `run_dir`. With `resume`, it reads the earlier index and keeps its
-    /// cells.
-    pub fn new(run_dir: &Path, run: &Invocation<'_>, resume: bool) -> Self {
+    /// cells. A run stays on one set of CPUs, since cells from different cores do not compare.
+    pub fn new(run_dir: &Path, run: &Invocation<'_>, resume: bool) -> anyhow::Result<Self> {
         let path = run_dir.join("run.json");
         let invocation = json!({
             "started_unix": run.started_unix,
@@ -49,6 +56,7 @@ impl Index {
             "frameworks": run.frameworks,
             "effort": run.effort,
             "accessibility": run.a11y,
+            "cpus": run.cpus,
             "revisions": revisions(),
         });
         let mut index = Self {
@@ -58,6 +66,7 @@ impl Index {
             frameworks: run.frameworks.to_vec(),
             effort: run.effort,
             a11y: run.a11y,
+            cpus: Some(run.cpus.clone()),
             history: Vec::new(),
             kept: Vec::new(),
         };
@@ -66,10 +75,23 @@ impl Index {
             .flatten()
             .and_then(|text| serde_json::from_str::<Value>(&text).ok());
         if let Some(earlier) = earlier {
+            match earlier["cpus"].as_str() {
+                Some(cpus) if cpus != run.cpus => {
+                    bail!(
+                        "the run used CPUs {cpus}, not {}; pass --cpus {cpus}",
+                        run.cpus
+                    )
+                }
+                Some(_) => {}
+                None if run.pinned => {
+                    bail!("the run does not record its CPUs; resume it without --cpus")
+                }
+                None => index.cpus = None,
+            }
             index.merge(&earlier);
         }
         index.history.push(invocation);
-        index
+        Ok(index)
     }
 
     /// Takes the start, the names, the history and the cells of an earlier index.
@@ -110,6 +132,7 @@ impl Index {
             "frameworks": self.frameworks,
             "effort": self.effort,
             "accessibility": self.a11y,
+            "cpus": self.cpus,
             "output": { "width": dashboard::OUTPUT.0, "height": dashboard::OUTPUT.1 },
             "hz": { "main": scenarios::MAIN_HZ, "slow": scenarios::SLOW_HZ },
             "scroll": {

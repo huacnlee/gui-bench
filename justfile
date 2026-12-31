@@ -107,5 +107,6 @@ image-push: image
 # Check the runner, and run the tests of the shared app code in one app.
 check:
     cd runner && cargo fmt --check
-    cd runner && cargo clippy -- -D warnings
+    cd runner && cargo clippy --all-targets -- -D warnings
+    cd runner && cargo test -q
     cd apps/egui && cargo test --release -q

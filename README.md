@@ -196,6 +196,13 @@ just image-push   # build it and push it to ghcr.io/zortax/gui-bench
 `--scenarios app --frameworks zgui,egui --rows 300,3000`. `--resume --out
 results/<run>` continues or extends a run.
 
+On a host with two kinds of cores, such as Intel's P and E cores, `--cpus 0-7` keeps the
+compositor and the apps on the CPUs it names. Without it the scheduler picks the kind of core for
+every launch, and the same app answers faster or slower from run to run. A framework that spreads
+its work over many threads then has only these cores for them. `run.json` records the CPUs of a
+run as `cpus`, and `--resume` refuses to mix two sets. Mesa's shader and disk cache threads set
+their own CPUs, so they still run on every core.
+
 `just build-min` builds each app with `opt-level = "z"`, fat LTO, one codegen
 unit, `panic = "abort"`, no symbols and a size-optimized standard library
 (nightly, `rust-src`). The benchmarks never run these builds; a run records
