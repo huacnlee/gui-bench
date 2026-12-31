@@ -1,13 +1,17 @@
 // Renders the comparison page from `data.json`, which `plots/site.py` writes from the newest run in
 // `data/`: the theme switch, the one-line verdict, one bar chart per metric,
-// the full table and the run notes. Size and scale live in the URL.
+// the full table, the virtual list charts and the run notes. Sizes and scale live in the URL.
 (async () => {
   const B = await (await fetch("data.json", { cache: "no-cache" })).json();
   const NS = "http://www.w3.org/2000/svg";
   const params = new URLSearchParams(location.search);
-  const largest = Object.keys(B.sizes).filter((k) => B.sizes[k].scenario !== "list").at(-1);
+  const sizesOf = (scenario) => Object.keys(B.sizes).filter((k) => B.sizes[k].scenario === scenario);
+  const pick = (scenario, ...wanted) => wanted.find((k) => sizesOf(scenario).includes(k));
+  // The app and list sizes are different windows, so each has its own control and charts.
+  // Older links hold a list size in `size`.
   const state = {
-    size: B.sizes[params.get("size")] ? params.get("size") : largest,
+    size: pick("app", params.get("size")) || sizesOf("app").at(-1),
+    list: pick("list", params.get("list"), params.get("size"), "list-10000") || sizesOf("list")[0],
     scale: params.get("scale") === "log" ? "log" : "linear",
   };
   const name = (fw) => (B.labels && B.labels[fw]) || fw;
@@ -43,10 +47,13 @@
     apply();
   }
 
-  function sorted(metric) {
-    const vals = B.sizes[state.size].values[metric.id];
+  // Whether the framework ships no virtual list, so a list size has no number of its own for it.
+  const noList = (fw, size) => (B.sizes[size].no_virtual_list || []).includes(fw);
+
+  function sorted(metric, size) {
+    const vals = B.sizes[size].values[metric.id];
     const dir = metric.better === "lower" ? 1 : -1;
-    return B.frameworks.map((fw, i) => ({ fw, v: vals[i] })).sort((a, b) => {
+    return B.frameworks.map((fw, i) => ({ fw, v: noList(fw, size) ? null : vals[i] })).sort((a, b) => {
       if (a.v == null) return b.v == null ? 0 : 1;
       if (b.v == null) return -1;
       return dir * (a.v - b.v);
@@ -54,8 +61,8 @@
   }
 
   // Competition ranking among the frameworks that ran the step: ties share the better rank.
-  function rankOf(metric, fw) {
-    const rows = sorted(metric).filter((r) => r.v != null);
+  function rankOf(metric, fw, size) {
+    const rows = sorted(metric, size).filter((r) => r.v != null);
     const me = rows.find((r) => r.fw === fw);
     if (!me) return null;
     const better = rows.filter((r) => (metric.better === "lower" ? r.v < me.v : r.v > me.v)).length;
@@ -76,8 +83,9 @@
     return e;
   }
 
-  function barChart(metric, W) {
-    const rows = sorted(metric);
+  function barChart(metric, size, W) {
+    const rows = sorted(metric, size);
+    const missing = (fw) => noList(fw, size) ? "no virtual list" : "skipped";
     const labelW = 104, valueW = 56, rowH = 19, barH = 12;
     const plotW = W - labelW - valueW;
     const present = rows.filter((r) => r.v != null).map((r) => r.v);
@@ -96,16 +104,16 @@
     const svg = el("svg", {
       viewBox: `0 0 ${W} ${H}`, height: H, role: "img",
       "aria-label": `${metric.label} in ${metric.unit}, ${metric.better} is better. ` +
-        rows.map((r) => `${name(r.fw)} ${fmt(r.v, metric.unit)}`).join(", "),
+        rows.map((r) => `${name(r.fw)} ${r.v == null ? missing(r.fw) : fmt(r.v, metric.unit)}`).join(", "),
     });
     rows.forEach((r, i) => {
       const y = i * rowH;
       const kind = r.fw === "nsh" ? " nsh tsx" : r.fw === "nsh-rs" ? " nsh rs" : "";
       const g = el("g", { class: `fw${kind}` });
-      g.append(el("title", {}, `${name(r.fw)}: ${fmt(r.v, metric.unit)}`));
+      g.append(el("title", {}, `${name(r.fw)}: ${r.v == null ? missing(r.fw) : fmt(r.v, metric.unit)}`));
       g.append(el("text", { x: labelW - 10, y: y + rowH / 2 + 4, "text-anchor": "end" }, name(r.fw)));
       if (r.v == null) {
-        g.append(el("text", { class: "skipped", x: labelW + 6, y: y + rowH / 2 + 4 }, "skipped"));
+        g.append(el("text", { class: "skipped", x: labelW + 6, y: y + rowH / 2 + 4 }, missing(r.fw)));
       } else {
         const w = x(r.v);
         const by = y + (rowH - barH) / 2;
@@ -136,10 +144,9 @@
   }
 
   function renderControls() {
-    // One control per scenario: the app and list sizes are different windows, not one series.
-    for (const scenario of ["app", "list"]) {
-      const sizes = Object.entries(B.sizes).filter(([, s]) => s.scenario === scenario);
-      seg(`size-${scenario}`, sizes.map(([k, s]) => [k, s.tab || s.short, s.label]), state.size, "size");
+    for (const [scenario, key] of [["app", "size"], ["list", "list"]]) {
+      const sizes = sizesOf(scenario).map((k) => [k, B.sizes[k].tab, B.sizes[k].label]);
+      seg(`size-${scenario}`, sizes, state[key], key);
     }
     seg("scale", [["linear", "Linear"], ["log", "Log"]], state.scale, "scale");
   }
@@ -148,7 +155,7 @@
 
   // One sentence from the data: where nsh comes first at the selected size.
   function renderVerdict() {
-    const ranked = B.metrics.map((m) => rankOf(m, "nsh")).filter(Boolean);
+    const ranked = B.metrics.map((m) => rankOf(m, "nsh", state.size)).filter(Boolean);
     const first = ranked.filter((r) => r.rank === 1).length;
     const top3 = ranked.filter((r) => r.rank <= 3).length;
     const size = B.sizes[state.size];
@@ -165,7 +172,7 @@
   // Says which metrics have no nsh value at the selected size, and why.
   function renderMissing() {
     const size = B.sizes[state.size];
-    const missing = B.metrics.filter((m) => !rankOf(m, "nsh"));
+    const missing = B.metrics.filter((m) => !rankOf(m, "nsh", state.size));
     const note = document.getElementById("missing");
     const text = size.note ||
       (missing.length ? `No nsh value for ${missing.length} of the ${B.metrics.length} metrics at this size: ` +
@@ -180,29 +187,40 @@
     }
   }
 
+  function chartGrid(metrics, size, prefix) {
+    const grid = html("div", "grid");
+    // Up to four in a row; larger groups go three to a row, and a short last row stretches.
+    grid.style.setProperty("--cols", metrics.length <= 4 ? metrics.length : 3);
+    for (const m of metrics) {
+      const card = html("article", "card chart");
+      card.id = `${prefix}-${m.id}`;
+      card.dataset.metric = m.id;
+      card.dataset.size = size;
+      card.append(
+        html("h3", "", m.label),
+        html("div", "chart__sub", `${m.unit} · ${m.better} is better${state.scale === "log" ? " · log scale" : ""}`),
+      );
+      if (m.note && B.sizes[size].scenario === "app") card.append(html("p", "chart__note", m.note));
+      grid.append(card);
+    }
+    return grid;
+  }
+
   function renderCharts() {
     const groups = [...new Set(B.metrics.map((m) => m.group))];
     document.getElementById("groups").replaceChildren(...groups.map((g) => {
       const section = html("section");
       section.append(html("h2", "", g));
-      const grid = html("div", "grid");
-      const metrics = B.metrics.filter((m) => m.group === g);
-      // Up to four in a row; larger groups go three to a row, and a short last row stretches.
-      grid.style.setProperty("--cols", metrics.length <= 4 ? metrics.length : 3);
-      for (const m of metrics) {
-        const card = html("article", "card chart");
-        card.id = `m-${m.id}`;
-        card.dataset.metric = m.id;
-        card.append(
-          html("h3", "", m.label),
-          html("div", "chart__sub", `${m.unit} · ${m.better} is better${state.scale === "log" ? " · log scale" : ""}`),
-        );
-        if (m.note) card.append(html("p", "chart__note", m.note));
-        grid.append(card);
-      }
-      section.append(grid);
+      section.append(chartGrid(B.metrics.filter((m) => m.group === g), state.size, "m"));
       return section;
     }));
+    const over = B.sizes[state.list].over_budget || [];
+    const overNote = document.getElementById("list-over");
+    overNote.hidden = !over.length;
+    overNote.textContent = `Over the response budget (a response over 1 s), measured and shown: ${over.map(name).join(", ")}.`;
+    // The list has no menu, search, page or live step: only the metrics it measured.
+    const listed = B.metrics.filter((m) => B.sizes[state.list].values[m.id].some((v) => v != null));
+    document.getElementById("list-charts").replaceChildren(chartGrid(listed, state.list, "list"));
     drawCharts();
   }
 
@@ -210,7 +228,7 @@
   function drawCharts() {
     for (const card of document.querySelectorAll(".chart[data-metric]")) {
       const m = B.metrics.find((m) => m.id === card.dataset.metric);
-      const svg = barChart(m, Math.max(220, card.clientWidth - 32));
+      const svg = barChart(m, card.dataset.size, Math.max(220, card.clientWidth - 32));
       const old = card.querySelector("svg");
       if (old) old.replaceWith(svg);
       else card.querySelector(".chart__sub").after(svg);
@@ -301,7 +319,7 @@
 
   function set(patch) {
     Object.assign(state, patch);
-    const q = new URLSearchParams({ size: state.size, scale: state.scale });
+    const q = new URLSearchParams({ size: state.size, list: state.list, scale: state.scale });
     history.replaceState(null, "", `?${q}`);
     render();
   }

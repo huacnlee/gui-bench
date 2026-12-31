@@ -41,19 +41,21 @@ window. At the same row count, idle memory in MB on macOS
 |---|---:|---:|---:|---:|---:|
 | nsh ¹ | 38 | 63 | 25 | 25 | 41 |
 | nsh-rs ¹ | 33 | 58 | 21 | 21 | 36 |
-| dioxus | 175 | 520 | 29 | 29 | 33 |
+| dioxus | 175 | 520 | no virtual list ² | no virtual list ² | no virtual list ² |
 | egui | 116 | 217 | 52 | 52 | 56 |
 | floem | 955 | 2,716 | 80 | 80 | 89 |
 | freya | 347 | 1,000 | 76 | 76 | 79 |
 | gpui | 268 | 714 | 65 | 65 | 69 |
 | gpui-fast | 217 | 605 | 66 | 66 | 70 |
-| iced | 127 | 294 | 68 | 68 | 72 |
+| iced | 127 | 294 | no virtual list ² | no virtual list ² | no virtual list ² |
 | mygo | 76 | 139 | 65 | 65 | 69 |
 | slint | 2,638 | not run | 134 | 134 | 138 |
 | vizia | 581 | 1,304 | 172 | 172 | 179 |
 | zgui | 304 | 836 | 77 | 79 | 82 |
 
 ¹ NSH [culls](#nsh-content-culling) off-screen rows in the `app` scenario by default.
+
+² Their list apps build the visible rows by hand; those numbers are in the data.
 
 Each cell runs at 144 Hz and takes these steps:
 
@@ -172,8 +174,8 @@ For that second question, compare frameworks this way:
   caching, lazy views. Disclose which mechanisms each entry uses next to its numbers.
 - Sorting, filtering and search must still cover the whole data set, not only the visible rows.
 
-The `list` scenario (3,000, 10,000 and 1,000,000 rows in each framework's virtual list) is closest to
-this today. NSH's `app` numbers with culling on are a data point of this kind, not of a
+The `list` scenario (3,000, 10,000 and 1,000,000 rows in a virtual list, made by hand in the iced
+and Dioxus apps and by TanStack Virtual in the Tauri app) is closest to this today. NSH's `app` numbers with culling on are a data point of this kind, not of a
 full-tree comparison. What each supports:
 
 | Test | Supports | Does not support |
@@ -185,8 +187,8 @@ The other apps were checked against the same rule: each builds every order row a
 card in the `app` scenario, and the only app-side reuse is the two `tuned` editions listed
 below. NSH is the only framework here whose engine skips building off-screen rows.
 
-The comparison page also shows the `list` sizes of its run for every framework (3,000 rows from
-the next full Linux run on). Cells over the response budget keep their measured steps; for example NSH TSX sorts
+The comparison page shows the `list` sizes in a section of their own (3,000 rows from the next full
+Linux run on), without the numbers of iced, Dioxus and Tauri, which ship no virtual list. Cells over the response budget keep their measured steps; for example NSH TSX sorts
 1,000,000 rows in about 1.1 s, the slowest of all frameworks.
 
 The tuned editions run by default; the last two run by name or with

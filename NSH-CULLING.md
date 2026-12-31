@@ -23,8 +23,8 @@ It keeps the published data honest without changing how NSH works.
 
 So NSH's default `app` numbers, `key-search` above all, measure less work than the other
 frameworks do. They are real results for an NSH app written the normal way, but they are not a
-like-for-like ranking. The `list` scenario (up to 1,000,000 rows) asks every framework for
-its virtual list and is comparable across frameworks.
+like-for-like ranking. The `list` scenario (up to 1,000,000 rows) uses the
+framework's virtual list and is comparable across the frameworks that ship one; iced, Dioxus and Tauri do not.
 
 ## Do other engines skip off-screen content?
 

@@ -32,18 +32,19 @@ CULLING_NOTE = (
     "while the other frameworks build every row."
 )
 
-# The two scenarios are different windows, so a value may fall from 3,000 app rows to 10,000 list
-# rows. Every list size says so, because read as one series it looks like a measurement error.
+# The list scenario is a separate section of the page: only the orders table, in a virtual list.
 LIST_NOTE = (
-    "The list sizes show another window than the app sizes: only the orders table, in a virtual "
-    "list, which builds just the rows in and near the window (about 15 fit). "
-    "In most frameworks memory is therefore lower than at 3,000 app rows, where every one but NSH builds all of them. "
-    "Compare list sizes only with each other. The list measures startup, idle, hover, sort and "
-    "scroll only."
+    "Only the orders table, in the framework's own virtual list, which builds just the rows in and "
+    "near the window (about 15 fit). Low memory here is the memory of those rows, not of all of them. "
+    "Do not compare with the app sizes."
 )
+# These frameworks ship no virtual list. Their list apps build the visible rows by hand (iced, Dioxus)
+# or with TanStack Virtual (Tauri), see IDIOMS.md, so the page shows no number for them there: it
+# would read as if the framework itself held 10,000 rows in that little memory.
+NO_VIRTUAL_LIST = {"iced", "iced-tuned", "dioxus", "dioxus-skia", "tauri"}
 METRIC_NOTES = {
-    "idle_rss": "App sizes grow with the elements a framework builds; list sizes build only the "
-                "rows in and near the window. The two are not one series.",
+    "idle_rss": "Grows with the rows, because every row is built. NSH grows least: it builds only "
+                "the rows near the viewport by default.",
 }
 
 def compact(n):
@@ -156,7 +157,7 @@ def build(run):
     frameworks += [fw for fw in meta["frameworks"] if fw in present and fw not in frameworks]
     over = {(c["cell"]["framework"], c["cell"]["rows"]) for c in meta["cells"]
             if c["cell"]["scenario"] == "list" and c["cell"]["hz"] == hz and c.get("over_budget")}
-    # The list cells first, then the app sizes, so the page opens on the largest app size.
+    # The app sizes last: og.py draws the last one.
     sizes = sorted({n for _, n, *_ in rows if isinstance(n, str)}, key=lambda k: int(k[5:]))
     sizes += sorted({n for _, n, *_ in rows if isinstance(n, int)})
     elements = meta["elements"]
@@ -177,10 +178,9 @@ def build(run):
                 "label": f"list {count:,} rows",
                 "short": f"list {count:,}",
                 "tab": compact(count),
-                "note": LIST_NOTE
-                        + (f" Over the response budget (a response over 1 s), measured and shown: "
-                           f"{', '.join(LABELS.get(fw, fw) for fw in over_fw)}." if over_fw else ""),
-                "diagnostic": "#same-rows",
+                "note": LIST_NOTE,
+                "over_budget": over_fw,
+                "no_virtual_list": [fw for fw in frameworks if fw in NO_VIRTUAL_LIST],
                 "values": values,
                 "noisy": {k: v for k, v in noisy.items() if v},
             }
@@ -210,7 +210,9 @@ def build(run):
             "one value per entry of frameworks, in that order; labels gives the name the page shows "
             "for an id where it differs; null means no value (the step was "
             "skipped by the budget rule or not measured). noisy lists frameworks whose sample "
-            "the runner flagged as noisy. Each value is the median from summary.csv."
+            "the runner flagged as noisy. no_virtual_list, on the list sizes, names the frameworks "
+            "that ship no virtual list: their values come from one made by hand in the app or from a "
+            "third-party library, and the page does not show them. Each value is the median from summary.csv."
         ),
         "run": {
             "id": run.name,
