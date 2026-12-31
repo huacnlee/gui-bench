@@ -31,6 +31,11 @@ with it:
 **`list`** is the same order rows in the framework's virtual list, with 10,000
 and 1,000,000 rows.
 
+The two are different windows, so their sizes are not one series. A virtual list builds only the
+rows in and near the window: most frameworks use less memory at 10,000 list rows than at 3,000
+app rows. The step from 10,000 to 1,000,000 adds 3 to 5 MB in most of them, about the size of the
+row indices (4 bytes a row in most apps); Rune, Tauri, NSH and Flutter add 10 MB or more.
+
 Each cell runs at 144 Hz and takes these steps:
 
 | Step | Input | Result |

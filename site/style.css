@@ -156,6 +156,8 @@ main { max-width: var(--content); margin: 0 auto; padding: 0 24px 72px; }
 .scrolled .controls { background: var(--glass); backdrop-filter: blur(16px) saturate(1.4); }
 .label { color: var(--text-3); font-size: 13px; }
 .seg button { height: 28px; padding: 0 13px; color: var(--text-2); font: 500 13.5px var(--font); white-space: nowrap; }
+.control { display: flex; align-items: center; gap: 10px; max-width: 100%; }
+.control .label { flex: none; }
 .legend { margin-left: auto; display: flex; gap: 16px; color: var(--text-2); font-size: 13px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .swatch { width: 10px; height: 10px; border-radius: 50%; background: var(--bar); }
