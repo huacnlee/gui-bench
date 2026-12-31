@@ -451,7 +451,7 @@ fn order_list() -> impl IntoElement {
         list(count, move |at| {
             dynamic(move || order_row(data::order(indices.with(|i| i[at.index()]) as usize)))
         })
-        .keys(move || indices.get())
+        .key_at(move |i| indices.with(|v| v[i]))
         .app_class(cls("flex-1")),
     )
 }
