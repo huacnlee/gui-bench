@@ -15,13 +15,13 @@ const HEADER_GAP: f32 = 24.0;
 pub fn view(state: State) -> impl IntoView {
     let title = text(dash::CHART_TITLE, dash::TITLE_FONT, Weight::Semibold, dash::TEXT)
         .style(|s| s.margin_top(4.0));
-    let header = Stack::horizontal((title, segments(state))).style(|s| {
+    let header = Stack::horizontal().children((title, segments(state))).style(|s| {
         s.flex_shrink(0.0_f32)
             .width_full()
             .justify_between()
             .items_start()
     });
-    Stack::vertical((header, plot(state))).style(|s| {
+    Stack::vertical().children((header, plot(state))).style(|s| {
         style::card(s)
             .flex_grow(1.0_f32)
             .flex_shrink(1.0_f32)
@@ -37,7 +37,7 @@ pub fn view(state: State) -> impl IntoView {
 /// The segmented control: one floem button per series in a gray track; the selected one is
 /// white with the small shadow.
 fn segments(state: State) -> impl IntoView {
-    Stack::horizontal_from_iter(dash::SEGMENTS.iter().enumerate().map(|(i, label)| {
+    Stack::horizontal().children(dash::SEGMENTS.iter().enumerate().map(move |(i, label)| {
         let selected = move || state.series.get() == i;
         let label = Label::new(label).style(move |s| {
             let hex = if selected() { dash::TEXT } else { dash::MUTED };
@@ -45,8 +45,8 @@ fn segments(state: State) -> impl IntoView {
                 .font_weight(floem::text::FontWeight::SEMI_BOLD)
                 .color(color(hex))
         });
-        Button::new(label)
-            .action(move || state.series.set(i))
+        Button::new().children(label)
+            .on_click(move |_| state.series.set(i))
             .style(move |s| {
                 let background = if selected() {
                     color(dash::CARD_BG)
@@ -74,7 +74,7 @@ fn segments(state: State) -> impl IntoView {
 
 /// The plot: the grid lines, and in front of them one slot per bar with the bars at its bottom.
 fn plot(state: State) -> impl IntoView {
-    let grid = Stack::from_iter(dash::GRID_LINES.iter().map(|&y| {
+    let grid = Stack::new().children(dash::GRID_LINES.iter().map(|&y| {
         Empty::new().style(move |s| {
             s.absolute()
                 .inset_left(0.0)
@@ -85,9 +85,9 @@ fn plot(state: State) -> impl IntoView {
         })
     }))
     .style(|s| s.absolute().inset(0.0));
-    let bars = Stack::horizontal_from_iter((0..dash::CHART_BARS).map(|i| slot(i, state)))
+    let bars = Stack::horizontal().children((0..dash::CHART_BARS).map(move |i| slot(i, state)))
         .style(|s| s.absolute().inset(0.0));
-    Stack::new((grid, bars)).style(|s| {
+    Stack::new().children((grid, bars)).style(|s| {
         s.flex_shrink(0.0_f32)
             .width_full()
             .height(px(dash::PLOT_BOTTOM - dash::PLOT_TOP))
@@ -108,7 +108,7 @@ fn slot(i: usize, state: State) -> impl IntoView {
         let width = if state.compare.get() { 8.0 } else { 17.0 };
         bar(s, dash::bar_height(state.series.get(), i), dash::BAR).width(width)
     });
-    Stack::horizontal((previous, current)).style(move |s| {
+    Stack::horizontal().children((previous, current)).style(move |s| {
         let left = if state.compare.get() { 3.0 } else { 4.0 };
         s.flex_shrink(0.0_f32)
             .width(px(dash::CHART_SLOT))

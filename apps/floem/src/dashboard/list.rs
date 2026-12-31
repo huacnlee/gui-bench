@@ -20,9 +20,8 @@ pub fn view(count: usize) -> impl IntoView {
         |index: u32| row(dash::order(index as usize)),
     )
     .item_size_fixed(|| px(dash::ORDER_ROW_HEIGHT))
-    .style(|s| s.flex_col().width_full())
-    .scroll()
-    .style(|s| s.flex_grow(1.0_f32).min_height(0.0).width_full());
-    Stack::vertical((header(sorted), rows))
+    .style(|s| s.flex_col().width_full());
+    let rows = Scroll::new(rows).style(|s| s.flex_grow(1.0_f32).min_height(0.0).width_full());
+    Stack::vertical().children((header(sorted), rows))
         .style(|s| style::window(s).background(color(dash::CARD_BG)))
 }

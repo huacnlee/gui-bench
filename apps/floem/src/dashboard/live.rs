@@ -3,10 +3,8 @@
 
 use std::time::{Duration, Instant};
 
-use floem::action::{TimerToken, exec_after, exec_after_animation_frame};
 use floem::kurbo::{Rect, Shape};
 use floem::prelude::*;
-use floem::reactive::Effect;
 
 use super::style::{color, px};
 use crate::dash;
@@ -30,7 +28,7 @@ impl Live {
     pub fn new() -> Self {
         let on = RwSignal::new(false);
         let tick = RwSignal::new(0_u64);
-        Effect::new(move |timer: Option<Option<TimerToken>>| {
+        Effect::new(move |timer: Option<Option<Timer>>| {
             if let Some(timer) = timer.flatten() {
                 timer.cancel();
             }
@@ -40,7 +38,7 @@ impl Live {
             }
             tick.track();
             let interval = Duration::from_millis(dash::LIVE_INTERVAL_MS);
-            Some(exec_after(interval, move |_| tick.update(|tick| *tick += 1)))
+            Some(Timer::after(interval, move || tick.update(|tick| *tick += 1)))
         });
         Self { on, tick }
     }
@@ -50,7 +48,7 @@ impl Live {
 /// while live is on.
 pub fn spinner(live: Live) -> impl IntoView {
     let side = px(dash::SPINNER_SIZE);
-    dyn_container(
+    Stack::new().children_from(
         move || live.on.get(),
         |on| {
             if on {
@@ -65,9 +63,9 @@ pub fn spinner(live: Live) -> impl IntoView {
 
 /// The square that turns one full turn per period, linearly and forever.
 ///
-/// floem's keyframe animation with `.repeat(true)` stops after one pass at this revision, so the
-/// square uses floem's per-frame callback instead: `exec_after_animation_frame`, re-armed from an
-/// effect on the angle signal (the pattern of the timer example), sets the angle each frame, and
+/// floem's keyframe animation with `.repeat(true)` stopped after one pass at 1351ffb, the revision
+/// of main this app was written on, so the square uses floem's per-frame callback instead:
+/// `Timer::next_frame`, re-armed from an effect on the angle signal, sets the angle each frame, and
 /// the style reads it. The vger renderer fills a rotated rounded rectangle as the axis-aligned
 /// box between its transformed corners, so the square is painted in a canvas as a path, which
 /// vger transforms point by point.
@@ -78,12 +76,12 @@ fn square() -> impl IntoView {
     let degrees = RwSignal::new(0.0_f64);
     Effect::new(move |_| {
         degrees.track();
-        exec_after_animation_frame(move |_| {
+        Timer::next_frame(move || {
             let turns = start.elapsed().as_secs_f64() / period.as_secs_f64();
             degrees.set(turns.fract() * 360.0);
         });
     });
-    canvas(|cx, size| {
+    Canvas::new(|cx, size| {
         let square = Rect::ZERO
             .with_size(size)
             .to_rounded_rect(px(dash::SPINNER_RADIUS))

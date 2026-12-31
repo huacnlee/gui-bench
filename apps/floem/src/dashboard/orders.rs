@@ -1,4 +1,4 @@
-//! The orders card: the column header and a keyed `dyn_stack` of the orders that pass the status
+//! The orders card: the column header and a keyed stack of the orders that pass the status
 //! filter and the search, in the order of the data or by amount. Every shown order is a real row
 //! view; a filter change or a sort keeps the views of the orders that stay. A row takes the hover
 //! color at once while the pointer is over it.
@@ -23,7 +23,7 @@ const PADDING_RIGHT: f32 = 992.0 - dash::COL_AMOUNT_END;
 /// Returns the orders card with `count` orders.
 pub fn view(count: usize, state: State) -> impl IntoView {
     let orders = Rc::new(dash::orders(count));
-    let rows = dyn_stack(
+    let rows = Stack::vertical().keyed_children(
         move || {
             let shown = state.shown();
             let passing = state.search.with(|search| {
@@ -38,13 +38,13 @@ pub fn view(count: usize, state: State) -> impl IntoView {
         |order| order.number,
         row,
     )
-    .style(|s| s.flex_col().width_full());
+    .style(|s| s.width_full());
     // The card clips the rows to its rounded corners.
     let header = header(state.sorted).style(|s| {
         s.border_top_left_radius(px(dash::CARD_RADIUS))
             .border_top_right_radius(px(dash::CARD_RADIUS))
     });
-    Stack::vertical((header, rows)).style(|s| {
+    Stack::vertical().children((header, rows)).style(|s| {
         style::card(s)
             .width_full()
             .overflow_x(Overflow::Clip)
@@ -61,14 +61,14 @@ pub fn header(sorted: RwSignal<bool>) -> Stack {
         let hex = if sorted.get() { dash::PRIMARY } else { dash::MUTED };
         style::font(s, 12.0, Weight::Semibold, hex)
     });
-    let amount = Container::new(title)
+    let amount = Stack::new().children(title)
         .style(|s| {
             s.width(px(dash::SORT_WIDTH))
                 .height_full()
                 .justify_end()
                 .items_center()
         })
-        .action(move || sorted.update(|sorted| *sorted = !*sorted));
+        .on_click(move |_| sorted.update(|sorted| *sorted = !*sorted));
     cells(
         (order, customer, status, progress, amount),
         dash::TABLE_HEADER_HEIGHT,
@@ -83,13 +83,13 @@ pub fn header(sorted: RwSignal<bool>) -> Stack {
 /// One order row.
 pub fn row(order: Order) -> impl IntoView {
     let number = text(order.number_text(), dash::FONT_SIZE, Weight::Normal, dash::MUTED);
-    let avatar = Container::new(text(&order.initials, 11.0, Weight::Semibold, 0xffffff))
+    let avatar = Stack::new().children(text(&order.initials, 11.0, Weight::Semibold, 0xffffff))
         .style(move |s| circle(s, dash::AVATAR, order.avatar));
     let name = text(&order.customer, dash::FONT_SIZE, Weight::Normal, dash::TEXT);
-    let customer = Stack::horizontal((avatar, name))
-        .style(|s| s.items_center().col_gap(px(40.0 - dash::AVATAR)));
+    let customer = Stack::horizontal().children((avatar, name))
+        .style(|s| s.items_center().column_gap(px(40.0 - dash::AVATAR)));
     let (pill_bg, pill_text) = order.status.colors();
-    let status = Container::new(text(order.status.label(), 12.0, Weight::Semibold, pill_text))
+    let status = Stack::new().children(text(order.status.label(), 12.0, Weight::Semibold, pill_text))
         .style(move |s| pill(s, 22.0, 10.0, pill_bg));
     let fill = Empty::new().style(move |s| {
         s.height_full()
@@ -97,7 +97,7 @@ pub fn row(order: Order) -> impl IntoView {
             .border_radius(px(dash::PROGRESS_HEIGHT / 2.0))
             .background(color(dash::PRIMARY))
     });
-    let progress = Container::new(fill).style(|s| {
+    let progress = Stack::new().children(fill).style(|s| {
         s.size(px(dash::PROGRESS_WIDTH), px(dash::PROGRESS_HEIGHT))
             .border_radius(px(dash::PROGRESS_HEIGHT / 2.0))
             .background(color(dash::TRACK))
@@ -127,16 +127,16 @@ fn cells(
     height: f32,
 ) -> Stack {
     let column = |view: Box<dyn View>, width: f32| {
-        Container::new(view).style(move |s| s.flex_shrink(0.0_f32).width(px(width)).items_center())
+        Stack::new().children(view).style(move |s| s.flex_shrink(0.0_f32).width(px(width)).items_center())
     };
-    let amount = Container::new(amount).style(|s| {
+    let amount = Stack::new().children(amount).style(|s| {
         s.flex_grow(1.0_f32)
             .min_width(0.0)
             .height_full()
             .justify_end()
             .items_center()
     });
-    Stack::horizontal((
+    Stack::horizontal().children((
         column(order.into_any(), ORDER_WIDTH),
         column(customer.into_any(), CUSTOMER_WIDTH),
         column(status.into_any(), STATUS_WIDTH),

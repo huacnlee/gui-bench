@@ -82,7 +82,7 @@ pub fn view(count: usize) -> impl IntoView {
     let state = State::new();
     let page = Memo::new(move |_| dash::page(state.nav.get()));
     // A page switch drops the views of the old page and builds the new one.
-    let content = dyn_container(
+    let content = Stack::new().children_from(
         move || page.get(),
         move |page| match page {
             Page::Overview => overview(count, state).into_any(),
@@ -90,26 +90,25 @@ pub fn view(count: usize) -> impl IntoView {
             Page::Empty => empty().into_any(),
         },
     )
-    .style(|s| s.width_full())
-    .scroll()
-    .style(|s| {
+    .style(|s| s.width_full());
+    let content = Scroll::new(content).style(|s| {
         s.flex_grow(1.0_f32)
             .min_height(0.0)
             .width_full()
             .overflow_x(Overflow::Hidden)
             .scrollbar_width(px(SCROLLBAR_WIDTH))
     });
-    let main = Stack::vertical((topbar::view(state), content))
+    let main = Stack::vertical().children((topbar::view(state), content))
         .style(|s| s.flex_grow(1.0_f32).min_width(0.0).height_full());
-    Stack::horizontal((sidebar::view(state), main)).style(style::window)
+    Stack::horizontal().children((sidebar::view(state), main)).style(style::window)
 }
 
 /// The overview: the metric cards, the chart and filter cards, and the orders.
 fn overview(count: usize, state: State) -> impl IntoView {
-    Stack::vertical((
+    Stack::vertical().children((
         kpis::view(state.live),
-        Stack::horizontal((chart::view(state), filters::view(state)))
-            .style(|s| s.flex_shrink(0.0_f32).width_full().col_gap(px(dash::GAP))),
+        Stack::horizontal().children((chart::view(state), filters::view(state)))
+            .style(|s| s.flex_shrink(0.0_f32).width_full().column_gap(px(dash::GAP))),
         orders::view(count, state),
     ))
     .style(|s| body(s).row_gap(px(dash::GAP)))
@@ -119,7 +118,7 @@ fn overview(count: usize, state: State) -> impl IntoView {
 fn empty() -> impl IntoView {
     let label = text(dash::EMPTY_LABEL, dash::FONT_SIZE, Weight::Normal, dash::MUTED)
         .style(|s| s.margin_top(px(dash::EMPTY_TOP - dash::CONTENT_PADDING)));
-    Stack::vertical((label,)).style(|s| body(s).items_center())
+    Stack::vertical().children((label,)).style(|s| body(s).items_center())
 }
 
 /// The body of a page: the full width of the content with its padding.

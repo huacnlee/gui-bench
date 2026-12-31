@@ -17,7 +17,7 @@ const LABEL_X: f32 = 968.0;
 /// Returns the filter card.
 pub fn view(state: State) -> impl IntoView {
     // The title at the top of the band above the first checkbox row.
-    let title = Container::new(text(
+    let title = Stack::new().children(text(
         dash::FILTERS_TITLE,
         dash::TITLE_FONT,
         Weight::Semibold,
@@ -28,14 +28,14 @@ pub fn view(state: State) -> impl IntoView {
             .height(px(dash::CHECK_TOP - CARD_TOP - dash::CARD_PADDING))
             .items_start()
     });
-    let checks = Stack::vertical_from_iter(
+    let checks = Stack::vertical().children(
         Status::ALL
             .iter()
             .enumerate()
-            .map(|(k, status)| check(status.label(), state.shown[k])),
+            .map(move |(k, status)| check(status.label(), state.shown[k])),
     );
     let compare_label = text(dash::COMPARE_LABEL, dash::FONT_SIZE, Weight::Normal, dash::TEXT);
-    let compare = Stack::horizontal((compare_label, switch(state.compare))).style(|s| {
+    let compare = Stack::horizontal().children((compare_label, switch(state.compare))).style(|s| {
         s.flex_shrink(0.0_f32)
             .width_full()
             .height(28.0)
@@ -46,17 +46,17 @@ pub fn view(state: State) -> impl IntoView {
             .justify_between()
     });
     let spacer = Empty::new().style(|s| s.flex_grow(1.0_f32));
-    let buttons = Stack::horizontal((
-        secondary_button(dash::RESET_LABEL, dash::BUTTON_WIDTH).action(move || state.reset()),
+    let buttons = Stack::horizontal().children((
+        secondary_button(dash::RESET_LABEL, dash::BUTTON_WIDTH).on_click(move |_| state.reset()),
         primary_button(dash::APPLY_LABEL, dash::BUTTON_WIDTH),
     ))
     .style(|s| {
         s.flex_shrink(0.0_f32)
             .width_full()
             .justify_end()
-            .col_gap(px(dash::APPLY_X - dash::RESET_X - dash::BUTTON_WIDTH))
+            .column_gap(px(dash::APPLY_X - dash::RESET_X - dash::BUTTON_WIDTH))
     });
-    Stack::vertical((title, checks, compare, spacer, buttons)).style(|s| {
+    Stack::vertical().children((title, checks, compare, spacer, buttons)).style(|s| {
         card(s)
             .width(px(dash::FILTERS_WIDTH))
             .height(px(dash::ROW2_HEIGHT))
@@ -66,11 +66,11 @@ pub fn view(state: State) -> impl IntoView {
 
 /// A status row: floem's labeled checkbox, its box 18 px with the label 10 px beside it.
 fn check(label: &'static str, shown: RwSignal<bool>) -> impl IntoView {
-    Checkbox::labeled_rw(shown, move || label).style(move |s| {
+    Checkbox::new_rw(shown).label(label).style(move |s| {
         let checked = shown.get();
         s.height(px(dash::CHECK_STRIDE))
             .padding(0.0)
-            .col_gap(px(LABEL_X - dash::CHECK_X - dash::CHECK_SIZE))
+            .column_gap(px(LABEL_X - dash::CHECK_X - dash::CHECK_SIZE))
             .color(color(dash::TEXT))
             .background(Color::TRANSPARENT)
             .hover(|s| s.background(Color::TRANSPARENT))

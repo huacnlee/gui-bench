@@ -64,10 +64,10 @@ To keep a run short:
 | Name | Stack | Renderer |
 |---|---|---|
 | zgui | zgui, branch `main` | wgpu |
-| gpui-kit | GPUI 0.3 with gpui-kit 1.1.0 components (gpui-component) | wgpu |
-| freya | freya 0.6.0-alpha.5 | Skia, Vulkan |
+| gpui-kit | GPUI 0.3 with gpui-kit 1.2.0 components (gpui-component) | wgpu |
+| freya | freya 0.6.0-alpha.6 | Skia, Vulkan |
 | vizia | vizia 0.5.0 | Skia, OpenGL |
-| floem | floem at `1351ffb` | vger, wgpu |
+| floem | floem 0.3.0 | vger, wgpu |
 | iced | iced 0.14.0 | wgpu |
 | egui | eframe 0.38.1 | wgpu |
 | dioxus | dioxus-native 0.8.0-alpha.4 (Blitz) | vello-gpu, wgpu |
@@ -80,7 +80,7 @@ These run only by name (`--frameworks`) and build with `just build-extra`:
 |---|---|---|
 | rune | Rune at `6dbd757` (`dev` branch, pre-release), `rune-kit` | wgpu |
 | slint | Slint 1.19.1, UI in `.slint`, winit backend | FemtoVG, OpenGL |
-| mygo | MyGo v1.0.0-beta.15 (latest 1.0 release; no 1.0.0 stable yet), native `ui` package (Go, no cgo) | OpenGL in a GTK 3 `GtkGLArea` |
+| mygo | MyGo v1.0.0-beta.19 (latest 1.0 release; no 1.0.0 stable yet), native `ui` package (Go, no cgo) | OpenGL in a GTK 3 `GtkGLArea` |
 | flutter | Flutter 3.50.4, Material (`material_ui` 1.12.0), GTK embedder | Impeller, OpenGL ES |
 | qt | Qt 6 Quick (QML, Basic style) from the host, 6.5 or later; built against 6.12.1 | Qt RHI, OpenGL, `wayland` QPA |
 
@@ -90,10 +90,10 @@ Editions are other builds of an app:
 |---|---|
 | gpui-kit-tuned | views embedded with `cached` |
 | iced-tuned | rows and cards wrapped in `lazy` |
-| gpui-kit-fast | GPUI Fast 0.1.24, with gpui-kit 1.1.0 |
+| gpui-kit-fast | GPUI Fast 0.1.25, with gpui-kit 1.2.0 |
 | dioxus-skia | Skia renderer |
 
-NSH has two columns, built from one NSH commit. The published data uses the NSH 0.11.0 release (tag `v0.11.0`, 2026-12-23):
+NSH has two columns, built from one NSH commit. The published data uses the NSH 0.12.0 release (tag `v0.12.0`, 2026-12-30):
 
 | Framework | Version | Renderer |
 |---|---|---|
@@ -246,7 +246,8 @@ text, which the page states in one sentence:
  "governor": "powersave"}
 ```
 
-`data/2026-12-09-macos-arm64/` is a macOS run, not a runner run: [`macos/`](macos) measures the
+`data/2026-12-09-macos-arm64/` (Apple M6), `data/2026-12-29-macos-arm64/` (Apple M3, NSH 0.11.1 beside 0.11.0) and
+`data/2026-12-30-macos-arm64/` (Apple M6, NSH 0.12.0 beside 0.11.1) are macOS runs, not runner runs, and not comparable with each other: [`macos/`](macos) measures the
 time to the first on-screen window, memory, idle CPU and wakeups, and binary size, in
 `macos.csv`. Its `window_ms` is not the Linux `startup` (first content frame), so the two are
 not ranked side by side, and macOS has no response, scrolling, resize or animation numbers. The
