@@ -156,6 +156,8 @@ main { max-width: var(--content); margin: 0 auto; padding: 0 24px 72px; }
 .scrolled .controls { background: var(--glass); backdrop-filter: blur(16px) saturate(1.4); }
 .label { color: var(--text-3); font-size: 13px; }
 .seg button { height: 28px; padding: 0 13px; color: var(--text-2); font: 500 13.5px var(--font); white-space: nowrap; }
+.control { display: flex; align-items: center; gap: 10px; max-width: 100%; }
+.control .label { flex: none; }
 .legend { margin-left: auto; display: flex; gap: 16px; color: var(--text-2); font-size: 13px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .swatch { width: 10px; height: 10px; border-radius: 50%; background: var(--bar); }
@@ -217,6 +219,9 @@ td.best, td.worst { font-weight: 650; }
 tbody td.best { color: var(--best); background: color-mix(in srgb, var(--best) 12%, transparent); }
 tbody td.worst { color: var(--worst); background: color-mix(in srgb, var(--worst) 12%, transparent); }
 .unit { color: var(--text-3); }
+.rows { max-width: 880px; margin-top: 14px; }
+.rows thead tr:last-child th:first-child { padding-left: 6px; text-align: right; }
+.rows tbody th { font-weight: 400; }
 
 .notes { color: var(--text-2); padding-left: 18px; max-width: 880px; margin: 12px 0 0; }
 .notes li { margin-bottom: 6px; }

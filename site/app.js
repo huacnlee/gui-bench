@@ -136,7 +136,11 @@
   }
 
   function renderControls() {
-    seg("size", Object.entries(B.sizes).map(([k, s]) => [k, s.tab || s.short, s.label]), state.size, "size");
+    // One control per scenario: the app and list sizes are different windows, not one series.
+    for (const scenario of ["app", "list"]) {
+      const sizes = Object.entries(B.sizes).filter(([, s]) => s.scenario === scenario);
+      seg(`size-${scenario}`, sizes.map(([k, s]) => [k, s.tab || s.short, s.label]), state.size, "size");
+    }
     seg("scale", [["linear", "Linear"], ["log", "Log"]], state.scale, "scale");
   }
 

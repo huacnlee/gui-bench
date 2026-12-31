@@ -7,7 +7,7 @@ MB = os.path.join(G, "macos/target/macbench")
 OUT = sys.argv[1]
 fws = sys.argv[2].split(",")
 LAUNCHES = 3
-CELLS = [("app", n) for n in (30, 300, 1000, 3000)] + [("list", n) for n in (10000, 1000000)]
+CELLS = [("app", n) for n in (30, 300, 1000, 3000)] + [("list", n) for n in (3000, 10000, 1000000)]
 def binary(fw):
     if fw == "nsh":
         return os.path.join(G, "apps/nsh/run-macos.sh")

@@ -45,7 +45,8 @@ impl Kind {
         match (self, quick) {
             (Kind::App, false) => vec![30, 300, 1000, 3000],
             (Kind::App, true) => vec![30, 1000],
-            (Kind::List, false) => vec![10_000, 1_000_000],
+            // 3,000 is also an app size: the same rows, all built there and only the visible ones here.
+            (Kind::List, false) => vec![3_000, 10_000, 1_000_000],
             (Kind::List, true) => vec![10_000],
         }
     }
